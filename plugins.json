@@ -6,7 +6,7 @@
     "type": "extension",
     "status": "stable",
     "description": "Auto-replies with a configurable away/closing message to messages received outside business hours.",
-    "author": "Yudhi Armyndharis <yudhi@rmyndharis.com>",
+    "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
     "license": "MIT",
     "keywords": [
       "after-hours",
@@ -20,9 +20,9 @@
     "testedOpenWAVersion": "0.42.0",
     "releasedAt": "2026-12-25",
     "repoPath": "after-hours",
-    "repoUrl": "https://github.com/rmyndharis/OpenWA-plugins",
-    "homepage": "https://github.com/rmyndharis/OpenWA-plugins/tree/main/after-hours",
-    "download": "https://github.com/rmyndharis/OpenWA-plugins/releases/download/after-hours-v0.2.28/after-hours.zip#sha256=be28861f474ae03e00045303fbbd56149084cc752252c7fe365d4b62271cabe3",
+    "repoUrl": "https://github.com/Shouvikdasprojects/CodeWA-plugins",
+    "homepage": "https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/after-hours",
+    "download": "https://github.com/Shouvikdasprojects/CodeWA-plugins/releases/download/after-hours-v0.2.28/after-hours.zip#sha256=be28861f474ae03e00045303fbbd56149084cc752252c7fe365d4b62271cabe3",
     "permissions": [
       "messages:send"
     ],
@@ -404,9 +404,9 @@
     "testedOpenWAVersion": "0.42.0",
     "releasedAt": "2026-12-25",
     "repoPath": "ai-responder",
-    "repoUrl": "https://github.com/rmyndharis/OpenWA-plugins",
-    "homepage": "https://github.com/rmyndharis/OpenWA-plugins/tree/main/ai-responder",
-    "download": "https://github.com/rmyndharis/OpenWA-plugins/releases/download/ai-responder-v0.1.18/ai-responder.zip#sha256=d5b2d8ef90d0c772f6f91e6d45238dfbb8e5d19d69f24ea544b32508bedecdd5",
+    "repoUrl": "https://github.com/Shouvikdasprojects/CodeWA-plugins",
+    "homepage": "https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/ai-responder",
+    "download": "https://github.com/Shouvikdasprojects/CodeWA-plugins/releases/download/ai-responder-v0.1.18/ai-responder.zip#sha256=d5b2d8ef90d0c772f6f91e6d45238dfbb8e5d19d69f24ea544b32508bedecdd5",
     "permissions": [
       "net:fetch",
       "messages:send"
@@ -1077,7 +1077,7 @@
     "type": "extension",
     "status": "stable",
     "description": "Interactive, stateful auto-reply: a trigger word starts a greeting + numbered menu, replies traverse a configurable menu tree, and the menu position resets after 15 minutes of inactivity.",
-    "author": "Yudhi Armyndharis <yudhi@rmyndharis.com>",
+    "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
     "license": "MIT",
     "keywords": [
       "menu",
@@ -1092,9 +1092,9 @@
     "testedOpenWAVersion": "0.42.0",
     "releasedAt": "2026-12-25",
     "repoPath": "chat-flow",
-    "repoUrl": "https://github.com/rmyndharis/OpenWA-plugins",
-    "homepage": "https://github.com/rmyndharis/OpenWA-plugins/tree/main/chat-flow",
-    "download": "https://github.com/rmyndharis/OpenWA-plugins/releases/download/chat-flow-v1.1.31/chat-flow.zip#sha256=03da1b9ff6379891ecb950e26d94658c7f55aac6bd4a47753ecf3ae2f37d626e",
+    "repoUrl": "https://github.com/Shouvikdasprojects/CodeWA-plugins",
+    "homepage": "https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/chat-flow",
+    "download": "https://github.com/Shouvikdasprojects/CodeWA-plugins/releases/download/chat-flow-v1.1.31/chat-flow.zip#sha256=03da1b9ff6379891ecb950e26d94658c7f55aac6bd4a47753ecf3ae2f37d626e",
     "permissions": [
       "messages:send",
       "storage:use"
@@ -1406,7 +1406,7 @@
     "type": "extension",
     "status": "stable",
     "description": "Two-way sync between a WhatsApp session and a Chatwoot inbox: relays WhatsApp messages (1:1 and groups, with media) into Chatwoot as an API-channel inbox, sends agent replies back to WhatsApp, and hands a chat over to a human agent — silencing other OpenWA bots — when an agent takes it in Chatwoot. First consumer of the OpenWA Integration SDK v1; runs sandboxed in the plugin worker.",
-    "author": "Yudhi Armyndharis <yudhi@rmyndharis.com>",
+    "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
     "license": "MIT",
     "keywords": [
       "chatwoot",
@@ -1422,9 +1422,9 @@
     "testedOpenWAVersion": "0.42.0",
     "releasedAt": "2026-12-25",
     "repoPath": "chatwoot-adapter",
-    "repoUrl": "https://github.com/rmyndharis/OpenWA-plugins",
-    "homepage": "https://github.com/rmyndharis/OpenWA-plugins/tree/main/chatwoot-adapter",
-    "download": "https://github.com/rmyndharis/OpenWA-plugins/releases/download/chatwoot-adapter-v0.9.33/chatwoot-adapter.zip#sha256=7bf63ca370e86a9bd270fc6379c194e8be6a80a18cd16633838235746c5c6100",
+    "repoUrl": "https://github.com/Shouvikdasprojects/CodeWA-plugins",
+    "homepage": "https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/chatwoot-adapter",
+    "download": "https://github.com/Shouvikdasprojects/CodeWA-plugins/releases/download/chatwoot-adapter-v0.9.33/chatwoot-adapter.zip#sha256=7bf63ca370e86a9bd270fc6379c194e8be6a80a18cd16633838235746c5c6100",
     "permissions": [
       "net:fetch",
       "conversation:send",
@@ -2043,7 +2043,7 @@
     "type": "extension",
     "status": "stable",
     "description": "Auto-replies to inbound WhatsApp messages from configurable FAQ keyword/regex rules.",
-    "author": "Yudhi Armyndharis <yudhi@rmyndharis.com>",
+    "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
     "license": "MIT",
     "keywords": [
       "faq",
@@ -2057,9 +2057,9 @@
     "testedOpenWAVersion": "0.42.0",
     "releasedAt": "2026-12-25",
     "repoPath": "faq-bot",
-    "repoUrl": "https://github.com/rmyndharis/OpenWA-plugins",
-    "homepage": "https://github.com/rmyndharis/OpenWA-plugins/tree/main/faq-bot",
-    "download": "https://github.com/rmyndharis/OpenWA-plugins/releases/download/faq-bot-v0.2.34/faq-bot.zip#sha256=9ad8d8cc0cd13354f621dec1370361e362d621e1782b4d0a1b3494fd3dc4b941",
+    "repoUrl": "https://github.com/Shouvikdasprojects/CodeWA-plugins",
+    "homepage": "https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/faq-bot",
+    "download": "https://github.com/Shouvikdasprojects/CodeWA-plugins/releases/download/faq-bot-v0.2.34/faq-bot.zip#sha256=9ad8d8cc0cd13354f621dec1370361e362d621e1782b4d0a1b3494fd3dc4b941",
     "permissions": [
       "messages:send"
     ],
@@ -2370,7 +2370,7 @@
     "type": "extension",
     "status": "stable",
     "description": "Auto-translates group messages between participants' languages via a LibreTranslate backend. Configure in-chat with /tr commands. Admin-gated; disabled until enabled.",
-    "author": "Yudhi Armyndharis <yudhi@rmyndharis.com>",
+    "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
     "license": "MIT",
     "keywords": [
       "translation",
@@ -2384,9 +2384,9 @@
     "testedOpenWAVersion": "0.42.0",
     "releasedAt": "2026-12-25",
     "repoPath": "group-translate",
-    "repoUrl": "https://github.com/rmyndharis/OpenWA-plugins",
-    "homepage": "https://github.com/rmyndharis/OpenWA-plugins/tree/main/group-translate",
-    "download": "https://github.com/rmyndharis/OpenWA-plugins/releases/download/group-translate-v1.3.30/group-translate.zip#sha256=e89fa50ed57f152f9edcedb648b4c01ffade8e867125a44ff28a24b2311198aa",
+    "repoUrl": "https://github.com/Shouvikdasprojects/CodeWA-plugins",
+    "homepage": "https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/group-translate",
+    "download": "https://github.com/Shouvikdasprojects/CodeWA-plugins/releases/download/group-translate-v1.3.30/group-translate.zip#sha256=e89fa50ed57f152f9edcedb648b4c01ffade8e867125a44ff28a24b2311198aa",
     "permissions": [
       "messages:send",
       "engine:read",
@@ -2904,7 +2904,7 @@
     "type": "extension",
     "status": "stable",
     "description": "Logs WhatsApp message events to a Google Sheet via a service account.",
-    "author": "Yudhi Armyndharis <yudhi@rmyndharis.com>",
+    "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
     "license": "MIT",
     "keywords": [
       "google-sheets",
@@ -2918,9 +2918,9 @@
     "testedOpenWAVersion": "0.42.0",
     "releasedAt": "2026-12-25",
     "repoPath": "gsheets-logger",
-    "repoUrl": "https://github.com/rmyndharis/OpenWA-plugins",
-    "homepage": "https://github.com/rmyndharis/OpenWA-plugins/tree/main/gsheets-logger",
-    "download": "https://github.com/rmyndharis/OpenWA-plugins/releases/download/gsheets-logger-v0.3.32/gsheets-logger.zip#sha256=7c01cc395ac09fd5275566fb2d4cc6c45db583294a71fa4694c3546ec899c080",
+    "repoUrl": "https://github.com/Shouvikdasprojects/CodeWA-plugins",
+    "homepage": "https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/gsheets-logger",
+    "download": "https://github.com/Shouvikdasprojects/CodeWA-plugins/releases/download/gsheets-logger-v0.3.32/gsheets-logger.zip#sha256=7c01cc395ac09fd5275566fb2d4cc6c45db583294a71fa4694c3546ec899c080",
     "permissions": [
       "net:fetch",
       "storage:use"
@@ -3265,7 +3265,7 @@
     "type": "extension",
     "status": "stable",
     "description": "Triggers safe REST API requests from WhatsApp commands and renders JSON responses back to chat.",
-    "author": "Yudhi Armyndharis <yudhi@rmyndharis.com>",
+    "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
     "license": "MIT",
     "keywords": [
       "api",
@@ -3279,9 +3279,9 @@
     "testedOpenWAVersion": "0.42.0",
     "releasedAt": "2026-12-25",
     "repoPath": "http-action",
-    "repoUrl": "https://github.com/rmyndharis/OpenWA-plugins",
-    "homepage": "https://github.com/rmyndharis/OpenWA-plugins/tree/main/http-action",
-    "download": "https://github.com/rmyndharis/OpenWA-plugins/releases/download/http-action-v0.2.32/http-action.zip#sha256=581f53aad0323ac9043037236f62958da9fbf44784308489f15e7093a03a513b",
+    "repoUrl": "https://github.com/Shouvikdasprojects/CodeWA-plugins",
+    "homepage": "https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/http-action",
+    "download": "https://github.com/Shouvikdasprojects/CodeWA-plugins/releases/download/http-action-v0.2.32/http-action.zip#sha256=581f53aad0323ac9043037236f62958da9fbf44784308489f15e7093a03a513b",
     "permissions": [
       "net:fetch",
       "conversation:send",
@@ -3793,9 +3793,9 @@
     "testedOpenWAVersion": "0.42.0",
     "releasedAt": "2026-12-25",
     "repoPath": "rocketchat-adapter",
-    "repoUrl": "https://github.com/rmyndharis/OpenWA-plugins",
-    "homepage": "https://github.com/rmyndharis/OpenWA-plugins/tree/main/rocketchat-adapter",
-    "download": "https://github.com/rmyndharis/OpenWA-plugins/releases/download/rocketchat-adapter-v0.1.12/rocketchat-adapter.zip#sha256=7f16ea0404567017ce0d220b806dd6c62110ea7f84f3ec4b31ceaa22203a4dbd",
+    "repoUrl": "https://github.com/Shouvikdasprojects/CodeWA-plugins",
+    "homepage": "https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/rocketchat-adapter",
+    "download": "https://github.com/Shouvikdasprojects/CodeWA-plugins/releases/download/rocketchat-adapter-v0.1.12/rocketchat-adapter.zip#sha256=7f16ea0404567017ce0d220b806dd6c62110ea7f84f3ec4b31ceaa22203a4dbd",
     "permissions": [
       "net:fetch",
       "conversation:send",
@@ -4206,9 +4206,9 @@
     "testedOpenWAVersion": "0.42.0",
     "releasedAt": "2026-12-25",
     "repoPath": "supabase-otp-hook",
-    "repoUrl": "https://github.com/rmyndharis/OpenWA-plugins",
-    "homepage": "https://github.com/rmyndharis/OpenWA-plugins/tree/main/supabase-otp-hook",
-    "download": "https://github.com/rmyndharis/OpenWA-plugins/releases/download/supabase-otp-hook-v0.3.28/supabase-otp-hook.zip#sha256=b4441ba39269668ec61a90f77e0992554845b4edaf18a552c2532d121438bc2f",
+    "repoUrl": "https://github.com/Shouvikdasprojects/CodeWA-plugins",
+    "homepage": "https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/supabase-otp-hook",
+    "download": "https://github.com/Shouvikdasprojects/CodeWA-plugins/releases/download/supabase-otp-hook-v0.3.28/supabase-otp-hook.zip#sha256=b4441ba39269668ec61a90f77e0992554845b4edaf18a552c2532d121438bc2f",
     "permissions": [
       "webhook:ingress",
       "messages:send"
@@ -4539,7 +4539,7 @@
     "type": "extension",
     "status": "stable",
     "description": "Runs a Typebot flow as the brain of a WhatsApp bot: inbound messages drive a Typebot chat session via the live Chat API, and the bot's replies — text, media, and numbered-choice inputs — are sent back to WhatsApp. Auto-starts every chat, handles file-upload steps, and resets when the flow ends or after an idle timeout. Runs sandboxed in the plugin worker; no public URL or webhook required.",
-    "author": "Yudhi Armyndharis <yudhi@rmyndharis.com>",
+    "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
     "license": "MIT",
     "keywords": [
       "typebot",
@@ -4555,9 +4555,9 @@
     "testedOpenWAVersion": "0.42.0",
     "releasedAt": "2026-12-25",
     "repoPath": "typebot-connector",
-    "repoUrl": "https://github.com/rmyndharis/OpenWA-plugins",
-    "homepage": "https://github.com/rmyndharis/OpenWA-plugins/tree/main/typebot-connector",
-    "download": "https://github.com/rmyndharis/OpenWA-plugins/releases/download/typebot-connector-v0.3.22/typebot-connector.zip#sha256=5bd897a68ad61d28ce1d3e81ac4ab05afb4c509e1a02acccf4cd3a7d0f60c243",
+    "repoUrl": "https://github.com/Shouvikdasprojects/CodeWA-plugins",
+    "homepage": "https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/typebot-connector",
+    "download": "https://github.com/Shouvikdasprojects/CodeWA-plugins/releases/download/typebot-connector-v0.3.22/typebot-connector.zip#sha256=5bd897a68ad61d28ce1d3e81ac4ab05afb4c509e1a02acccf4cd3a7d0f60c243",
     "permissions": [
       "net:fetch",
       "conversation:send",
@@ -5059,7 +5059,7 @@
     "type": "extension",
     "status": "beta",
     "description": "Transcribes inbound WhatsApp voice notes to text via an OpenAI-compatible speech-to-text backend (self-hosted Speaches/faster-whisper or hosted Groq/OpenAI) and delivers a `message.transcription` event to your webhook — so bots and AI can read and reply to audio. Off the message-delivery path; disabled until enabled.",
-    "author": "Yudhi Armyndharis <yudhi@rmyndharis.com>",
+    "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
     "license": "MIT",
     "keywords": [
       "transcription",
@@ -5075,9 +5075,9 @@
     "testedOpenWAVersion": "0.42.0",
     "releasedAt": "2026-12-25",
     "repoPath": "voice-transcription",
-    "repoUrl": "https://github.com/rmyndharis/OpenWA-plugins",
-    "homepage": "https://github.com/rmyndharis/OpenWA-plugins/tree/main/voice-transcription",
-    "download": "https://github.com/rmyndharis/OpenWA-plugins/releases/download/voice-transcription-v1.3.21/voice-transcription.zip#sha256=156903b8317842ff2a8e97488c5b0889dbf57305cf9c6c71922bfc8e525660fb",
+    "repoUrl": "https://github.com/Shouvikdasprojects/CodeWA-plugins",
+    "homepage": "https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/voice-transcription",
+    "download": "https://github.com/Shouvikdasprojects/CodeWA-plugins/releases/download/voice-transcription-v1.3.21/voice-transcription.zip#sha256=156903b8317842ff2a8e97488c5b0889dbf57305cf9c6c71922bfc8e525660fb",
     "permissions": [
       "net:fetch",
       "messages:send",

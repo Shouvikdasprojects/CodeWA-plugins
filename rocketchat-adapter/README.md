@@ -5,7 +5,7 @@ Development preview of a text-only bridge between direct WhatsApp conversations 
 ![type: extension](https://img.shields.io/badge/type-extension-blue.svg)
 ![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)
 ![built for OpenWA](https://img.shields.io/badge/OpenWA-%E2%89%A5%200.30.0-25D366.svg)
-[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Frmyndharis%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Frocketchat-adapter.json)](https://github.com/rmyndharis/OpenWA-plugins/releases?q=rocketchat-adapter)
+[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Frocketchat-adapter.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=rocketchat-adapter)
 
 ## Details
 
@@ -21,7 +21,7 @@ Development preview of a text-only bridge between direct WhatsApp conversations 
 | **Type** | `extension` |
 | **Requires OpenWA** | ≥ 0.30.0 (tested 0.42.0) |
 | **Keywords** | rocketchat, omnichannel, whatsapp, helpdesk |
-| **Repository** | [OpenWA-plugins/rocketchat-adapter](https://github.com/rmyndharis/OpenWA-plugins/tree/main/rocketchat-adapter) |
+| **Repository** | [OpenWA-plugins/rocketchat-adapter](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/rocketchat-adapter) |
 <!-- END DETAILS -->
 
 ## Features
@@ -189,7 +189,7 @@ Keep the copied `chat-lock.ts`, `host-calls.ts` and `send-outcome.ts` identical 
 
 Only a verified, session-bound webhook can send. Recipients come exclusively from the persisted mappings, never from a phone number supplied by the webhook: the visitor token must match, and the room too unless a message of that contact is just being relayed. Visitor tokens and queued messages and replies are sensitive plugin state; protect the OpenWA data volume and backups. No real credentials belong in commits or fixtures.
 
-Report vulnerabilities privately using the [OpenWA security policy](https://github.com/rmyndharis/OpenWA/security), never a public issue. Plugins execute trusted host code; the worker is not a boundary against a malicious plugin.
+Report vulnerabilities privately using the [OpenWA security policy](https://github.com/Shouvikdasprojects/CodeWA/security), never a public issue. Plugins execute trusted host code; the worker is not a boundary against a malicious plugin.
 
 ### Stored data
 

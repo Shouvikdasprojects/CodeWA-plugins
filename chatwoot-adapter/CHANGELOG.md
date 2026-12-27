@@ -207,7 +207,7 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 
 ### Fixed
 
-- A resolve no longer changes the handover: only an assignee change does. A resolved conversation with no assignee keeps its automation, and an unassignment made at resolve time takes effect ([OpenWA #2070](https://github.com/rmyndharis/OpenWA/issues/2070)).
+- A resolve no longer changes the handover: only an assignee change does. A resolved conversation with no assignee keeps its automation, and an unassignment made at resolve time takes effect ([OpenWA #2070](https://github.com/Shouvikdasprojects/CodeWA/issues/2070)).
 - Release a chat when Chatwoot reports a status change on a conversation with no assignee, which frees chats that 0.9.18 and earlier left held after a resolve.
 
 ## [0.9.18] - 2026-11-12
@@ -728,7 +728,7 @@ into message loss and a gateway-wide stall.
 ### Fixed
 
 - **Setup guide no longer prescribes a mint path that can never verify webhooks**
-  ([OpenWA #821](https://github.com/rmyndharis/OpenWA/issues/821)). It previously told you to mint the
+  ([OpenWA #821](https://github.com/Shouvikdasprojects/CodeWA/issues/821)). It previously told you to mint the
   instance from the dashboard and "paste the Chatwoot webhook secret" there — but the dashboard's
   instance form has no secret field and auto-generates one, which can never match Chatwoot's, so every
   Chatwoot → OpenWA delivery failed HMAC verification with a 401 while inbound (which uses the API

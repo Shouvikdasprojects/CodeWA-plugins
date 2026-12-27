@@ -5,10 +5,10 @@
   "type": "extension",
   "main": "dist/index.js",
   "description": "Interactive, stateful auto-reply: a trigger word starts a greeting + numbered menu, replies traverse a configurable menu tree, and the menu position resets after 15 minutes of inactivity.",
-  "author": "Yudhi Armyndharis <yudhi@rmyndharis.com>",
+  "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
   "license": "MIT",
-  "homepage": "https://github.com/rmyndharis/OpenWA-plugins/tree/main/chat-flow",
-  "repository": "https://github.com/rmyndharis/OpenWA-plugins",
+  "homepage": "https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/chat-flow",
+  "repository": "https://github.com/Shouvikdasprojects/CodeWA-plugins",
   "keywords": [
     "menu",
     "flow",

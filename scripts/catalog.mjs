@@ -34,7 +34,7 @@ function discoverPlugins() {
 // point. `storage:use` reached seven manifests without anything in this repo ever checking the name.
 // The GitHub owners whose Releases this catalogue is allowed to point at. A plugin may credit any
 // author; the ARTIFACT must come from a repo this project publishes.
-const RELEASE_OWNERS = new Set(['rmyndharis']);
+const RELEASE_OWNERS = new Set(['Shouvikdasprojects']);
 
 // Both taken verbatim from PLUGIN-STANDARD.md — the shape at its manifest example and the reserved
 // list at its "Reserved ids" line. Neither was checked anywhere, so a plugin could take an id the

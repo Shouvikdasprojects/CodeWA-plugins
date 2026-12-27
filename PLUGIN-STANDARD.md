@@ -64,8 +64,8 @@ OpenWA-plugins/
   "license": "MIT",            // stored and returned, not rendered
 
   // ── Standard catalog metadata (OpenWA stores but ignores; used by our tooling) ──
-  "homepage": "https://github.com/rmyndharis/OpenWA-plugins/tree/main/my-plugin",
-  "repository": "https://github.com/rmyndharis/OpenWA-plugins",
+  "homepage": "https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/my-plugin",
+  "repository": "https://github.com/Shouvikdasprojects/CodeWA-plugins",
   "keywords": ["…"],
   "status": "stable",           // "stable" | "beta" | "development"
   "minOpenWAVersion": "0.7.0",  // enforced at install and boot load since OpenWA v0.24.0
@@ -532,7 +532,7 @@ review still applies the rules.
       `scripts/download-badges.mjs` (see the `download-badges` workflow) via the `badges` branch.
       Copy this line verbatim, substituting `<id>`:
       ```md
-      [![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Frmyndharis%2FOpenWA-plugins%2Fbadges%2Fdownloads%2F<id>.json)](https://github.com/rmyndharis/OpenWA-plugins/releases?q=<id>)
+      [![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FOpenWA-plugins%2Fbadges%2Fdownloads%2F<id>.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=<id>)
       ```
 2. **Details** — a generated table between `<!-- BEGIN DETAILS … -->` and `<!-- END DETAILS -->`
    (identifier, version, released, status, author, license, type, requires-OpenWA, keywords, repository).
@@ -591,7 +591,7 @@ a provisioned ingress route is a `@Public()` endpoint, so knowing which routes a
 whether they are signed — is information you want *before* the install, not after.
 
 > ⚠️ **They are not a security boundary, and must never be presented as one.**
-> [`docs/30-plugin-sandboxing.md`](https://github.com/rmyndharis/OpenWA/blob/main/docs/30-plugin-sandboxing.md)
+> [`docs/30-plugin-sandboxing.md`](https://github.com/Shouvikdasprojects/CodeWA/blob/main/docs/30-plugin-sandboxing.md)
 > is explicit: a `worker_thread` is a separate V8 context **in the same OS process, under the same
 > user** — not an OS-level sandbox. A plugin keeps `require('fs')`, `process` and raw sockets
 > whatever it declares here, and `net.allow` gates the host-mediated `ctx.net.fetch`, not the

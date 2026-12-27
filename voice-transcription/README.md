@@ -6,7 +6,7 @@
 ![type: extension](https://img.shields.io/badge/type-extension-blue.svg)
 ![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)
 ![built for OpenWA](https://img.shields.io/badge/OpenWA-%E2%89%A5%200.8.0-25D366.svg)
-[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Frmyndharis%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Fvoice-transcription.json)](https://github.com/rmyndharis/OpenWA-plugins/releases?q=voice-transcription)
+[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Fvoice-transcription.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=voice-transcription)
 
 ## Details
 
@@ -17,12 +17,12 @@
 | **Version** | 1.3.21 |
 | **Released** | 2026-12-25 |
 | **Status** | beta |
-| **Author** | Yudhi Armyndharis |
+| **Author** | Yudhi AShouvikdasprojects |
 | **License** | MIT |
 | **Type** | `extension` |
 | **Requires OpenWA** | ≥ 0.8.0 (tested 0.42.0) |
 | **Keywords** | transcription, speech-to-text, stt, whisper, voice, audio, whatsapp, openwa |
-| **Repository** | [OpenWA-plugins/voice-transcription](https://github.com/rmyndharis/OpenWA-plugins/tree/main/voice-transcription) |
+| **Repository** | [OpenWA-plugins/voice-transcription](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/voice-transcription) |
 <!-- END DETAILS -->
 
 ## Features

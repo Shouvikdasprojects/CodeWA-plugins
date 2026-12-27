@@ -7,7 +7,7 @@
 ![type: extension](https://img.shields.io/badge/type-extension-blue.svg)
 ![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)
 ![built for OpenWA](https://img.shields.io/badge/OpenWA-%E2%89%A5%200.8.7-25D366.svg)
-[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Frmyndharis%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Fchatwoot-adapter.json)](https://github.com/rmyndharis/OpenWA-plugins/releases?q=chatwoot-adapter)
+[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Fchatwoot-adapter.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=chatwoot-adapter)
 
 ## Details
 
@@ -18,12 +18,12 @@
 | **Version** | 0.9.33 |
 | **Released** | 2026-12-25 |
 | **Status** | stable |
-| **Author** | Yudhi Armyndharis |
+| **Author** | Yudhi AShouvikdasprojects |
 | **License** | MIT |
 | **Type** | `extension` |
 | **Requires OpenWA** | ≥ 0.8.7 (tested 0.42.0) |
 | **Keywords** | chatwoot, helpdesk, inbox, handover, two-way, agent, whatsapp, openwa |
-| **Repository** | [OpenWA-plugins/chatwoot-adapter](https://github.com/rmyndharis/OpenWA-plugins/tree/main/chatwoot-adapter) |
+| **Repository** | [OpenWA-plugins/chatwoot-adapter](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/chatwoot-adapter) |
 <!-- END DETAILS -->
 
 ## Features
@@ -154,7 +154,7 @@ Set up one of the two, not both.
 
 ## Install
 
-**Option A — dashboard.** Download `chatwoot-adapter.zip` from the [Releases page](https://github.com/rmyndharis/OpenWA-plugins/releases), then dashboard → Plugins → Install → upload.
+**Option A — dashboard.** Download `chatwoot-adapter.zip` from the [Releases page](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases), then dashboard → Plugins → Install → upload.
 
 **Option B — CLI.**
 

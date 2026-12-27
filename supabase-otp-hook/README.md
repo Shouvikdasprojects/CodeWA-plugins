@@ -7,7 +7,7 @@
 ![type: extension](https://img.shields.io/badge/type-extension-blue.svg)
 ![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)
 ![built for OpenWA](https://img.shields.io/badge/OpenWA-%E2%89%A5%200.8.16-25D366.svg)
-[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Frmyndharis%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Fsupabase-otp-hook.json)](https://github.com/rmyndharis/OpenWA-plugins/releases?q=supabase-otp-hook)
+[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Fsupabase-otp-hook.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=supabase-otp-hook)
 
 ## Details
 
@@ -23,7 +23,7 @@
 | **Type** | `extension` |
 | **Requires OpenWA** | ≥ 0.8.16 (tested 0.42.0) |
 | **Keywords** | supabase, auth, otp, sms, whatsapp, verification, standard-webhooks, openwa |
-| **Repository** | [OpenWA-plugins/supabase-otp-hook](https://github.com/rmyndharis/OpenWA-plugins/tree/main/supabase-otp-hook) |
+| **Repository** | [OpenWA-plugins/supabase-otp-hook](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/supabase-otp-hook) |
 <!-- END DETAILS -->
 
 ## Features
@@ -166,7 +166,7 @@ sends codes room:
 
 ## Install
 
-**Option A — dashboard.** Download `supabase-otp-hook.zip` from the [Releases page](https://github.com/rmyndharis/OpenWA-plugins/releases), then dashboard → Plugins → Install → upload.
+**Option A — dashboard.** Download `supabase-otp-hook.zip` from the [Releases page](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases), then dashboard → Plugins → Install → upload.
 
 **Option B — CLI.**
 

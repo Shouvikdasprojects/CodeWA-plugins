@@ -7,8 +7,8 @@
   "description": "Deliver Supabase Auth phone OTPs over WhatsApp.",
   "author": "maplerichie",
   "license": "MIT",
-  "homepage": "https://github.com/rmyndharis/OpenWA-plugins/tree/main/supabase-otp-hook",
-  "repository": "https://github.com/rmyndharis/OpenWA-plugins",
+  "homepage": "https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/supabase-otp-hook",
+  "repository": "https://github.com/Shouvikdasprojects/CodeWA-plugins",
   "keywords": [
     "supabase",
     "auth",

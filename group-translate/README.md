@@ -6,7 +6,7 @@
 ![type: extension](https://img.shields.io/badge/type-extension-blue.svg)
 ![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)
 ![built for OpenWA](https://img.shields.io/badge/OpenWA-%E2%89%A5%200.8.0-25D366.svg)
-[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Frmyndharis%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Fgroup-translate.json)](https://github.com/rmyndharis/OpenWA-plugins/releases?q=group-translate)
+[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Fgroup-translate.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=group-translate)
 
 ## Details
 
@@ -17,12 +17,12 @@
 | **Version** | 1.3.30 |
 | **Released** | 2026-12-25 |
 | **Status** | stable |
-| **Author** | Yudhi Armyndharis |
+| **Author** | Yudhi AShouvikdasprojects |
 | **License** | MIT |
 | **Type** | `extension` |
 | **Requires OpenWA** | ≥ 0.8.0 (tested 0.42.0) |
 | **Keywords** | translation, libretranslate, i18n, groups, whatsapp, openwa |
-| **Repository** | [OpenWA-plugins/group-translate](https://github.com/rmyndharis/OpenWA-plugins/tree/main/group-translate) |
+| **Repository** | [OpenWA-plugins/group-translate](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/group-translate) |
 <!-- END DETAILS -->
 
 ## Features
@@ -109,7 +109,7 @@ curl -X POST "https://your-openwa-host/api/plugins/group-translate/enable" \
 ```
 
 Then, in the group, an admin runs `/tr on`. Or install the packaged `.zip` from
-[Releases](https://github.com/rmyndharis/OpenWA-plugins/releases) via the dashboard **Plugins → Install**.
+[Releases](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases) via the dashboard **Plugins → Install**.
 
 ## Configuration
 
@@ -239,4 +239,4 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 ## License
 
-[MIT](../LICENSE) © Yudhi Armyndharis & OpenWA Contributors.
+[MIT](../LICENSE) © Yudhi AShouvikdasprojects & OpenWA Contributors.

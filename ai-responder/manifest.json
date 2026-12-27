@@ -7,8 +7,8 @@
   "description": "Auto-replies to inbound WhatsApp messages with an OpenAI-compatible Chat Completions API. Single-turn, rate-limited per chat and per session, and last in the responder chain.",
   "author": "Abhinav Raj <92502850+probably-ABHINAV@users.noreply.github.com>",
   "license": "MIT",
-  "homepage": "https://github.com/rmyndharis/OpenWA-plugins/tree/main/ai-responder",
-  "repository": "https://github.com/rmyndharis/OpenWA-plugins",
+  "homepage": "https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/ai-responder",
+  "repository": "https://github.com/Shouvikdasprojects/CodeWA-plugins",
   "keywords": [
     "ai",
     "openai",

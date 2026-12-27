@@ -5,10 +5,10 @@
   "type": "extension",
   "main": "dist/index.js",
   "description": "Logs WhatsApp message events to a Google Sheet via a service account.",
-  "author": "Yudhi Armyndharis <yudhi@rmyndharis.com>",
+  "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
   "license": "MIT",
-  "homepage": "https://github.com/rmyndharis/OpenWA-plugins/tree/main/gsheets-logger",
-  "repository": "https://github.com/rmyndharis/OpenWA-plugins",
+  "homepage": "https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/gsheets-logger",
+  "repository": "https://github.com/Shouvikdasprojects/CodeWA-plugins",
   "keywords": [
     "google-sheets",
     "logging",

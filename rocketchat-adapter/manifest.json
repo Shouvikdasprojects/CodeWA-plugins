@@ -7,8 +7,8 @@
   "description": "Development preview: relay direct WhatsApp text messages to Rocket.Chat Omnichannel and agent text replies back to WhatsApp.",
   "author": "yederlv",
   "license": "MIT",
-  "homepage": "https://github.com/rmyndharis/OpenWA-plugins/tree/main/rocketchat-adapter",
-  "repository": "https://github.com/rmyndharis/OpenWA-plugins",
+  "homepage": "https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/rocketchat-adapter",
+  "repository": "https://github.com/Shouvikdasprojects/CodeWA-plugins",
   "keywords": [
     "rocketchat",
     "omnichannel",

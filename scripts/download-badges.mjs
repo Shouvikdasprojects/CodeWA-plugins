@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = resolve(process.argv[2] ?? join(ROOT, '.badges-out'));
-const REPO = process.env.GITHUB_REPOSITORY ?? 'rmyndharis/OpenWA-plugins';
+const REPO = process.env.GITHUB_REPOSITORY ?? 'Shouvikdasprojects/CodeWA-plugins';
 const SKIP = new Set(['node_modules', 'scripts', 'docs', '.git', '.github', '.superpowers', 'dist', '.remember']);
 
 const pluginIds = readdirSync(ROOT)

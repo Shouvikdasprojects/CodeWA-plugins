@@ -190,8 +190,8 @@ test('every catalog download URL pins the artifact digest', () => {
 const OK = {
   id: 'demo',
   name: 'Demo',
-  repository: 'https://github.com/rmyndharis/OpenWA-plugins',
-  homepage: 'https://github.com/rmyndharis/OpenWA-plugins/tree/main/demo',
+  repository: 'https://github.com/Shouvikdasprojects/CodeWA-plugins',
+  homepage: 'https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/demo',
   sessionScoped: true,
   status: 'beta',
   permissions: ['messages:send'],
@@ -234,7 +234,7 @@ test('a homepage outside the declared repository is refused', () => {
   );
   // A sibling repository under the same owner must not prefix-match.
   assert.throws(
-    () => validateManifest('demo', { ...OK, homepage: 'https://github.com/rmyndharis/OpenWA-plugins-evil' }),
+    () => validateManifest('demo', { ...OK, homepage: 'https://github.com/Shouvikdasprojects/CodeWA-plugins-evil' }),
     /homepage must be a URL under/,
   );
   // Absent is allowed: nothing requires it, and the table falls back to the repository URL.

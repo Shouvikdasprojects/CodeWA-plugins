@@ -5,7 +5,7 @@
 ![type: extension](https://img.shields.io/badge/type-extension-blue.svg)
 ![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)
 ![built for OpenWA](https://img.shields.io/badge/OpenWA-%E2%89%A5%200.7.0-25D366.svg)
-[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2Frmyndharis%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Fafter-hours.json)](https://github.com/rmyndharis/OpenWA-plugins/releases?q=after-hours)
+[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Fafter-hours.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=after-hours)
 
 ## Details
 
@@ -16,12 +16,12 @@
 | **Version** | 0.2.28 |
 | **Released** | 2026-12-25 |
 | **Status** | stable |
-| **Author** | Yudhi Armyndharis |
+| **Author** | Yudhi AShouvikdasprojects |
 | **License** | MIT |
 | **Type** | `extension` |
 | **Requires OpenWA** | ≥ 0.7.0 (tested 0.42.0) |
 | **Keywords** | after-hours, business-hours, away, auto-reply, whatsapp, openwa |
-| **Repository** | [OpenWA-plugins/after-hours](https://github.com/rmyndharis/OpenWA-plugins/tree/main/after-hours) |
+| **Repository** | [OpenWA-plugins/after-hours](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/after-hours) |
 <!-- END DETAILS -->
 
 ## Features
@@ -77,7 +77,7 @@ curl -X POST "https://your-openwa-host/api/plugins/after-hours/enable" \
   -H "X-API-Key: <ADMIN_API_KEY>"
 ```
 
-Or download the packaged `.zip` from [Releases](https://github.com/rmyndharis/OpenWA-plugins/releases)
+Or download the packaged `.zip` from [Releases](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases)
 and upload it in the dashboard **Plugins → Install** (or the **Catalog** tab).
 
 ## Configuration
@@ -142,4 +142,4 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 ## License
 
-[MIT](../LICENSE) © Yudhi Armyndharis & OpenWA Contributors.
+[MIT](../LICENSE) © Yudhi AShouvikdasprojects & OpenWA Contributors.
