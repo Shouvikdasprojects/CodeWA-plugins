@@ -313,7 +313,15 @@ Plugins run in a **sandboxed worker thread**: capabilities and outbound HTTP are
 - Review the manifest's `permissions` and `sessions` before enabling.
 - Store secrets via the dashboard's `secret`-flagged config fields, never in source.
 
-Found a security issue in a plugin here? Please report it privately via the [CodeWA security policy](https://github.com/Shouvikdasprojects/CodeWA/security) rather than opening a public issue.
+Found a security issue in a plugin here? Please report it privately per [SECURITY.md](./SECURITY.md) rather than opening a public issue.
+
+## 👥 Contributors
+
+Thanks to everyone who contributes to **CodeWA Plugins**! Read our [Contributing Guide](./CONTRIBUTING.md) and [Code of Conduct](./CODE_OF_CONDUCT.md).
+
+<a href="https://github.com/Shouvikdasprojects/CodeWA-plugins/graphs/contributors">
+  <img src="https://contrib.rocks/image?repo=Shouvikdasprojects/CodeWA-plugins" alt="CodeWA Plugins Contributors" />
+</a>
 
 ## License
 
