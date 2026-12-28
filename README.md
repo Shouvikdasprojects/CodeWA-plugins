@@ -328,5 +328,5 @@ Thanks to everyone who contributes to **CodeWA Plugins**! Read our [Contributing
 [MIT](LICENSE) © Shouvik Das · CodeWA.
 
 <div align="center">
-<sub>Built for <a href="https://github.com/Shouvikdasprojects/CodeWA">CodeWA</a> — the modern self-hosted WhatsApp API Gateway.</sub>
+<sub>Built for <a href="https://github.com/Shouvikdasprojects/CodeWA">CodeWA</a> by <a href="https://github.com/Shouvikdasprojects">Shouvik Das</a> · <a href="mailto:shouvikdaswork@gmail.com">shouvikdaswork@gmail.com</a></sub>
 </div>
