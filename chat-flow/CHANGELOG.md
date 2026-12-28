@@ -12,7 +12,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.42.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.42.0` and bump `testedOpenWAVersion`.
 
 ## [1.1.30] - 2026-12-24
 
@@ -30,44 +30,44 @@ The version here always matches `manifest.json`'s `version`.
 
 - Phone numbers in a logged error are cut to their last four digits.
 - The settings text of the trigger word says, in all 15 languages, that an empty one starts the flow on any message with text; a sticker or a voice note never started it.
-- The README says that a message of any age is answered while no menu is open, and what quiet hours (OpenWA 0.41.3 and later) and gateway automation rules mean for the replies.
-- Verify compatibility with OpenWA `0.41.5` and bump `testedOpenWAVersion`.
+- The README says that a message of any age is answered while no menu is open, and what quiet hours (CodeWA 0.41.3 and later) and gateway automation rules mean for the replies.
+- Verify compatibility with CodeWA `0.41.5` and bump `testedOpenWAVersion`.
 
 ## [1.1.29] - 2026-12-21
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.41.2` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.41.2` and bump `testedOpenWAVersion`.
 
 ## [1.1.28] - 2026-12-17
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.40.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.40.0` and bump `testedOpenWAVersion`.
 
 ## [1.1.27] - 2026-12-16
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.39.2` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.39.2` and bump `testedOpenWAVersion`.
 
 ## [1.1.26] - 2026-12-14
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.38.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.38.0` and bump `testedOpenWAVersion`.
 
 ## [1.1.25] - 2026-12-08
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.36.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.36.0` and bump `testedOpenWAVersion`.
 
 ## [1.1.24] - 2026-12-03
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.35.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.35.0` and bump `testedOpenWAVersion`.
 - Translate config field descriptions in all 14 dashboard locales.
 - Document in the README what the plugin stores and for how long.
 
@@ -84,19 +84,19 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.34.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.34.0` and bump `testedOpenWAVersion`.
 
 ## [1.1.22] - 2026-11-29
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.33.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.33.0` and bump `testedOpenWAVersion`.
 
 ## [1.1.21] - 2026-11-24
 
 ### Changed
 
-- Extract shared `storage-key.ts` helper and verify compatibility with OpenWA `0.32.1`.
+- Extract shared `storage-key.ts` helper and verify compatibility with CodeWA `0.32.1`.
 
 ### Fixed
 
@@ -108,7 +108,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.31.0.
+- Align plugin metadata with CodeWA v0.31.0.
 - Correct the README: an unmatched reply is answered twice, and the third miss in a row ends the flow quietly.
 - Document that forwarded messages and shared locations are ignored.
 
@@ -126,7 +126,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.30.0.
+- Align plugin metadata with CodeWA v0.30.0.
 - Expose live configuration status through `healthCheck()` and validate menu fields in the config editor before saving.
 
 ### Fixed
@@ -137,13 +137,13 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.1.
+- Align plugin metadata with CodeWA v0.29.1.
 
 ## [1.1.16] - 2026-11-06
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.0.
+- Align plugin metadata with CodeWA v0.29.0.
 
 ### Fixed
 
@@ -160,19 +160,19 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.27.0.
+- Align plugin metadata with CodeWA v0.27.0.
 
 ## [1.1.13] - 2026-10-28
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.26.0.
+- Align plugin metadata with CodeWA v0.26.0.
 
 ## [1.1.12] - 2026-10-15
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.25.0 and complete dashboard translations for all supported locales.
+- Align plugin metadata with CodeWA v0.25.0 and complete dashboard translations for all supported locales.
 
 ### Fixed
 
@@ -196,12 +196,12 @@ The version here always matches `manifest.json`'s `version`.
 ### Fixed
 
 - Catalog orders and product cards no longer start the flow, draw "Invalid option" or spend a miss.
-  From OpenWA 0.23.5 they arrive as `order` and `product`, on Baileys with the order note or product
+  From CodeWA 0.23.5 they arrive as `order` and `product`, on Baileys with the order note or product
   title as the body.
 
 ### Changed
 
-- **Verified against OpenWA v0.23.6** (testedOpenWAVersion 0.23.4 -> 0.23.6).
+- **Verified against CodeWA v0.23.6** (testedOpenWAVersion 0.23.4 -> 0.23.6).
 
 ## [1.1.8] - 2026-09-05
 
@@ -224,7 +224,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- **Verified against OpenWA v0.23.4** (testedOpenWAVersion 0.23.3 -> 0.23.4).
+- **Verified against CodeWA v0.23.4** (testedOpenWAVersion 0.23.3 -> 0.23.4).
 
 ## [1.1.7] - 2026-08-25
 
@@ -240,32 +240,32 @@ The version here always matches `manifest.json`'s `version`.
   `Input matched option` logged the input and the reply text. Release 1.1.3 removed one line of this
   and left the rest. Raising `LOG_LEVEL` to debug no longer turns the plugin log into a transcript.
 
-- A shared contact card or a poll no longer starts the flow or draws "Invalid option". OpenWA 0.23.2
+- A shared contact card or a poll no longer starts the flow or draws "Invalid option". CodeWA 0.23.2
   fills the message body for both (a card carries its vCard, a poll its question), so a non-empty body
   is no longer proof that someone typed at the menu. Business button and list replies are still
   accepted, and a captioned image still reaches the menu as before.
 
 ### Changed
 
-- **Verified against OpenWA v0.23.3** (testedOpenWAVersion 0.23.0 → 0.23.3).
+- **Verified against CodeWA v0.23.3** (testedOpenWAVersion 0.23.0 → 0.23.3).
 
 ## [1.1.6] - 2026-08-20
 
 ### Changed
 
-- **Verified against OpenWA v0.23.0** (testedOpenWAVersion 0.22.0 → 0.23.0).
+- **Verified against CodeWA v0.23.0** (testedOpenWAVersion 0.22.0 → 0.23.0).
 
 ## [1.1.5] - 2026-08-19
 
 ### Changed
 
-- **Verified against OpenWA v0.22.0** (testedOpenWAVersion 0.20.0 → 0.22.0).
+- **Verified against CodeWA v0.22.0** (testedOpenWAVersion 0.20.0 → 0.22.0).
 
 ## [1.1.4] - 2026-08-16
 
 ### Changed
 
-- **Verified against OpenWA v0.20.0** (testedOpenWAVersion 0.19.0 → 0.20.0); the catalog download URL now pins #sha256= for production installs.
+- **Verified against CodeWA v0.20.0** (testedOpenWAVersion 0.19.0 → 0.20.0); the catalog download URL now pins #sha256= for production installs.
 
 ## [1.1.3] — 2026-08-15
 
@@ -279,7 +279,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- **Compatibility re-verified against OpenWA v0.19.0** (testedOpenWAVersion 0.14.0 → 0.19.0). The
+- **Compatibility re-verified against CodeWA v0.19.0** (testedOpenWAVersion 0.14.0 → 0.19.0). The
   manifest passes the v0.19.0 host's load-time validation (manifest, ingress and main-entry
   checks) and the built bundle loads under the loader contract. No capability surface this plugin
   uses changed between 0.14 and 0.19; the v0.19 breaking changes are host-side (API key length,
@@ -290,7 +290,7 @@ The version here always matches `manifest.json`'s `version`.
 ### Changed
 
 - **Declared the `storage:use` permission.** This plugin is a state machine, and its entire state —
-  where each conversation currently sits in the menu tree — lives in plugin storage. OpenWA is moving
+  where each conversation currently sits in the menu tree — lives in plugin storage. CodeWA is moving
   `ctx.storage` behind a permission the manifest has to declare, and without it there is nothing left
   to run on: a contact would get the greeting and the top-level menu, then have their answer read as
   another first message and be sent the same greeting again. This is the one plugin in the catalog for
@@ -304,7 +304,7 @@ is updated to match.
 
 ### Verified
 
-- **Confirmed against a live OpenWA 0.12.1 host**, with a connected WhatsApp session, this plugin
+- **Confirmed against a live CodeWA 0.12.1 host**, with a connected WhatsApp session, this plugin
   enabled alongside four other responder plugins (including faq-bot and after-hours) and driven by real
   messages from a second connected WhatsApp number. A message matching the configured trigger word
   started the menu flow, answered by this plugin and by nothing else — and once the contact was inside
@@ -351,7 +351,7 @@ is updated to match.
 
 - **The editor follows the dashboard's dark theme.** It was always light, so on a dark dashboard it
   appeared as a bright panel in the middle of the dialog. It now uses whichever theme the dashboard
-  reports (OpenWA 0.10.5+), and falls back to the operating system preference on older versions.
+  reports (CodeWA 0.10.5+), and falls back to the operating system preference on older versions.
 
 ## [1.0.6] — 2026-07-18
 
@@ -420,7 +420,7 @@ is updated to match.
 
 ## [1.0.0] — 2026-06-23
 
-First release. Built against the OpenWA v0.7 plugin contract.
+First release. Built against the CodeWA v0.7 plugin contract.
 
 ### Added
 

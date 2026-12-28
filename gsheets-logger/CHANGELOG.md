@@ -12,29 +12,29 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.42.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.42.0` and bump `testedOpenWAVersion`.
 
 ## [0.3.31] - 2026-12-24
 
 ### Fixed
 
-- Rows that were waiting when OpenWA stopped were lost if Google did not answer before the stop was cut short. They are stored first now and sent after the restart.
+- Rows that were waiting when CodeWA stopped were lost if Google did not answer before the stop was cut short. They are stored first now and sent after the restart.
 - A crash lost every row that waited while Google refused appends. Waiting rows are stored once a minute now.
 - After a new key for the same service account, rows that had waited were set aside and never sent. They go out with the new key now. Replace a refused key after this update, not before it: rows an earlier version stored go out only when this version has started once with the key they waited under.
 - After a change of spreadsheet or service account, the old sheet got one more batch and the other waiting rows were never sent. It gets all of them now; what it does not take is sent if it is configured again within 30 days.
-- Rows that came in while Google was slow to take the last ones for the old sheet were lost when OpenWA stopped then. They are stored for the new sheet now.
+- Rows that came in while Google was slow to take the last ones for the old sheet were lost when CodeWA stopped then. They are stored for the new sheet now.
 - An append that Google took more than 15 seconds to answer was sent again every few seconds, so its rows appeared many times. The plugin now waits 29 seconds, and one to ten minutes before the next try when no answer came.
-- Several OpenWA nodes on one storage deleted, repeated or overwrote each other's waiting rows. Each keeps its own now, and takes over those of a node that stopped or crashed.
+- Several CodeWA nodes on one storage deleted, repeated or overwrote each other's waiting rows. Each keeps its own now, and takes over those of a node that stopped or crashed.
 - In a group, `from` held the group, so no column named the member who wrote the message. It holds the member now; `chatId` names the group as before.
 - README: name the errors that a wrong spreadsheet id and a missing tab log, and say how the key file goes into the command that stores the config; pasted as it is, it broke the request.
 - A crafted message with half a surrogate pair or a NUL character could make Google refuse its batch on every try, which holds up every later row. Such characters are written as `�` now.
-- README: say from which OpenWA version whatsapp-web.js button and list replies log as `text`, and that each copy WhatsApp delivers of a photo has a row of its own.
-- README: say what to do when the spreadsheet is full, and which messages OpenWA hands to no plugin.
+- README: say from which CodeWA version whatsapp-web.js button and list replies log as `text`, and that each copy WhatsApp delivers of a photo has a row of its own.
+- README: say what to do when the spreadsheet is full, and which messages CodeWA hands to no plugin.
 
 ### Changed
 
 - Store waiting rows under `buffer:run:<id>` instead of `buffer`, and no longer move any to `buffer:undelivered`. Earlier versions do not read the new keys, so let the rows reach the sheet before a downgrade.
-- Verify compatibility with OpenWA `0.41.5` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.41.5` and bump `testedOpenWAVersion`.
 
 ## [0.3.30] - 2026-12-21
 
@@ -45,19 +45,19 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.41.2` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.41.2` and bump `testedOpenWAVersion`.
 
 ## [0.3.29] - 2026-12-17
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.40.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.40.0` and bump `testedOpenWAVersion`.
 
 ## [0.3.28] - 2026-12-17
 
 ### Fixed
 
-- Store buffered and parked rows as one JSON string per row (`rows: string[]`) instead of nested arrays of cells (`rows: string[][]`). Under OpenWA 0.39.2's 50,000-value limit on `ctx.storage.set`, nested arrays failed once more than 3,332 rows were buffered (and `parkBuffer` / `onDisable` dropped backlogs); compact row strings keep all 5,000 rows around 5,006 values.
+- Store buffered and parked rows as one JSON string per row (`rows: string[]`) instead of nested arrays of cells (`rows: string[][]`). Under CodeWA 0.39.2's 50,000-value limit on `ctx.storage.set`, nested arrays failed once more than 3,332 rows were buffered (and `parkBuffer` / `onDisable` dropped backlogs); compact row strings keep all 5,000 rows around 5,006 values.
 - Decode legacy bare `string[][]`, `{ rows: string[][] }`, and compact `{ rows: string[] }` shapes on every storage read, including `parkBuffer`'s merge of `buffer:undelivered`, so consecutive destination changes keep earlier parked rows without double-encoding.
 - Downgrade note: rolling back to `0.3.27` or earlier while rows are saved in the new `rows: string[]` shape causes the older version to discard those rows as malformed on enable.
 
@@ -65,20 +65,20 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.39.2` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.39.2` and bump `testedOpenWAVersion`.
 
 ## [0.3.26] - 2026-12-14
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.38.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.38.0` and bump `testedOpenWAVersion`.
 
 ## [0.3.25] - 2026-12-08
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.36.0` and bump `testedOpenWAVersion`.
-- Document that from OpenWA `0.36.0` a failed row carries the chat id as the host files it, not as the request wrote it.
+- Verify compatibility with CodeWA `0.36.0` and bump `testedOpenWAVersion`.
+- Document that from CodeWA `0.36.0` a failed row carries the chat id as the host files it, not as the request wrote it.
 
 ### Fixed
 
@@ -88,7 +88,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.35.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.35.0` and bump `testedOpenWAVersion`.
 - Delete undelivered and parked rows the plugin has not written for 30 days, checked when it is enabled and, for parked rows, hourly.
 - Translate config field descriptions in all 14 dashboard locales.
 - Document in the README what the plugin stores and for how long.
@@ -101,19 +101,19 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.34.0` (including `album` failure rows and Baileys `hdCopyOf` events) and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.34.0` (including `album` failure rows and Baileys `hdCopyOf` events) and bump `testedOpenWAVersion`.
 
 ## [0.3.22] - 2026-11-29
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.33.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.33.0` and bump `testedOpenWAVersion`.
 
 ## [0.3.21] - 2026-11-24
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.32.1` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.32.1` and bump `testedOpenWAVersion`.
 
 ### Fixed
 
@@ -124,7 +124,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.31.0.
+- Align plugin metadata with CodeWA v0.31.0.
 - Correct the README on which buffered rows a non-graceful exit loses, and on multi-contact shares.
 
 ## [0.3.19] - 2026-11-12
@@ -139,40 +139,40 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.30.0.
+- Align plugin metadata with CodeWA v0.30.0.
 
 ## [0.3.17] - 2026-11-08
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.1.
+- Align plugin metadata with CodeWA v0.29.1.
 
 ## [0.3.16] - 2026-11-06
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.0.
-- Document OpenWA 0.28.0 Baileys group `message:ack` (`delivered`/`read`) progression and `whatsapp-web.js` system notice filtering.
+- Align plugin metadata with CodeWA v0.29.0.
+- Document CodeWA 0.28.0 Baileys group `message:ack` (`delivered`/`read`) progression and `whatsapp-web.js` system notice filtering.
 
 ## [0.3.15] - 2026-10-31
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.27.0.
-- Document OpenWA 0.27.0 `message:ack` (outbound-only, with foreign-chat receipts dropped on Baileys) and bulk voice-note `message:failed` (`type: "voice"`) behavior.
+- Align plugin metadata with CodeWA v0.27.0.
+- Document CodeWA 0.27.0 `message:ack` (outbound-only, with foreign-chat receipts dropped on Baileys) and bulk voice-note `message:failed` (`type: "voice"`) behavior.
 
 ## [0.3.14] - 2026-10-28
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.26.0.
-- Correct the multi-sheet advice: OpenWA installs a plugin once per gateway, so there is no instance per session.
+- Align plugin metadata with CodeWA v0.26.0.
+- Correct the multi-sheet advice: CodeWA installs a plugin once per gateway, so there is no instance per session.
 
 ## [0.3.13] - 2026-10-15
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.25.0 and complete dashboard translations for all supported locales.
+- Align plugin metadata with CodeWA v0.25.0 and complete dashboard translations for all supported locales.
 
 ### Fixed
 
@@ -199,11 +199,11 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- README: on Baileys, button, template and list replies log as `text` from OpenWA 0.23.6; orders and
+- README: on Baileys, button, template and list replies log as `text` from CodeWA 0.23.6; orders and
   product cards log as `order` and `product` from 0.23.5.
 - README: inbound messages on a chat another plugin holds in a `human` or `closed` handover are not
   logged.
-- **Verified against OpenWA v0.23.6** (testedOpenWAVersion 0.23.4 -> 0.23.6).
+- **Verified against CodeWA v0.23.6** (testedOpenWAVersion 0.23.4 -> 0.23.6).
 
 ## [0.3.9] - 2026-09-05
 
@@ -221,7 +221,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- **Verified against OpenWA v0.23.4** (testedOpenWAVersion 0.23.3 -> 0.23.4).
+- **Verified against CodeWA v0.23.4** (testedOpenWAVersion 0.23.3 -> 0.23.4).
 
 ## [0.3.8] - 2026-08-25
 
@@ -245,27 +245,27 @@ The version here always matches `manifest.json`'s `version`.
 
 - On the Baileys engine the `body` column is now populated for poll, contact card and button-reply rows
   that previously logged an empty body, matching what the whatsapp-web.js engine has always logged.
-  OpenWA 0.23.2 fills the message body for these shapes. Shared events and button replies are logged
+  CodeWA 0.23.2 fills the message body for these shapes. Shared events and button replies are logged
   with `type` `unknown`; a poll is `poll` and a contact card is `contact`.
-- **Verified against OpenWA v0.23.3** (testedOpenWAVersion 0.23.0 → 0.23.3).
+- **Verified against CodeWA v0.23.3** (testedOpenWAVersion 0.23.0 → 0.23.3).
 
 ## [0.3.7] - 2026-08-20
 
 ### Changed
 
-- **Verified against OpenWA v0.23.0** (testedOpenWAVersion 0.22.0 → 0.23.0).
+- **Verified against CodeWA v0.23.0** (testedOpenWAVersion 0.22.0 → 0.23.0).
 
 ## [0.3.6] - 2026-08-19
 
 ### Changed
 
-- **Verified against OpenWA v0.22.0** (testedOpenWAVersion 0.20.0 → 0.22.0).
+- **Verified against CodeWA v0.22.0** (testedOpenWAVersion 0.20.0 → 0.22.0).
 
 ## [0.3.5] - 2026-08-16
 
 ### Changed
 
-- **Verified against OpenWA v0.20.0** (testedOpenWAVersion 0.19.0 → 0.20.0); the catalog download URL now pins #sha256= for production installs.
+- **Verified against CodeWA v0.20.0** (testedOpenWAVersion 0.19.0 → 0.20.0); the catalog download URL now pins #sha256= for production installs.
 
 ## [0.3.4] — 2026-08-15
 
@@ -291,7 +291,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- **Compatibility re-verified against OpenWA v0.19.0** (testedOpenWAVersion 0.14.0 → 0.19.0). The
+- **Compatibility re-verified against CodeWA v0.19.0** (testedOpenWAVersion 0.14.0 → 0.19.0). The
   manifest passes the v0.19.0 host's load-time validation (manifest, ingress and main-entry
   checks) and the built bundle loads under the loader contract. No capability surface this plugin
   uses changed between 0.14 and 0.19; the v0.19 breaking changes are host-side (API key length,
@@ -303,7 +303,7 @@ The version here always matches `manifest.json`'s `version`.
 
 - **Declared the `storage:use` permission.** Rows are batched in memory and the pending batch is kept
   in plugin storage — restored when the plugin starts and written back when it stops — so a restart
-  between flushes does not lose what has not reached the sheet yet. OpenWA is moving `ctx.storage`
+  between flushes does not lose what has not reached the sheet yet. CodeWA is moving `ctx.storage`
   behind a permission the manifest has to declare, and without it that restore and that save are
   refused: the plugin would keep logging happily and lose the pending batch on every restart, which
   is exactly the failure the buffer exists to prevent. Declaring it changes nothing on the hosts you
@@ -324,7 +324,7 @@ The version here always matches `manifest.json`'s `version`.
 
 - **Every non-text send failure was logged as a text message with an empty body.** `message:failed` used
   to fire only from `sendText`, so hardcoding the `type` column to `text` and reading the body from
-  `input.text` was accurate. OpenWA 0.12 routes every sender through one shared failure path that carries
+  `input.text` was accurate. CodeWA 0.12 routes every sender through one shared failure path that carries
   the real `type` — image, video, voice, audio, document, location, contact, poll, sticker, reply, forward
   and bulk (not edit, which has no failure path of its own) — and a media send holds its caption in `caption`, not `text`. An audit sheet is only worth
   what its worst row is worth: a failed invoice photo appeared as a `text` message with nothing in it.
@@ -384,7 +384,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ## [0.2.0] — 2026-06-22
 
-First packaged release. Built and reviewed against OpenWA v0.6.1.
+First packaged release. Built and reviewed against CodeWA v0.6.1.
 
 ### Added
 

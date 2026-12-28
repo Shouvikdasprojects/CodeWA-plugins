@@ -5,8 +5,8 @@
 
 ![type: extension](https://img.shields.io/badge/type-extension-blue.svg)
 ![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)
-![built for OpenWA](https://img.shields.io/badge/OpenWA-%E2%89%A5%200.8.0-25D366.svg)
-[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Fgroup-translate.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=group-translate)
+![built for CodeWA](https://img.shields.io/badge/CodeWA-%E2%89%A5%200.8.0-25D366.svg)
+[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FCodeWA-plugins%2Fbadges%2Fdownloads%2Fgroup-translate.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=group-translate)
 
 ## Details
 
@@ -20,9 +20,9 @@
 | **Author** | Yudhi AShouvikdasprojects |
 | **License** | MIT |
 | **Type** | `extension` |
-| **Requires OpenWA** | ≥ 0.8.0 (tested 0.42.0) |
+| **Requires CodeWA** | ≥ 0.8.0 (tested 0.42.0) |
 | **Keywords** | translation, libretranslate, i18n, groups, whatsapp, openwa |
-| **Repository** | [OpenWA-plugins/group-translate](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/group-translate) |
+| **Repository** | [CodeWA-plugins/group-translate](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/group-translate) |
 <!-- END DETAILS -->
 
 ## Features
@@ -78,12 +78,12 @@ admin or a member an admin gave control to, and `grant` and `revoke` an admin.
    A plain-http backend on a non-loopback host (e.g. `http://libretranslate:5000` inside a Docker
    network) is the one case still outside that: add its `host:port` to the manifest `net.allow` and
    repackage, or put it behind https.
-2. **Allow the address on the OpenWA host if it is loopback or private.** The gateway's SSRF guard
-   blocks those by default, so set the environment variable **`SSRF_ALLOWED_HOSTS`** on the OpenWA host
+2. **Allow the address on the CodeWA host if it is loopback or private.** The gateway's SSRF guard
+   blocks those by default, so set the environment variable **`SSRF_ALLOWED_HOSTS`** on the CodeWA host
    itself — not in this plugin's config — e.g. `SSRF_ALLOWED_HOSTS=localhost,127.0.0.1`. The default
    `libretranslateUrl` *is* a loopback address, so out of the box the plugin cannot reach its backend
    until this is done (see [Security](#security)).
-3. Have OpenWA **≥ 0.8.0** running with a logged-in WhatsApp session for the group(s) you want to translate.
+3. Have CodeWA **≥ 0.8.0** running with a logged-in WhatsApp session for the group(s) you want to translate.
 4. Install and enable the plugin (see [Install](#install)), then have a group admin run `/tr on` from their
    own phone. If the linked number is the group's only admin, make somebody else an admin first.
    Enabling the plugin is silent: it says nothing in any group until someone addresses it with a
@@ -126,39 +126,39 @@ Then, in the group, an admin runs `/tr on`. Or install the packaged `.zip` from
 
 ## Compatibility
 
-Checked against the OpenWA v0.42.0 worker runtime with isolated services. This covers plugin lifecycle, hooks or ingress dispatch, capability calls and per-session configuration. A copy of a photo or video that was already handed over (`hdCopyOf`: HD copies on Baileys from OpenWA 0.34.0, every kind of copy on both engines from 0.41.3) is skipped, so a caption is neither translated twice nor counted twice for language learning. From OpenWA 0.39.0 a plugin may have 8 `net.fetch` calls open at a time (within a global pool of 16): further calls wait their turn, and one the host still refuses is made again without counting against the LibreTranslate circuit breaker. Live WhatsApp sessions, provider authentication and dashboard rendering require separate deployment checks.
+Checked against the CodeWA v0.42.0 worker runtime with isolated services. This covers plugin lifecycle, hooks or ingress dispatch, capability calls and per-session configuration. A copy of a photo or video that was already handed over (`hdCopyOf`: HD copies on Baileys from CodeWA 0.34.0, every kind of copy on both engines from 0.41.3) is skipped, so a caption is neither translated twice nor counted twice for language learning. From CodeWA 0.39.0 a plugin may have 8 `net.fetch` calls open at a time (within a global pool of 16): further calls wait their turn, and one the host still refuses is made again without counting against the LibreTranslate circuit breaker. Live WhatsApp sessions, provider authentication and dashboard rendering require separate deployment checks.
 
-Targets OpenWA **≥ 0.8.0**, the release that introduced `net.allowConfigHosts`. Outbound HTTP itself
+Targets CodeWA **≥ 0.8.0**, the release that introduced `net.allowConfigHosts`. Outbound HTTP itself
 uses the v0.7 `ctx.net.fetch` capability, but on a 0.7.x host only the shipped loopback entries are
 reachable, so any other `libretranslateUrl` is refused and nothing is translated. Declares
 `messages:send`, `engine:read` (for admin checks), `net:fetch`, and `storage:use` (each group's
 settings and its members' languages and display names, see **Stored data** under Security).
 
-OpenWA 0.32.0 itself cannot be used: it refuses the requests a plugin makes after its hook has answered, which
-is when this plugin translates. OpenWA 0.32.1, released the same day, fixed that.
+CodeWA 0.32.0 itself cannot be used: it refuses the requests a plugin makes after its hook has answered, which
+is when this plugin translates. CodeWA 0.32.1, released the same day, fixed that.
 
 A message whose id the engine could not read (whatsapp-web.js after WhatsApp Web renames the field) is
 translated and posted unquoted, since there is nothing to quote.
 
-Shared contact cards are never translated: from OpenWA 0.23.2 a card carries its vCard in the message
+Shared contact cards are never translated: from CodeWA 0.23.2 a card carries its vCard in the message
 body, which would otherwise send a third party's name and number to your translation backend, post a
 machine-translated card into the group, and let language detection pin the sender's language from
 vCard field names. Poll questions are translated normally.
 
-Catalog orders and shared product cards are never translated either. From OpenWA 0.23.5 they arrive
+Catalog orders and shared product cards are never translated either. From CodeWA 0.23.5 they arrive
 typed `order` and `product` on both engines, and on Baileys they now carry the order note or the
 product title as the body. Earlier hosts deliver both as `unknown`, which the plugin cannot tell apart
 from other messages. On Baileys a share of a whole catalog still arrives as `unknown` with the catalog
 title as its body, and is translated like any other text.
 
-Messages delivered late are not acted on. From OpenWA 0.23.6 a Baileys session delivers, after it
+Messages delivered late are not acted on. From CodeWA 0.23.6 a Baileys session delivers, after it
 reconnects, the messages WhatsApp queued while it was disconnected. A message that reaches the plugin
 more than 5 minutes after it was sent is not translated, and a `/tr` command that late is not run,
 though it is still kept from other bots: send it again once the session is back. The check compares
 the message's WhatsApp send time with the gateway's clock, so keep that clock in sync.
 
 Forwarded messages are translated into the group's languages, including the forwarder's own, without
-teaching or switching the forwarder's learned language or running a `/tr` command. From OpenWA 0.29.1
+teaching or switching the forwarder's learned language or running a `/tr` command. From CodeWA 0.29.1
 both engines flag a forwarded message with `isForwarded`.
 
 ### Per-session config
@@ -174,9 +174,9 @@ rebuilt only when the signature changes.
 Commands for one group remain serialized across coordinator rebuilds, so an older command cannot
 overwrite a later command after a configuration update. Different groups can still run concurrently.
 
-**Per-session backend caching:** sessions pointing at different LibreTranslate instances keep separate cached coordinator slots (up to 64 per-session override slots, LRU-evicted) so their circuit-breaker states do not overwrite each other. OpenWA installs a plugin once per gateway (a second install of the same id is refused with `409`), and per-session overrides on `libretranslateUrl` work out of the box within that cache budget.
+**Per-session backend caching:** sessions pointing at different LibreTranslate instances keep separate cached coordinator slots (up to 64 per-session override slots, LRU-evicted) so their circuit-breaker states do not overwrite each other. CodeWA installs a plugin once per gateway (a second install of the same id is refused with `409`), and per-session overrides on `libretranslateUrl` work out of the box within that cache budget.
 
-**Host overrides and the API key.** From OpenWA 0.26.0 a per-session override that points
+**Host overrides and the API key.** From CodeWA 0.26.0 a per-session override that points
 `libretranslateUrl` at another origin than the base config does not inherit the stored
 `libretranslateApiKey`. A LibreTranslate that needs a key must get it in that override, otherwise
 requests go out without one.
@@ -206,7 +206,7 @@ Commands that change group state are admin-gated via `ctx.engine.getGroupInfo`. 
 author under its `@lid` privacy id, the plugin resolves that to the author's phone identity through
 `ctx.engine.canonicalChatId` and `ctx.engine.getContactById` before comparing. Resolution widens
 *recognition*, never permission: an author who resolves to someone outside the admin and
-delegated-controller lists is still refused. Where the group lists an admin by phone number and OpenWA
+delegated-controller lists is still refused. Where the group lists an admin by phone number and CodeWA
 cannot tell that it belongs to the author's privacy id, the command is refused too; another admin can then
 hand over control with `/tr grant @member`. A group's creator counts as admin only while the group lists
 them as one. If WhatsApp does not return the group's admin list, nobody counts as an admin for that command (delegated
@@ -230,7 +230,7 @@ days after they last wrote, unless an admin pins it with `/tr setlang`. A settin
 command (`/tr setlang`, `/tr ignore`, `/tr grant`) is kept until it is changed or the plugin is
 uninstalled, display name included, even for a group the account has left, so an ignored member is not
 translated again by accident. The expiry is checked whenever the group's state is saved,
-when the plugin is enabled and hourly while it runs. Message text is never stored. From OpenWA 0.11.0,
+when the plugin is enabled and hourly while it runs. Message text is never stored. From CodeWA 0.11.0,
 uninstalling the plugin deletes all of it.
 
 ## Changelog
@@ -239,4 +239,4 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 ## License
 
-[MIT](../LICENSE) © Yudhi AShouvikdasprojects & OpenWA Contributors.
+[MIT](../LICENSE) © Yudhi AShouvikdasprojects & CodeWA Contributors.

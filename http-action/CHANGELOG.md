@@ -9,18 +9,18 @@ and the top entry's version must match `manifest.json`.
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.42.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.42.0` and bump `testedOpenWAVersion`.
 
 ## [0.2.31] - 2026-12-24
 
 ### Fixed
 
-- Send the reply to a `POST` later when OpenWA refused it, for example in quiet hours or while the session was not connected. The contact heard nothing, and sending the command again made the write twice.
-- Tell the contact that the result is not confirmed when OpenWA stopped while the backend worked on a `POST`. The contact heard nothing.
-- Answer every command of a backlog. OpenWA lets a plugin have 32 calls open, so after an outage most contacts heard nothing.
+- Send the reply to a `POST` later when CodeWA refused it, for example in quiet hours or while the session was not connected. The contact heard nothing, and sending the command again made the write twice.
+- Tell the contact that the result is not confirmed when CodeWA stopped while the backend worked on a `POST`. The contact heard nothing.
+- Answer every command of a backlog. CodeWA lets a plugin have 32 calls open, so after an outage most contacts heard nothing.
 - Reply without the quote when the command was deleted meanwhile. The reply was lost.
 - Stop inviting another try after a `POST` answered 502, 504, 520 or 524: a proxy got no answer from the backend, and the write may have happened.
-- Invite another try after a `POST` that never left OpenWA, as when the host name cannot be resolved. The contact was sent to the operator.
+- Invite another try after a `POST` that never left CodeWA, as when the host name cannot be resolved. The contact was sent to the operator.
 - Ignore the file name of a document sent without a caption. whatsapp-web.js delivers it as the text, so a file named like a command ran the action.
 - Run no action for a message of WhatsApp's own assistant.
 - Cut phone numbers, and the path and query of a request, from logged errors.
@@ -32,12 +32,12 @@ and the top entry's version must match `manifest.json`.
 - Keep all digits of a whole number above 2^53 in the backend's answer (Node.js 22 and later).
 - Read a JSON answer that starts with a byte order mark.
 - The `baseUrl` text in all 15 languages: without it the plugin does not start.
-- README: which copies of a photo are skipped on which OpenWA version, which messages arrive as `unknown`, that OpenWA 0.32.0 cannot be used, that it follows no redirect, and that values in `request.query` are not masked.
+- README: which copies of a photo are skipped on which CodeWA version, which messages arrive as `unknown`, that CodeWA 0.32.0 cannot be used, that it follows no redirect, and that values in `request.query` are not masked.
 
 ### Changed
 
 - Send header values as UTF-8. A backend that reads headers as Latin-1 now sees accented letters differently.
-- Verify compatibility with OpenWA `0.41.5` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.41.5` and bump `testedOpenWAVersion`.
 
 ### Added
 
@@ -54,44 +54,44 @@ and the top entry's version must match `manifest.json`.
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.41.2` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.41.2` and bump `testedOpenWAVersion`.
 
 ## [0.2.29] - 2026-12-17
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.40.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.40.0` and bump `testedOpenWAVersion`.
 
 ## [0.2.28] - 2026-12-16
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.39.2` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.39.2` and bump `testedOpenWAVersion`.
 
 ## [0.2.27] - 2026-12-14
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.38.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.38.0` and bump `testedOpenWAVersion`.
 
 ## [0.2.26] - 2026-12-11
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.37.0` and bump `testedOpenWAVersion`.
-- Document that from OpenWA `0.37.0` a Baileys reply cut short by a reconnect or stop before anything was written, or whose recipient lookup goes unanswered, reports that nothing was sent, so the chat's cooldown slot is given back.
+- Verify compatibility with CodeWA `0.37.0` and bump `testedOpenWAVersion`.
+- Document that from CodeWA `0.37.0` a Baileys reply cut short by a reconnect or stop before anything was written, or whose recipient lookup goes unanswered, reports that nothing was sent, so the chat's cooldown slot is given back.
 
 ## [0.2.25] - 2026-12-08
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.36.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.36.0` and bump `testedOpenWAVersion`.
 
 ## [0.2.24] - 2026-12-03
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.35.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.35.0` and bump `testedOpenWAVersion`.
 - Translate config field descriptions in all 14 dashboard locales.
 - Document in the README what the plugin stores and for how long.
 
@@ -110,19 +110,19 @@ and the top entry's version must match `manifest.json`.
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.34.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.34.0` and bump `testedOpenWAVersion`.
 
 ## [0.2.22] - 2026-11-29
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.33.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.33.0` and bump `testedOpenWAVersion`.
 
 ## [0.2.21] - 2026-11-24
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.32.1` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.32.1` and bump `testedOpenWAVersion`.
 
 ### Fixed
 
@@ -135,7 +135,7 @@ and the top entry's version must match `manifest.json`.
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.31.0.
+- Align plugin metadata with CodeWA v0.31.0.
 
 ## [0.2.19] - 2026-11-12
 
@@ -148,7 +148,7 @@ and the top entry's version must match `manifest.json`.
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.30.0.
+- Align plugin metadata with CodeWA v0.30.0.
 
 ### Fixed
 
@@ -158,13 +158,13 @@ and the top entry's version must match `manifest.json`.
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.1.
+- Align plugin metadata with CodeWA v0.29.1.
 
 ## [0.2.16] - 2026-11-06
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.0.
+- Align plugin metadata with CodeWA v0.29.0.
 
 ## [0.2.15] - 2026-10-31
 
@@ -177,20 +177,20 @@ and the top entry's version must match `manifest.json`.
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.27.0.
+- Align plugin metadata with CodeWA v0.27.0.
 
 ## [0.2.13] - 2026-10-28
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.26.0.
-- Document that a per-session override that points `baseUrl` at another origin must also set `authToken`, which OpenWA 0.26.0 no longer inherits.
+- Align plugin metadata with CodeWA v0.26.0.
+- Document that a per-session override that points `baseUrl` at another origin must also set `authToken`, which CodeWA 0.26.0 no longer inherits.
 
 ## [0.2.12] - 2026-10-15
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.25.0 and complete dashboard translations for all supported locales.
+- Align plugin metadata with CodeWA v0.25.0 and complete dashboard translations for all supported locales.
 
 ## [0.2.11] - 2026-09-24
 
@@ -203,18 +203,18 @@ and the top entry's version must match `manifest.json`.
 ### Fixed
 
 - A `POST` command that arrives more than five minutes late, as queued messages do after a Baileys
-  reconnect from OpenWA 0.23.6, is no longer run; the contact is asked to send it again.
+  reconnect from CodeWA 0.23.6, is no longer run; the contact is asked to send it again.
 
 ## [0.2.9] - 2026-09-23
 
 ### Fixed
 
-- A catalog order or a shared product card no longer triggers an action: from OpenWA 0.23.5 Baileys
+- A catalog order or a shared product card no longer triggers an action: from CodeWA 0.23.5 Baileys
   fills its body with the order note or product title.
 
 ### Changed
 
-- **Verified against OpenWA v0.23.6** (testedOpenWAVersion 0.23.4 -> 0.23.6).
+- **Verified against CodeWA v0.23.6** (testedOpenWAVersion 0.23.4 -> 0.23.6).
 
 ## [0.2.8] - 2026-09-05
 
@@ -229,7 +229,7 @@ and the top entry's version must match `manifest.json`.
 
 ### Changed
 
-- **Verified against OpenWA v0.23.4** (testedOpenWAVersion 0.23.3 -> 0.23.4).
+- **Verified against CodeWA v0.23.4** (testedOpenWAVersion 0.23.3 -> 0.23.4).
 
 ## [0.2.7] - 2026-08-25
 
@@ -247,32 +247,32 @@ and the top entry's version must match `manifest.json`.
 
 ### Fixed
 
-- A poll or a shared contact card no longer triggers an action. OpenWA 0.23.2 fills the message body for
+- A poll or a shared contact card no longer triggers an action. CodeWA 0.23.2 fills the message body for
   both, so a poll titled with a configured prefix could fire a real request against the configured
   backend and claim the message. Business button and list replies still trigger actions.
 - A whitespace-only body is ignored, matching the guard the other command plugins use.
 
 ### Changed
 
-- **Verified against OpenWA v0.23.3** (testedOpenWAVersion 0.23.0 → 0.23.3).
+- **Verified against CodeWA v0.23.3** (testedOpenWAVersion 0.23.0 → 0.23.3).
 
 ## [0.2.6] - 2026-08-20
 
 ### Changed
 
-- **Verified against OpenWA v0.23.0** (testedOpenWAVersion 0.22.0 → 0.23.0).
+- **Verified against CodeWA v0.23.0** (testedOpenWAVersion 0.22.0 → 0.23.0).
 
 ## [0.2.5] - 2026-08-19
 
 ### Changed
 
-- **Verified against OpenWA v0.22.0** (testedOpenWAVersion 0.20.0 → 0.22.0).
+- **Verified against CodeWA v0.22.0** (testedOpenWAVersion 0.20.0 → 0.22.0).
 
 ## [0.2.4] - 2026-08-16
 
 ### Changed
 
-- **Verified against OpenWA v0.20.0** (testedOpenWAVersion 0.19.0 → 0.20.0); the catalog download URL now pins #sha256= for production installs.
+- **Verified against CodeWA v0.20.0** (testedOpenWAVersion 0.19.0 → 0.20.0); the catalog download URL now pins #sha256= for production installs.
 
 ## [0.2.3] — 2026-08-15
 
@@ -286,7 +286,7 @@ and the top entry's version must match `manifest.json`.
 
 ### Changed
 
-- **Compatibility re-verified against OpenWA v0.19.0** (testedOpenWAVersion 0.14.0 → 0.19.0). The
+- **Compatibility re-verified against CodeWA v0.19.0** (testedOpenWAVersion 0.14.0 → 0.19.0). The
   manifest passes the v0.19.0 host's load-time validation (manifest, ingress and main-entry
   checks) and the built bundle loads under the loader contract. No capability surface this plugin
   uses changed between 0.14 and 0.19; the v0.19 breaking changes are host-side (API key length,
@@ -298,7 +298,7 @@ and the top entry's version must match `manifest.json`.
 
 - **Declared the `storage:use` permission.** Answered commands are recorded in plugin storage for
   three days, and that record is what makes a command idempotent: if the host redelivers a message,
-  the marker is what stops the REST call being made a second time. OpenWA is moving `ctx.storage`
+  the marker is what stops the REST call being made a second time. CodeWA is moving `ctx.storage`
   behind a permission the manifest has to declare, and without it those markers cannot be written or
   read. This plugin's job is to cause side effects in someone else's system, so losing idempotency
   does not degrade the plugin — it means one WhatsApp command can create two orders, two tickets, or
@@ -310,7 +310,7 @@ and the top entry's version must match `manifest.json`.
 ### Changed
 
 - **Status promoted from `beta` to `stable`.** No behaviour changed in this release. A manual install
-  smoke on a real OpenWA 0.12.1 host — the one check that cannot be automated — has now been run in
+  smoke on a real CodeWA 0.12.1 host — the one check that cannot be automated — has now been run in
   full and passed: install from package, configure, and enable; a POST command with path and JSON-body
   templating (reply carried the templated body, the sender's phone number resolved correctly, the
   configured bearer credential reached the upstream); a command against an upstream 404 (the configured
@@ -371,7 +371,7 @@ and the top entry's version must match `manifest.json`.
 ## [0.1.1] — 2026-07-27
 
 ### Fixed
-- **`minOpenWAVersion` corrected from 0.8.7 to 0.8.0.** Both capabilities http-action relies on — `conversation:send` and `net.allowConfigHosts` — shipped in OpenWA 0.8.0 (the Integration Fabric release). The 0.8.7 floor was overstated and refused an install on servers that would in fact run the plugin correctly.
+- **`minOpenWAVersion` corrected from 0.8.7 to 0.8.0.** Both capabilities http-action relies on — `conversation:send` and `net.allowConfigHosts` — shipped in CodeWA 0.8.0 (the Integration Fabric release). The 0.8.7 floor was overstated and refused an install on servers that would in fact run the plugin correctly.
 
 ## [0.1.0] — 2026-07-11
 

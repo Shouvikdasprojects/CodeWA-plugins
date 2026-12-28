@@ -10,16 +10,16 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.42.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.42.0` and bump `testedOpenWAVersion`.
 
 ## [0.9.32] - 2026-12-24
 
 ### Fixed
 
 - Do not send a customer the business's own message again when Chatwoot's answer to the mirrored or imported copy is lost.
-- Show an agent reply that OpenWA refused or could not send as failed in Chatwoot, with the reason, and count it in the plugin health.
+- Show an agent reply that CodeWA refused or could not send as failed in Chatwoot, with the reason, and count it in the plugin health.
 - Send a failed reply again when the agent presses Retry in Chatwoot. The webhook needs `message_updated` for it.
-- Do not send a failed reply any more that the agent has deleted in Chatwoot. OpenWA's repeat of the delivery still sent it.
+- Do not send a failed reply any more that the agent has deleted in Chatwoot. CodeWA's repeat of the delivery still sent it.
 - Do not send a reply a second time after a send without an answer when `relayOwnMessages` or `relayGroups` is off.
 - Send bold, italic, links and line breaks of an agent reply in WhatsApp's own formatting; customers saw `**bold**` and a backslash at every line break.
 - Send a voice message recorded in Chatwoot as an audio file that plays. Only an Ogg/Opus file goes out as a voice note.
@@ -29,12 +29,12 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 - Send an agent's reply and apply an assignment at once while the history of the chat is still being imported.
 - Send an attachment of an agent only once Chatwoot has stored it. Asked for at once it was often missing, and arrived a minute late, or could arrive cut off.
 - Do not send the attachments of a reply again that went out before a later one failed.
-- Order agent replies per conversation instead of per instance when OpenWA runs with its queue.
+- Order agent replies per conversation instead of per instance when CodeWA runs with its queue.
 - Keep a chat in its Chatwoot conversation when a proxy in front of Chatwoot answers `404` during a restart; only Chatwoot's own `404` starts a new one.
 - Keep the identifier another system gave a Chatwoot contact when the adapter adopts the contact by phone number.
 - Keep a contact WhatsApp names once by phone number and once by privacy id in one Chatwoot conversation. A lost link left the chat dead in both directions.
 - Mirror an own message sent to the phone number of a contact whose chat is linked under the privacy id.
-- Queue a message instead of opening a second conversation while OpenWA cannot look up whose privacy id it is, as after a reconnect with many chats.
+- Queue a message instead of opening a second conversation while CodeWA cannot look up whose privacy id it is, as after a reconnect with many chats.
 - Show an answer below the message it answers in a chat named by privacy id, and no longer lose the first one in a new chat.
 - Give each WhatsApp number its own conversation with a customer who writes to several numbers of one inbox. An agent reply went out from both numbers, or from none.
 - Send agent replies again after a WhatsApp session was deleted and paired anew, from its own number also when the customer writes to another number of the inbox.
@@ -43,13 +43,13 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 - Hold a chat for the agent Chatwoot assigned while the conversation was created, or before the adapter linked it.
 - Keep the messages that arrive while Chatwoot is unreachable or refuses the API token, for up to 7 days, and post them in order afterwards. They were dropped after two and a half minutes.
 - Retry an own message whose relay to Chatwoot failed; it was dropped after one attempt.
-- Relay a message that was on its way when OpenWA or the plugin stopped.
+- Relay a message that was on its way when CodeWA or the plugin stopped.
 - Keep the messages of a chat in order when one of them has to be retried.
 - Do not post a message twice when Chatwoot's answer to the first attempt is lost.
 - Relay queued messages as soon as their session connects after a restart, or a new API token is saved, instead of with the next message.
 - Report the plugin as unhealthy when messages have waited for Chatwoot for more than two and a half minutes.
 - Report the plugin as unhealthy, with the reason, when nothing can be relayed for a session because of its settings. Its messages were skipped while the health stayed green.
-- Cut the phone number out of errors of OpenWA in the log, the plugin health and the failed deliveries it stores.
+- Cut the phone number out of errors of CodeWA in the log, the plugin health and the failed deliveries it stores.
 - Move a queued message whose conversation was deleted in Chatwoot to a new one instead of dropping it after five attempts.
 - Post the first message of a chat at its place in the imported history; what followed it came first.
 - Relay the file of a message that arrives while the history of its chat is imported; the import posted it without the file.
@@ -64,7 +64,7 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 - Name a file that does not fit into the plugin's memory beside others instead of carrying it. Several large files at once stopped the plugin until somebody enabled it again.
 - Say what a message came with (`📷 Photo`, `📎 contract.pdf`) above its caption when the file does not reach Chatwoot; the agent saw the caption alone.
 - Quote the text a customer answers when that is an agent's reply, or another message Chatwoot cannot link.
-- Do not label messages sent to a group through OpenWA as `unknown`.
+- Do not label messages sent to a group through CodeWA as `unknown`.
 - Go on relaying in both directions when the plugin storage has reached its limit, for new chats too, and say so in the plugin health. The customers' messages were lost, and an agent's reply went out five times.
 - Allow an attachment upload to Chatwoot 30 seconds instead of 15.
 - Keep the chat links and de-dup markers stored beside a failed storage read; the message or agent reply that met it is tried again instead of dropped.
@@ -75,8 +75,8 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 - Say in the settings that the history import needs the whatsapp-web.js engine, and that the import of all chats starts with the next message.
 - Ask for the access token of an agent or administrator only. The settings also offered an agent bot's, which Chatwoot lets look up no contact.
 - Document how to enter the ingress secret in the dashboard, and that auto-assignment holds every new chat.
-- Document that OpenWA 0.32.0 does not work with the adapter, and that `RESOLVE_LID_TO_PHONE` changes nothing for it.
-- Verify compatibility with OpenWA `0.41.5` and bump `testedOpenWAVersion`.
+- Document that CodeWA 0.32.0 does not work with the adapter, and that `RESOLVE_LID_TO_PHONE` changes nothing for it.
+- Verify compatibility with CodeWA `0.41.5` and bump `testedOpenWAVersion`.
 
 ## [0.9.31] - 2026-12-21
 
@@ -93,32 +93,32 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.41.2`, bump `testedOpenWAVersion`, and document OpenWA `0.41.0` built-in automation-rule handover suppression and `INGRESS_RETENTION_DAYS` mapping cleanup.
+- Verify compatibility with CodeWA `0.41.2`, bump `testedOpenWAVersion`, and document CodeWA `0.41.0` built-in automation-rule handover suppression and `INGRESS_RETENTION_DAYS` mapping cleanup.
 
 ## [0.9.30] - 2026-12-17
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.40.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.40.0` and bump `testedOpenWAVersion`.
 
 ## [0.9.29] - 2026-12-16
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.39.2` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.39.2` and bump `testedOpenWAVersion`.
 
 ## [0.9.28] - 2026-12-14
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.38.0`, bump `testedOpenWAVersion`, and document Baileys outbound SVG and >50M-pixel image refusal (`400`) plus wildcard instance base-config isolation.
+- Verify compatibility with CodeWA `0.38.0`, bump `testedOpenWAVersion`, and document Baileys outbound SVG and >50M-pixel image refusal (`400`) plus wildcard instance base-config isolation.
 
 ## [0.9.27] - 2026-12-08
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.36.0` and bump `testedOpenWAVersion`.
-- Document that from OpenWA `0.36.0` the host returns held chats to the bots when the plugin leaves their session, and deletes its conversation mappings on uninstall.
+- Verify compatibility with CodeWA `0.36.0` and bump `testedOpenWAVersion`.
+- Document that from CodeWA `0.36.0` the host returns held chats to the bots when the plugin leaves their session, and deletes its conversation mappings on uninstall.
 - Document that imported history shows the import time and does not carry profile pictures or pinned chats.
 
 ### Fixed
@@ -129,8 +129,8 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.35.0` and bump `testedOpenWAVersion`.
-- Document that agent attachments need OpenWA `0.34.1` or later, the first host that follows the redirect a Chatwoot attachment link answers with.
+- Verify compatibility with CodeWA `0.35.0` and bump `testedOpenWAVersion`.
+- Document that agent attachments need CodeWA `0.34.1` or later, the first host that follows the redirect a Chatwoot attachment link answers with.
 - Translate config field descriptions in all 14 dashboard locales.
 - Document in the README what the plugin stores and for how long.
 
@@ -154,19 +154,19 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.34.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.34.0` and bump `testedOpenWAVersion`.
 
 ## [0.9.24] - 2026-11-29
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.33.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.33.0` and bump `testedOpenWAVersion`.
 
 ## [0.9.23] - 2026-11-24
 
 ### Changed
 
-- Extract shared `storage-key.ts` helper and verify compatibility with OpenWA `0.32.1`.
+- Extract shared `storage-key.ts` helper and verify compatibility with CodeWA `0.32.1`.
 
 ### Fixed
 
@@ -179,7 +179,7 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.31.0.
+- Align plugin metadata with CodeWA v0.31.0.
 - Title a bulk-backfilled contact by the chat phone when the engine lists no name for it.
 - Document the link preview default of the session and the behavior of a quoted reply after an ambiguous send.
 
@@ -207,7 +207,7 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 
 ### Fixed
 
-- A resolve no longer changes the handover: only an assignee change does. A resolved conversation with no assignee keeps its automation, and an unassignment made at resolve time takes effect ([OpenWA #2070](https://github.com/Shouvikdasprojects/CodeWA/issues/2070)).
+- A resolve no longer changes the handover: only an assignee change does. A resolved conversation with no assignee keeps its automation, and an unassignment made at resolve time takes effect ([CodeWA #2070](https://github.com/Shouvikdasprojects/CodeWA/issues/2070)).
 - Release a chat when Chatwoot reports a status change on a conversation with no assignee, which frees chats that 0.9.18 and earlier left held after a resolve.
 
 ## [0.9.18] - 2026-11-12
@@ -221,7 +221,7 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.30.0.
+- Align plugin metadata with CodeWA v0.30.0.
 
 ### Fixed
 
@@ -231,13 +231,13 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.1.
+- Align plugin metadata with CodeWA v0.29.1.
 
 ## [0.9.15] - 2026-11-06
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.0.
+- Align plugin metadata with CodeWA v0.29.0.
 
 ### Fixed
 
@@ -256,20 +256,20 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.27.0.
+- Align plugin metadata with CodeWA v0.27.0.
 
 ## [0.9.12] - 2026-10-28
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.26.0.
-- Document that an override or instance that points `baseUrl` at another origin must also set `apiToken`, which OpenWA 0.26.0 no longer inherits.
+- Align plugin metadata with CodeWA v0.26.0.
+- Document that an override or instance that points `baseUrl` at another origin must also set `apiToken`, which CodeWA 0.26.0 no longer inherits.
 
 ## [0.9.11] - 2026-10-15
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.25.0 and complete dashboard translations for all supported locales.
+- Align plugin metadata with CodeWA v0.25.0 and complete dashboard translations for all supported locales.
 
 ### Fixed
 
@@ -293,9 +293,9 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 ### Changed
 
 - A catalog order now reaches Chatwoot as `🛒 Order <id>` with the customer's note, and a shared product
-  card as its title and product id with any accompanying text, instead of bare text. Needs OpenWA 0.23.5.
+  card as its title and product id with any accompanying text, instead of bare text. Needs CodeWA 0.23.5.
 - README: messages from a disconnect show in Chatwoot at relay time, in arrival order.
-- **Verified against OpenWA v0.23.6** (testedOpenWAVersion 0.23.4 -> 0.23.6).
+- **Verified against CodeWA v0.23.6** (testedOpenWAVersion 0.23.4 -> 0.23.6).
 
 ## [0.9.8] - 2026-09-18
 
@@ -350,14 +350,14 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 
 ### Changed
 
-- **Verified against OpenWA v0.23.4** (testedOpenWAVersion 0.23.3 -> 0.23.4).
+- **Verified against CodeWA v0.23.4** (testedOpenWAVersion 0.23.3 -> 0.23.4).
 
 ## [0.9.6] - 2026-08-25
 
 ### Fixed
 
 - **A queued message is never re-posted to another tenant's Chatwoot.** A session's config resolves only
-  while OpenWA is dispatching an event for that session, but the retry queue is plugin-global and drained
+  while CodeWA is dispatching an event for that session, but the retry queue is plugin-global and drained
   on a timer, so every queued entry was re-posted with the base account's origin, token, account id and
   inbox. On a multi-tenant install that put one tenant's customer message into another tenant's helpdesk
   when the conversation id happened to exist there, and dead-lettered it after five attempts when it did
@@ -378,28 +378,28 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 
 - On the Baileys engine a poll question, a shared event name, a tapped button label and a shared
   contact's vCard now appear as the Chatwoot message text instead of the type marker, matching what the
-  whatsapp-web.js engine has always relayed. OpenWA 0.23.2 fills the message body for these shapes. The
+  whatsapp-web.js engine has always relayed. CodeWA 0.23.2 fills the message body for these shapes. The
   markers still appear when the shape carries no text. In a group these messages now also carry the
   sender prefix that the marker never had.
-- **Verified against OpenWA v0.23.3** (testedOpenWAVersion 0.23.0 → 0.23.3).
+- **Verified against CodeWA v0.23.3** (testedOpenWAVersion 0.23.0 → 0.23.3).
 
 ## [0.9.5] - 2026-08-20
 
 ### Changed
 
-- **Verified against OpenWA v0.23.0** (testedOpenWAVersion 0.22.0 → 0.23.0).
+- **Verified against CodeWA v0.23.0** (testedOpenWAVersion 0.22.0 → 0.23.0).
 
 ## [0.9.4] - 2026-08-19
 
 ### Changed
 
-- **Verified against OpenWA v0.22.0** (testedOpenWAVersion 0.20.0 → 0.22.0).
+- **Verified against CodeWA v0.22.0** (testedOpenWAVersion 0.20.0 → 0.22.0).
 
 ## [0.9.3] - 2026-08-16
 
 ### Changed
 
-- **Verified against OpenWA v0.20.0** (testedOpenWAVersion 0.19.0 → 0.20.0); the catalog download URL now pins #sha256= for production installs.
+- **Verified against CodeWA v0.20.0** (testedOpenWAVersion 0.19.0 → 0.20.0); the catalog download URL now pins #sha256= for production installs.
 
 ## [0.9.2] — 2026-08-15
 
@@ -437,7 +437,7 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 
 ### Changed
 
-- **Compatibility re-verified against OpenWA v0.19.0** (testedOpenWAVersion 0.14.0 → 0.19.0). The
+- **Compatibility re-verified against CodeWA v0.19.0** (testedOpenWAVersion 0.14.0 → 0.19.0). The
   manifest passes the v0.19.0 host's load-time validation (manifest, ingress and main-entry
   checks) and the built bundle loads under the loader contract. No capability surface this plugin
   uses changed between 0.14 and 0.19; the v0.19 breaking changes are host-side (API key length,
@@ -453,7 +453,7 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
   conversation instead of continuing the existing one), the de-duplication buckets (without them a
   redelivered message is posted to Chatwoot twice), the retry queue (without it a message that arrives
   while Chatwoot is briefly unreachable is simply lost), and the one-shot bulk-import marker (without
-  it a re-enable re-imports history that is already there). OpenWA is moving `ctx.storage` behind a
+  it a re-enable re-imports history that is already there). CodeWA is moving `ctx.storage` behind a
   permission the manifest has to declare; without it all four are refused. Declaring it changes
   nothing on the hosts you run today — an unrecognized permission is ignored — so 0.9.1 behaves
   exactly like 0.9.0.
@@ -503,7 +503,7 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 
 ### Verified
 
-- **Reproduced and confirmed against a live OpenWA 0.12.1 host** (Baileys engine) and a self-hosted
+- **Reproduced and confirmed against a live CodeWA 0.12.1 host** (Baileys engine) and a self-hosted
   Chatwoot v4.16.2: an API-channel inbox previously fed by a custom bridge had contacts keyed
   `wa:<digits>`. Every inbound WhatsApp message from those chats 422'd and dead-lettered
   ("2 dead-lettered after 5 attempts"). Manually re-keying the contacts' identifiers to the JID — exactly
@@ -531,7 +531,7 @@ All notable changes to the Chatwoot Adapter plugin are documented here. The form
 
 ### Verified
 
-- **Confirmed against a live OpenWA 0.12.1 host**, with a connected WhatsApp session and a real Chatwoot
+- **Confirmed against a live CodeWA 0.12.1 host**, with a connected WhatsApp session and a real Chatwoot
   instance. A conversation the adapter had mapped was deleted in Chatwoot, and posting to it was confirmed
   rejected. The next WhatsApp message from that chat caused the adapter to drop the stale mapping and mint
   a fresh conversation, keeping the same Chatwoot contact. The message was delivered into the new
@@ -547,7 +547,7 @@ is updated to match.
 
 ### Verified
 
-- **0.7.0 confirmed working against a live OpenWA 0.12.1 host**, with a connected WhatsApp session and a
+- **0.7.0 confirmed working against a live CodeWA 0.12.1 host**, with a connected WhatsApp session and a
   real Chatwoot instance. It installed in place over the previous build with its configuration and API
   token preserved, the message hook registered at priority 20, and live inbound messages relayed to
   Chatwoot.
@@ -593,7 +593,7 @@ History-backfill reliability release, plus a registration-order fix.
 
 ## [0.6.0] — 2026-07-30
 
-Storage-behaviour release, prompted by OpenWA 0.12.0. The host now enforces a 50 MiB per-plugin storage
+Storage-behaviour release, prompted by CodeWA 0.12.0. The host now enforces a 50 MiB per-plugin storage
 quota and re-measures it on **every** write by stat-ing every one of the plugin's storage keys —
 synchronously, on the gateway's own event loop. Two long-standing designs in this adapter turned that
 into message loss and a gateway-wide stall.
@@ -634,7 +634,7 @@ into message loss and a gateway-wide stall.
 - **A storage failure while marking a message seen no longer escapes the handler.** The `markSeen` call
   sat outside the `try`, so a rejected write left the message neither relayed nor queued for retry; it
   now takes the same retry path as a failed relay.
-- **Polls relayed as an empty Chatwoot bubble.** `poll` is a message type OpenWA reports with an empty
+- **Polls relayed as an empty Chatwoot bubble.** `poll` is a message type CodeWA reports with an empty
   body, and it had no placeholder, so the post was rejected with a 422 and — the message being already
   marked seen — dropped after five retries, leaving the plugin permanently unhealthy. Polls now relay as
   `📊 Poll`, and the placeholder fallback can no longer return an empty string for any bodyless type
@@ -682,7 +682,7 @@ into message loss and a gateway-wide stall.
 - **Promoted from beta to stable.** The two-way relay has now been exercised end to end on both engines
   (whatsapp-web.js and Baileys) against a live WhatsApp account: inbound relay, agent replies with text
   and media, your own outbound messages mirrored without being re-sent, and a real history import.
-  Tested against OpenWA 0.10.5.
+  Tested against CodeWA 0.10.5.
 
   One limitation to be aware of, unchanged by this release: WhatsApp is migrating contacts to privacy
   ids (`@lid`), and a contact first seen under its privacy id creates a separate Chatwoot contact from
@@ -696,7 +696,7 @@ into message loss and a gateway-wide stall.
 
 - **Every outgoing WhatsApp message was delivered twice while the adapter was enabled.** With "Relay your
   own outbound sends" on (the default), the adapter mirrors anything you send — from the WhatsApp app, a
-  linked phone, or the OpenWA API — into the Chatwoot thread as an outgoing message. Chatwoot then
+  linked phone, or the CodeWA API — into the Chatwoot thread as an outgoing message. Chatwoot then
   announces that mirror back over the webhook, and because the adapter only ignored *incoming* Chatwoot
   posts, it treated its own mirror as a fresh agent reply and sent it to WhatsApp a second time. The
   recipient genuinely received two copies of every message. The adapter now records the Chatwoot message
@@ -728,10 +728,10 @@ into message loss and a gateway-wide stall.
 ### Fixed
 
 - **Setup guide no longer prescribes a mint path that can never verify webhooks**
-  ([OpenWA #821](https://github.com/Shouvikdasprojects/CodeWA/issues/821)). It previously told you to mint the
+  ([CodeWA #821](https://github.com/Shouvikdasprojects/CodeWA/issues/821)). It previously told you to mint the
   instance from the dashboard and "paste the Chatwoot webhook secret" there — but the dashboard's
   instance form has no secret field and auto-generates one, which can never match Chatwoot's, so every
-  Chatwoot → OpenWA delivery failed HMAC verification with a 401 while inbound (which uses the API
+  Chatwoot → CodeWA delivery failed HMAC verification with a 401 while inbound (which uses the API
   token, not the webhook secret) kept working. Setup now mints via the REST API (the only path that
   accepts a secret), states the concrete minimum Chatwoot version (v4.12.0, the first release with
   per-webhook secrets + timestamped webhook signatures), and a new Troubleshooting section maps the 401
@@ -757,7 +757,7 @@ into message loss and a gateway-wide stall.
   Their `@lid` messages now resolve to the existing `<phone>@c.us` conversation (via the host
   `canonicalChatId` resolver + a dual lookup), mirroring the outbound fix in 0.4.0. Best-effort — it
   applies whenever the lid→phone mapping is known: after any reply to the contact, or on every inbound
-  when OpenWA's `RESOLVE_LID_TO_PHONE=true` is set (recommended to fully close the gap; it also helps the
+  when CodeWA's `RESOLVE_LID_TO_PHONE=true` is set (recommended to fully close the gap; it also helps the
   outbound path).
 
 ## [0.5.0] — 2026-07-03
@@ -777,13 +777,13 @@ into message loss and a gateway-wide stall.
 ### Added
 
 - **Relay your own outbound sends** into Chatwoot, so a conversation isn't one-sided when you reply from a
-  linked phone, the WhatsApp app, or the OpenWA API (#615). These mirror into the contact's **existing**
+  linked phone, the WhatsApp app, or the CodeWA API (#615). These mirror into the contact's **existing**
   mapped Chatwoot conversation as `outgoing` messages (a send to a chat not yet in Chatwoot is skipped —
   it appears once the contact replies, never as a duplicate conversation). Replies you send from within
   Chatwoot are recognized and never duplicated. New `relayOwnMessages` setting, **on by default**; turn it
   off to keep phone-composed messages out of the helpdesk. When the `@lid` mapping is resolvable, own
   sends to a contact WhatsApp has migrated to `@lid` land in their existing conversation instead of a
-  duplicate, via the new host `canonicalChatId` resolver. Requires OpenWA 0.8.7+.
+  duplicate, via the new host `canonicalChatId` resolver. Requires CodeWA 0.8.7+.
 
 ## [0.3.0] — 2026-07-03
 
@@ -797,7 +797,7 @@ into message loss and a gateway-wide stall.
   - **Bulk (`backfillAllOnce`)** — a one-time sweep that imports the history of every existing chat on
     setup, for mirroring a whole inbox. Sequential, best-effort, runs once per session.
   - Business-side (`fromMe`) messages post as Chatwoot `outgoing`, contact messages as `incoming`.
-  - Requires OpenWA 0.8.6+ (the `engine.getChatHistory` capability, bridged to sandboxed plugins) and the
+  - Requires CodeWA 0.8.6+ (the `engine.getChatHistory` capability, bridged to sandboxed plugins) and the
     `engine:read` permission. History that can't be fetched (e.g. the Baileys engine, which doesn't support
     it, or a chat with no fetchable history) is skipped — the bulk sweep never creates empty conversations.
 
@@ -810,7 +810,7 @@ into message loss and a gateway-wide stall.
   (`is_voice_message`, `voice.ogg`); a voice note whose blob was dropped for size posts a short
   placeholder instead of an empty bubble. Outbound audio attachments from Chatwoot are sent back to
   WhatsApp as PTT voice notes, and image/video/file attachments are relayed as their native media type —
-  previously any attachment without text was silently dropped. Requires OpenWA 0.8.3+. (#607)
+  previously any attachment without text was silently dropped. Requires CodeWA 0.8.3+. (#607)
 - **Contact names self-heal for `@lid` chats.** A chat first seen from a privacy-id (`@lid`) sender is
   seeded in Chatwoot with the bare id; once a real WhatsApp display name arrives on a later message, the
   Chatwoot contact is renamed to it. Best-effort, only when the name actually changed, and never for
@@ -848,7 +848,7 @@ Initial release — two-way WhatsApp ↔ Chatwoot sync.
 
 - **WhatsApp → Chatwoot:** relays inbound messages (1:1 and groups) into a Chatwoot API-channel inbox as `incoming` messages, including media as attachments. Contacts are keyed on the WhatsApp JID (safe across WhatsApp's `@lid` migration); a group maps to a single synthetic contact with sender-prefixed messages.
 - **Chatwoot → WhatsApp:** relays agent replies (`message_type: outgoing`, non-private) back to WhatsApp; drops the adapter's own posts, foreign inboxes, and private notes.
-- **Handover:** when a human agent is assigned in Chatwoot, other OpenWA bots stop auto-replying on that chat; automation resumes when the conversation is unassigned.
+- **Handover:** when a human agent is assigned in Chatwoot, other CodeWA bots stop auto-replying on that chat; automation resumes when the conversation is unassigned.
 - Inbound and outbound are serialized by an in-worker per-chat lock (no duplicate contacts/conversations on a cold-start burst), with idempotency on both WhatsApp and Chatwoot message ids.
 
-Requires an OpenWA host with Integration SDK v1 (webhook ingress, `ctx.mappings`, the session+chat handover gate, and `net.allowConfigHosts`), and a Chatwoot version that HMAC-signs account-level webhooks with a timestamp (see the README setup guide).
+Requires an CodeWA host with Integration SDK v1 (webhook ingress, `ctx.mappings`, the session+chat handover gate, and `net.allowConfigHosts`), and a Chatwoot version that HMAC-signs account-level webhooks with a timestamp (see the README setup guide).

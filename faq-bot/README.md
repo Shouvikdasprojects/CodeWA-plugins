@@ -5,8 +5,8 @@
 
 ![type: extension](https://img.shields.io/badge/type-extension-blue.svg)
 ![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)
-![built for OpenWA](https://img.shields.io/badge/OpenWA-%E2%89%A5%200.7.0-25D366.svg)
-[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Ffaq-bot.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=faq-bot)
+![built for CodeWA](https://img.shields.io/badge/CodeWA-%E2%89%A5%200.7.0-25D366.svg)
+[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FCodeWA-plugins%2Fbadges%2Fdownloads%2Ffaq-bot.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=faq-bot)
 
 ## Details
 
@@ -20,9 +20,9 @@
 | **Author** | Yudhi AShouvikdasprojects |
 | **License** | MIT |
 | **Type** | `extension` |
-| **Requires OpenWA** | ≥ 0.7.0 (tested 0.42.0) |
+| **Requires CodeWA** | ≥ 0.7.0 (tested 0.42.0) |
 | **Keywords** | faq, auto-reply, chatbot, support, whatsapp, openwa |
-| **Repository** | [OpenWA-plugins/faq-bot](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/faq-bot) |
+| **Repository** | [CodeWA-plugins/faq-bot](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/faq-bot) |
 <!-- END DETAILS -->
 
 ## Features
@@ -54,7 +54,7 @@
 
 ## Setup
 
-1. Have OpenWA **≥ 0.7.0** running with a logged-in WhatsApp session.
+1. Have CodeWA **≥ 0.7.0** running with a logged-in WhatsApp session.
 2. Install and enable the plugin (see [Install](#install)).
 3. Add your FAQ rules (see [Configuration](#configuration)).
 
@@ -88,25 +88,25 @@ and upload it in the dashboard **Plugins → Install** (or the **Catalog** tab).
 
 ## Compatibility
 
-Checked against the OpenWA v0.42.0 worker runtime with isolated services. Rule and fallback replies claim their message before delivery completes, so a slow send cannot activate another plugin. The gateway's own automation rules do not look at that claim: a message that matches one of them draws both answers. At most 16 replies are open at a time and the others wait their turn, because from OpenWA 0.8.0 the gateway refuses more than 32 open calls of one plugin, and a reconnect can hand over many chats at once. A second copy of a photo or video (`hdCopyOf`: the HD upload on Baileys from OpenWA 0.34.0, and on both engines also another encoding or the original quality from 0.41.3) is skipped, so its caption is answered once. Pending sends are best-effort and may be interrupted when the worker stops.
+Checked against the CodeWA v0.42.0 worker runtime with isolated services. Rule and fallback replies claim their message before delivery completes, so a slow send cannot activate another plugin. The gateway's own automation rules do not look at that claim: a message that matches one of them draws both answers. At most 16 replies are open at a time and the others wait their turn, because from CodeWA 0.8.0 the gateway refuses more than 32 open calls of one plugin, and a reconnect can hand over many chats at once. A second copy of a photo or video (`hdCopyOf`: the HD upload on Baileys from CodeWA 0.34.0, and on both engines also another encoding or the original quality from 0.41.3) is skipped, so its caption is answered once. Pending sends are best-effort and may be interrupted when the worker stops.
 
-A failed send is logged, keeps the claim on its message, and is not tried again for that text (or, for the fallback, in that chat) for 60 seconds. The cooldown is given back only when the gateway's error says that nothing was sent, for example because the session is not connected or because of quiet hours (OpenWA 0.41.3 and later, which refuse every send inside them). After any other error the message may have arrived, so the chat gets no second fallback before the cooldown is over. From OpenWA 0.37.0 a Baileys session reports a send that a reconnect or stop cut short before anything was written, and one whose recipient lookup WhatsApp never answers, as not sent.
+A failed send is logged, keeps the claim on its message, and is not tried again for that text (or, for the fallback, in that chat) for 60 seconds. The cooldown is given back only when the gateway's error says that nothing was sent, for example because the session is not connected or because of quiet hours (CodeWA 0.41.3 and later, which refuse every send inside them). After any other error the message may have arrived, so the chat gets no second fallback before the cooldown is over. From CodeWA 0.37.0 a Baileys session reports a send that a reconnect or stop cut short before anything was written, and one whose recipient lookup WhatsApp never answers, as not sent.
 
-Targets OpenWA **≥ 0.7.0** (sandboxed plugin runtime with per-session config overrides). Live config edits (`PUT …/config`) apply immediately through `onConfigChange`.
+Targets CodeWA **≥ 0.7.0** (sandboxed plugin runtime with per-session config overrides). Live config edits (`PUT …/config`) apply immediately through `onConfigChange`.
 
-Shared contact cards and polls never match a rule and never draw `fallbackReply`: from OpenWA 0.23.2
+Shared contact cards and polls never match a rule and never draw `fallbackReply`: from CodeWA 0.23.2
 both carry text in the message body, and a vCard is free text that matches ordinary `contains` and
 `regex` rules by accident. Catalog orders and shared product cards are refused the same way: from
-OpenWA 0.23.5 a Baileys session carries the order note or product title in the body. Forwarded messages
+CodeWA 0.23.5 a Baileys session carries the order note or product title in the body. Forwarded messages
 and shared locations never match a rule and never draw the fallback. On whatsapp-web.js a document sent
 without a caption has its file name as the body; that name is not taken for a question.
 
-Tapped buttons and list replies are answered like typed text. They arrive as type `text` from OpenWA
+Tapped buttons and list replies are answered like typed text. They arrive as type `text` from CodeWA
 0.23.7 and as `unknown` on older gateways, so `unknown` stays admitted. What still arrives that way with a
 text can therefore match a rule or draw the fallback as well: a shared catalog or calendar event on
 Baileys, and a prompt with buttons on whatsapp-web.js.
 
-A message is answered only within five minutes of when it was sent. From OpenWA 0.23.6 a Baileys
+A message is answered only within five minutes of when it was sent. From CodeWA 0.23.6 a Baileys
 session delivers the messages WhatsApp queued during a disconnect once it reconnects; after a longer
 outage those are left unanswered instead of drawing a burst of replies, quoted to old messages, into
 chats that may already have been answered from the phone. One that matches a rule is still claimed, so
@@ -124,7 +124,7 @@ rule sets.
 
 - **WhatsApp `@lid` migration:** the fallback cooldown is keyed by the chat id as received. If a contact
   migrates between a `@lid` privacy id and a phone-based `@c.us` id, the old entry is orphaned and the
-  new id is treated as a fresh chat, so the cooldown starts anew. OpenWA can match the two ids from 0.8.7
+  new id is treated as a fresh chat, so the cooldown starts anew. CodeWA can match the two ids from 0.8.7
   (`ctx.engine.canonicalChatId`), but only for a plugin that may read from the engine, and this one asks
   for no more than sending.
 
@@ -176,4 +176,4 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 ## License
 
-[MIT](../LICENSE) © Yudhi AShouvikdasprojects & OpenWA Contributors.
+[MIT](../LICENSE) © Yudhi AShouvikdasprojects & CodeWA Contributors.

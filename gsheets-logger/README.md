@@ -5,8 +5,8 @@
 
 ![type: extension](https://img.shields.io/badge/type-extension-blue.svg)
 ![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)
-![built for OpenWA](https://img.shields.io/badge/OpenWA-%E2%89%A5%200.7.0-25D366.svg)
-[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Fgsheets-logger.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=gsheets-logger)
+![built for CodeWA](https://img.shields.io/badge/CodeWA-%E2%89%A5%200.7.0-25D366.svg)
+[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FCodeWA-plugins%2Fbadges%2Fdownloads%2Fgsheets-logger.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=gsheets-logger)
 
 ## Details
 
@@ -20,12 +20,12 @@
 | **Author** | Yudhi AShouvikdasprojects |
 | **License** | MIT |
 | **Type** | `extension` |
-| **Requires OpenWA** | ≥ 0.7.0 (tested 0.42.0) |
+| **Requires CodeWA** | ≥ 0.7.0 (tested 0.42.0) |
 | **Keywords** | google-sheets, logging, audit, crm, whatsapp, openwa |
-| **Repository** | [OpenWA-plugins/gsheets-logger](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/gsheets-logger) |
+| **Repository** | [CodeWA-plugins/gsheets-logger](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/gsheets-logger) |
 <!-- END DETAILS -->
 
-The installed version is also visible in the OpenWA dashboard Plugins list, via
+The installed version is also visible in the CodeWA dashboard Plugins list, via
 `GET /api/plugins/gsheets-logger`, and at runtime in the enable log line and `healthCheck`
 (`GET /api/plugins/gsheets-logger/health` → `"v<version> — N rows buffered"`).
 
@@ -69,16 +69,16 @@ timestamp | sessionId | event | direction | chatId | from | to | senderName | is
 `timestamp` is UTC. On `message:received` and `message:sent` rows it is the message's own send time
 from WhatsApp, in whole seconds. On `message:ack` and `message:failed` rows, which carry no time of
 their own, it is when the plugin handled the event. Rows are appended as events arrive, so from
-OpenWA 0.23.6 on Baileys a message sent while the session was disconnected is logged after it
+CodeWA 0.23.6 on Baileys a message sent while the session was disconnected is logged after it
 reconnects, below newer rows and with its original time. Sort by `timestamp` for chronological order.
 
 In a group, `chatId` is the group and `from` the member who wrote the message. In rows written by
 versions before 0.3.31 both hold the group.
 
-`message:ack` rows fill the `messageId` and `ackStatus` columns and require OpenWA ≥ v0.6.1 (older
+`message:ack` rows fill the `messageId` and `ackStatus` columns and require CodeWA ≥ v0.6.1 (older
 builds never emitted the hook).
 
-What OpenWA hands to no plugin has no row: a send it refuses before it tries, in quiet hours or over a
+What CodeWA hands to no plugin has no row: a send it refuses before it tries, in quiet hours or over a
 sending cap, and, with `STORE_EPHEMERAL_MESSAGES=false` on the gateway, every incoming message of a chat
 with a disappearing timer. See also [Chats under human handover](#chats-under-human-handover).
 
@@ -86,7 +86,7 @@ with a disappearing timer. See also [Chats under human handover](#chats-under-hu
 
 The plugin signs in as a Google **service account** — no interactive login and no OAuth consent screen.
 Configure it once, and it logs until the spreadsheet is full. You'll need a Google account, a Google
-Sheet to write to, and your OpenWA instance running. Budget about five minutes.
+Sheet to write to, and your CodeWA instance running. Budget about five minutes.
 
 > [!IMPORTANT]
 > **Setup grants TWO separate authorizations, and confusing them is the single most common mistake.**
@@ -158,7 +158,7 @@ set the role to **Editor**, and confirm.
 
 ### Step 6 — Configure and enable the plugin
 
-In the OpenWA dashboard, open **Plugins → Configure** for Google Sheets Logger (or use the `PUT …/config`
+In the CodeWA dashboard, open **Plugins → Configure** for Google Sheets Logger (or use the `PUT …/config`
 call in [Install](#install)) and set:
 
 - **`serviceAccountJson`** — the **entire** contents of the JSON file from Step 3.
@@ -233,41 +233,41 @@ The target tab must exist, **with a header row of your choosing** — the plugin
 
 ## Compatibility
 
-Checked against the OpenWA v0.42.0 worker runtime with isolated services. When the spreadsheet or the service account changes, rows the previous one did not take are stored for it before the new one is used. If that store fails, the plugin logs the error, retains the rows and keeps the previous client so a later retry can deliver to the original destination. Every event is recorded unfiltered, also the copies WhatsApp delivers of a photo or video in HD, in another encoding or in the original quality (`hdCopyOf`, set for HD on Baileys from OpenWA 0.34.0 and for every kind on both engines from 0.41.3): each copy has a row of its own, and no column marks it. On OpenWA 0.34.0+ a `send-album` failure before any photo starts logs with `type` set to `album`. From OpenWA 0.36.0, a `message:failed` row carries the chat id as the host files it (trimmed, lower-cased, without a `:` or `.0` suffix) instead of as the request wrote it.
+Checked against the CodeWA v0.42.0 worker runtime with isolated services. When the spreadsheet or the service account changes, rows the previous one did not take are stored for it before the new one is used. If that store fails, the plugin logs the error, retains the rows and keeps the previous client so a later retry can deliver to the original destination. Every event is recorded unfiltered, also the copies WhatsApp delivers of a photo or video in HD, in another encoding or in the original quality (`hdCopyOf`, set for HD on Baileys from CodeWA 0.34.0 and for every kind on both engines from 0.41.3): each copy has a row of its own, and no column marks it. On CodeWA 0.34.0+ a `send-album` failure before any photo starts logs with `type` set to `album`. From CodeWA 0.36.0, a `message:failed` row carries the chat id as the host files it (trimmed, lower-cased, without a `:` or `.0` suffix) instead of as the request wrote it.
 
-External plugins run **sandboxed in a worker thread** (since OpenWA **v0.6.0**). Requires OpenWA
+External plugins run **sandboxed in a worker thread** (since CodeWA **v0.6.0**). Requires CodeWA
 **≥ 0.7.0** — all outbound HTTP (OAuth token + Sheets append) goes through the host-proxied,
 SSRF-guarded `ctx.net.fetch` introduced in v0.7, allowlisted to the two fixed Google hosts. Further
 capabilities are version-dependent:
 
-- **Richer `body` values from OpenWA ≥ 0.23.2 on the Baileys engine.** Poll questions, shared contact
+- **Richer `body` values from CodeWA ≥ 0.23.2 on the Baileys engine.** Poll questions, shared contact
   vCards, event names and tapped button labels now fill the `body` column where they previously logged
   an empty string, matching what the whatsapp-web.js engine has always logged, except that a message sharing
-  several contacts logged an empty `body` there until OpenWA 0.31.0 and now logs their vCards, newline-joined.
+  several contacts logged an empty `body` there until CodeWA 0.31.0 and now logs their vCards, newline-joined.
   A poll logs `type` as `poll` and a contact card as `contact`; shared events log as `unknown`.
-- **Business replies log as `text` from OpenWA ≥ 0.23.6 on the Baileys engine and ≥ 0.23.7 on
+- **Business replies log as `text` from CodeWA ≥ 0.23.6 on the Baileys engine and ≥ 0.23.7 on
   whatsapp-web.js.** A button, template or list reply logs `type` `text` with the tapped label (for a
   list, the row title) in `body`. Older hosts log all three as `unknown` (on Baileys, a list reply with
   an empty `body`). The answer to a native-flow prompt logs as `unknown` on whatsapp-web.js up to
-  OpenWA 0.41.4, with its text in `body`.
-- **Orders and product cards log as `order` and `product` from OpenWA ≥ 0.23.5** on both engines, where
+  CodeWA 0.41.4, with its text in `body`.
+- **Orders and product cards log as `order` and `product` from CodeWA ≥ 0.23.5** on both engines, where
   they logged as `unknown` before. On Baileys, `body` now carries the order note (else its title) or the
   product card text (else the product title) instead of an empty string. A share of the whole catalog
   still logs as `unknown`, with the catalog title in `body` on Baileys.
-- **`message:ack` rows** require OpenWA **≥ v0.6.1** (#427). On v0.6.0 the hook was declared but never
-  fired, so ack rows are absent. From OpenWA **0.27.0**, `message:ack` fires only for outbound messages
+- **`message:ack` rows** require CodeWA **≥ v0.6.1** (#427). On v0.6.0 the hook was declared but never
+  fired, so ack rows are absent. From CodeWA **0.27.0**, `message:ack` fires only for outbound messages
   (and on Baileys drops receipts whose chat does not match the stored message's chat), matching the
-  `out` direction this plugin writes on `message:ack` rows. From OpenWA **0.28.0**, Baileys also emits
+  `out` direction this plugin writes on `message:ack` rows. From CodeWA **0.28.0**, Baileys also emits
   `delivered` and `read` for outbound group messages once every group member has received or read the
   message (status broadcast posts remain at `sent`).
-- **Bulk voice-note failure rows** log `type` as `voice` from OpenWA **0.27.0** (matching single voice
+- **Bulk voice-note failure rows** log `type` as `voice` from CodeWA **0.27.0** (matching single voice
   sends); earlier hosts reported bulk `audio` items with `ptt: true` as `audio` on `message:failed`.
 - **`whatsapp-web.js` system notices** (`E2E_NOTIFICATION`, `NOTIFICATION_TEMPLATE`, `NOTIFICATION`,
   `BROADCAST_NOTIFICATION`, `GROUP_NOTIFICATION`, `PROTOCOL`, `DEBUG`) are dropped before
-  `message:received`, `message:sent`, and `message:ack` from OpenWA **0.28.0** instead of logging as
+  `message:received`, `message:sent`, and `message:ack` from CodeWA **0.28.0** instead of logging as
   `unknown` rows.
 - **Live config updates** (a `PUT …/config` reaching the running plugin) and **graceful-shutdown buffer
-  flush** arrived with the sandbox lifecycle follow-ups (#430) in OpenWA **v0.6.2**, below this plugin's
+  flush** arrived with the sandbox lifecycle follow-ups (#430) in CodeWA **v0.6.2**, below this plugin's
   declared floor, so every supported host has them. A non-graceful exit (SIGKILL, OOM) still bypasses
   `onDisable`; see the next section.
 
@@ -276,24 +276,24 @@ capabilities are version-dependent:
 - **After a restart** the rows that were waiting are sent within seconds.
 - **After a crash** they are taken up again about three minutes after the plugin is enabled, not at once,
   and stand below newer rows: the plugin first makes sure that no other node is still working on them. The
-  same goes for a stop that OpenWA cut short because Google did not answer. Waiting rows are stored once a
+  same goes for a stop that CodeWA cut short because Google did not answer. Waiting rows are stored once a
   minute, so a crash loses at most those of about the last minute.
-- **Several OpenWA nodes** can share one storage from OpenWA 0.38.0 (`MAIN_DATABASE_TYPE=postgres`). Each
+- **Several CodeWA nodes** can share one storage from CodeWA 0.38.0 (`MAIN_DATABASE_TYPE=postgres`). Each
   keeps its own waiting rows, and one that keeps running takes over those of a node that is gone, within
   about six minutes.
 - **A row can be in the sheet twice.** Rows whose append got no answer may have been written, and are sent
   again; the log says `its rows may be in the sheet`, and the next try waits one minute, then twice as
-  long each time, up to ten. The same happens when OpenWA is killed right after an append, and when two
+  long each time, up to ten. The same happens when CodeWA is killed right after an append, and when two
   nodes that start in the same second both take up the rows that were left behind, which a slow storage
   makes possible. A copy is the same in every column; `messageId`, `event` and `ackStatus` are enough to
   find it.
 
 ### Chats under human handover
 
-From OpenWA 0.8.0, while another plugin (for example chatwoot-adapter) holds a `human` or `closed`
+From CodeWA 0.8.0, while another plugin (for example chatwoot-adapter) holds a `human` or `closed`
 handover on a chat, that chat's `message:received` is not dispatched to any other plugin, so its inbound
 messages are **not logged**; this plugin cannot opt out. The chat's `message:sent`, `message:ack` and
-`message:failed` rows are still logged. From OpenWA 0.23.6 the handover also covers the same contact's
+`message:failed` rows are still logged. From CodeWA 0.23.6 the handover also covers the same contact's
 other `@lid` and phone ids.
 
 ### Per-session config
@@ -304,7 +304,7 @@ A per-session config override that points at a different `spreadsheetId` / `serv
 honored — the buffer cannot attribute a row to a session at flush time, so routing per session is a
 design-level change, not a config one.
 
-If you need to log different sessions to different sheets, run one OpenWA gateway per sheet: OpenWA
+If you need to log different sessions to different sheets, run one CodeWA gateway per sheet: CodeWA
 installs a plugin once per gateway (a second install of the same id is refused with `409`) and gives
 separate instances only to plugins with ingress routes, so there is no per-session instance of this
 plugin. Per-session multi-sink logging is a roadmap item if a concrete need emerges.
@@ -327,7 +327,7 @@ Every cell is also capped at 50 000 characters (Google Sheets' per-cell limit), 
 message can't fail an append batch and stall logging. For the same reason half a surrogate pair and a NUL
 character, which only a crafted message holds, are written as `�`.
 
-The service-account JSON is marked `secret` in the config schema, so OpenWA masks it on read.
+The service-account JSON is marked `secret` in the config schema, so CodeWA masks it on read.
 
 ### Stored data
 
@@ -345,7 +345,7 @@ chat id, sender and recipient ids, the sender's display name, the message body a
   recover them.
 
 Each key records when it was last written. Rows in a key that nothing has written for more than 30 days
-are deleted, never sent; the plugin checks this when it is enabled and while it runs. From OpenWA 0.11.0,
+are deleted, never sent; the plugin checks this when it is enabled and while it runs. From CodeWA 0.11.0,
 uninstalling the plugin deletes all of it.
 
 ## Changelog
@@ -354,4 +354,4 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 ## License
 
-[MIT](../LICENSE) © Yudhi AShouvikdasprojects & OpenWA Contributors.
+[MIT](../LICENSE) © Yudhi AShouvikdasprojects & CodeWA Contributors.

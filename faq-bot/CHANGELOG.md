@@ -12,7 +12,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.42.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.42.0` and bump `testedOpenWAVersion`.
 
 ## [0.2.33] - 2026-12-24
 
@@ -32,51 +32,51 @@ The version here always matches `manifest.json`'s `version`.
 
 - Phone numbers in a logged send error are cut to their last four digits.
 - The `fallbackCooldownSec` text says that the cooldown is kept in memory and restarts with the gateway.
-- The README describes the time limit of `regex` rules and says what quiet hours (OpenWA 0.41.3 and later) and gateway automation rules mean for the replies.
-- Verify compatibility with OpenWA `0.41.5` and bump `testedOpenWAVersion`.
+- The README describes the time limit of `regex` rules and says what quiet hours (CodeWA 0.41.3 and later) and gateway automation rules mean for the replies.
+- Verify compatibility with CodeWA `0.41.5` and bump `testedOpenWAVersion`.
 
 ## [0.2.32] - 2026-12-21
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.41.2` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.41.2` and bump `testedOpenWAVersion`.
 
 ## [0.2.31] - 2026-12-17
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.40.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.40.0` and bump `testedOpenWAVersion`.
 
 ## [0.2.30] - 2026-12-16
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.39.2` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.39.2` and bump `testedOpenWAVersion`.
 
 ## [0.2.29] - 2026-12-14
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.38.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.38.0` and bump `testedOpenWAVersion`.
 
 ## [0.2.28] - 2026-12-11
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.37.0` and bump `testedOpenWAVersion`.
-- Document that from OpenWA `0.37.0` a Baileys send cut short by a reconnect or stop before anything was written, or whose recipient lookup goes unanswered, reports that nothing was sent, so its cooldown slot is released.
+- Verify compatibility with CodeWA `0.37.0` and bump `testedOpenWAVersion`.
+- Document that from CodeWA `0.37.0` a Baileys send cut short by a reconnect or stop before anything was written, or whose recipient lookup goes unanswered, reports that nothing was sent, so its cooldown slot is released.
 
 ## [0.2.27] - 2026-12-08
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.36.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.36.0` and bump `testedOpenWAVersion`.
 
 ## [0.2.26] - 2026-12-03
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.35.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.35.0` and bump `testedOpenWAVersion`.
 - Translate config field descriptions in all 14 dashboard locales.
 
 ## [0.2.25] - 2026-12-01
@@ -87,25 +87,25 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.34.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.34.0` and bump `testedOpenWAVersion`.
 
 ## [0.2.24] - 2026-11-29
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.33.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.33.0` and bump `testedOpenWAVersion`.
 
 ## [0.2.23] - 2026-11-24
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.32.1` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.32.1` and bump `testedOpenWAVersion`.
 
 ## [0.2.22] - 2026-11-21
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.31.0.
+- Align plugin metadata with CodeWA v0.31.0.
 - Document that forwarded messages and shared locations are not answered.
 
 ### Fixed
@@ -128,7 +128,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.30.0.
+- Align plugin metadata with CodeWA v0.30.0.
 - Cache compiled FAQ rules across inbound events and expose live configuration status through `healthCheck()`.
 
 ### Fixed
@@ -140,13 +140,13 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.1.
+- Align plugin metadata with CodeWA v0.29.1.
 
 ## [0.2.18] - 2026-11-06
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.0.
+- Align plugin metadata with CodeWA v0.29.0.
 
 ## [0.2.17] - 2026-10-31
 
@@ -158,19 +158,19 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.27.0.
+- Align plugin metadata with CodeWA v0.27.0.
 
 ## [0.2.15] - 2026-10-28
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.26.0.
+- Align plugin metadata with CodeWA v0.26.0.
 
 ## [0.2.14] - 2026-10-15
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.25.0 and complete dashboard translations for all supported locales.
+- Align plugin metadata with CodeWA v0.25.0 and complete dashboard translations for all supported locales.
 
 ### Fixed
 
@@ -187,7 +187,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Fixed
 
-- **A message older than five minutes is no longer answered.** From OpenWA 0.23.6 a Baileys session
+- **A message older than five minutes is no longer answered.** From CodeWA 0.23.6 a Baileys session
   delivers what WhatsApp queued during a disconnect, so a long outage ended in a burst of rule answers
   and fallback replies quoting old messages.
 
@@ -196,12 +196,12 @@ The version here always matches `manifest.json`'s `version`.
 ### Fixed
 
 - **Catalog orders and shared product cards no longer match a rule or draw the fallback reply.** From
-  OpenWA 0.23.5 a Baileys session carries the order note or product title in the body; they are now
+  CodeWA 0.23.5 a Baileys session carries the order note or product title in the body; they are now
   refused like contact cards and polls, so the event passes down the chain.
 
 ### Changed
 
-- **Verified against OpenWA v0.23.6** (testedOpenWAVersion 0.23.4 -> 0.23.6).
+- **Verified against CodeWA v0.23.6** (testedOpenWAVersion 0.23.4 -> 0.23.6).
 
 ## [0.2.10] - 2026-09-06
 
@@ -286,7 +286,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- **Verified against OpenWA v0.23.4** (testedOpenWAVersion 0.23.3 -> 0.23.4).
+- **Verified against CodeWA v0.23.4** (testedOpenWAVersion 0.23.3 -> 0.23.4).
 
 ## [0.2.6] - 2026-08-25
 
@@ -303,31 +303,31 @@ The version here always matches `manifest.json`'s `version`.
   matches its own pattern is a fixed point, and an autoresponder on the other end traded messages with
   it at full rate, repeating one canned line. The throttle keys on that repeated text rather than on the
   rule, so two different questions are both answered even when they match the same rule.
-- A shared contact card or a poll no longer matches a rule or draws `fallbackReply`. OpenWA 0.23.2 fills
+- A shared contact card or a poll no longer matches a rule or draws `fallbackReply`. CodeWA 0.23.2 fills
   the message body for both, and a vCard is free text (name, organization, notes, numbers) that readily
   matches a `contains` or `regex` rule. Business button and list replies are still answered.
 
 ### Changed
 
-- **Verified against OpenWA v0.23.3** (testedOpenWAVersion 0.23.0 → 0.23.3).
+- **Verified against CodeWA v0.23.3** (testedOpenWAVersion 0.23.0 → 0.23.3).
 
 ## [0.2.5] - 2026-08-20
 
 ### Changed
 
-- **Verified against OpenWA v0.23.0** (testedOpenWAVersion 0.22.0 → 0.23.0).
+- **Verified against CodeWA v0.23.0** (testedOpenWAVersion 0.22.0 → 0.23.0).
 
 ## [0.2.4] - 2026-08-19
 
 ### Changed
 
-- **Verified against OpenWA v0.22.0** (testedOpenWAVersion 0.20.0 → 0.22.0).
+- **Verified against CodeWA v0.22.0** (testedOpenWAVersion 0.20.0 → 0.22.0).
 
 ## [0.2.3] - 2026-08-16
 
 ### Changed
 
-- **Verified against OpenWA v0.20.0** (testedOpenWAVersion 0.19.0 → 0.20.0); the catalog download URL now pins #sha256= for production installs.
+- **Verified against CodeWA v0.20.0** (testedOpenWAVersion 0.19.0 → 0.20.0); the catalog download URL now pins #sha256= for production installs.
 
 ## [0.2.2] — 2026-08-15
 
@@ -349,7 +349,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- **Compatibility re-verified against OpenWA v0.19.0** (testedOpenWAVersion 0.14.0 → 0.19.0). The
+- **Compatibility re-verified against CodeWA v0.19.0** (testedOpenWAVersion 0.14.0 → 0.19.0). The
   manifest passes the v0.19.0 host's load-time validation (manifest, ingress and main-entry
   checks) and the built bundle loads under the loader contract. No capability surface this plugin
   uses changed between 0.14 and 0.19; the v0.19 breaking changes are host-side (API key length,
@@ -362,7 +362,7 @@ is updated to match.
 
 ### Verified
 
-- **Confirmed against a live OpenWA 0.12.1 host**, with a connected WhatsApp session, this plugin
+- **Confirmed against a live CodeWA 0.12.1 host**, with a connected WhatsApp session, this plugin
   enabled alongside four other responder plugins (including chat-flow and after-hours) and driven by
   real messages from a second connected WhatsApp number. A message matching a configured keyword rule
   was answered by this plugin and by nothing else, confirming the 0.2.0 message-claiming and
@@ -484,7 +484,7 @@ is updated to match.
 
 ## [0.1.0] — 2026-06-23
 
-First release. Built against OpenWA v0.6.1.
+First release. Built against CodeWA v0.6.1.
 
 ### Added
 

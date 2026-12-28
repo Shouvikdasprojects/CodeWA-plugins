@@ -5,8 +5,8 @@
 
 ![type: extension](https://img.shields.io/badge/type-extension-blue.svg)
 ![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)
-![built for OpenWA](https://img.shields.io/badge/OpenWA-%E2%89%A5%200.8.0-25D366.svg)
-[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Fvoice-transcription.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=voice-transcription)
+![built for CodeWA](https://img.shields.io/badge/CodeWA-%E2%89%A5%200.8.0-25D366.svg)
+[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FCodeWA-plugins%2Fbadges%2Fdownloads%2Fvoice-transcription.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=voice-transcription)
 
 ## Details
 
@@ -20,9 +20,9 @@
 | **Author** | Yudhi AShouvikdasprojects |
 | **License** | MIT |
 | **Type** | `extension` |
-| **Requires OpenWA** | ≥ 0.8.0 (tested 0.42.0) |
+| **Requires CodeWA** | ≥ 0.8.0 (tested 0.42.0) |
 | **Keywords** | transcription, speech-to-text, stt, whisper, voice, audio, whatsapp, openwa |
-| **Repository** | [OpenWA-plugins/voice-transcription](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/voice-transcription) |
+| **Repository** | [CodeWA-plugins/voice-transcription](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/voice-transcription) |
 <!-- END DETAILS -->
 
 ## Features
@@ -32,7 +32,7 @@
   you turn on in-chat delivery (below), posts nothing into the chat, so the transcript reaches your bot/AI
   without polluting the conversation or leaking back to the sender.
 - **Never blocks delivery.** The hook returns immediately; STT runs as an un-awaited task. A slow or long
-  transcription cannot delay (or drop) WhatsApp message delivery, and it is not bound by OpenWA's 5-second
+  transcription cannot delay (or drop) WhatsApp message delivery, and it is not bound by CodeWA's 5-second
   plugin-hook budget.
 - **Bring your own STT.** Any OpenAI-compatible `/v1/audio/transcriptions` endpoint: self-hosted
   [Speaches](https://github.com/speaches-ai/speaches)/faster-whisper (free, local, decodes WhatsApp
@@ -45,7 +45,7 @@
   your own number; `reply` quote-replies to the sender). Off by default; webhook delivery is optional too
   (chat-only is supported).
 - **Signed webhooks.** When a delivery secret is set, the body is HMAC-SHA256 signed in `X-OpenWA-Signature`
-  (same scheme as OpenWA's core webhooks), so existing verification reuses the same check.
+  (same scheme as CodeWA's core webhooks), so existing verification reuses the same check.
 - **Cost & abuse guards.** Exact `maxSizeBytes` skip, a best-effort per-session hourly cap, a message-type
   filter (voice only by default), a best-effort idempotency guard against engine re-fires (keyed on the
   message id, so a note that arrives without one is not deduplicated), and an STT
@@ -83,7 +83,7 @@ A `skipped` event has no `transcription` but a `reason`:
 
 | `reason` | Meaning |
 | -------- | ------- |
-| `media_unavailable` | OpenWA passed the note on without its audio: the download failed, the audio was over `MEDIA_DOWNLOAD_MAX_BYTES`, or `MEDIA_DOWNLOAD_ENABLED` is off |
+| `media_unavailable` | CodeWA passed the note on without its audio: the download failed, the audio was over `MEDIA_DOWNLOAD_MAX_BYTES`, or `MEDIA_DOWNLOAD_ENABLED` is off |
 | `too_large` | The audio exceeds `maxSizeBytes` |
 | `queue_full` | 100 notes, or 64 MB of audio as base64, were already waiting or being transcribed |
 | `rate_limited` | The session has used up `maxPerHour` |
@@ -95,7 +95,7 @@ A `failed` event has the error as its `reason`, for example
 Correlate it to the original voice note by `messageId` (it arrives shortly **after** `message.received`,
 out of order — do not assume ordering).
 
-`timestamp` is the voice note's original send time (unix seconds). From OpenWA 0.23.6 a Baileys session
+`timestamp` is the voice note's original send time (unix seconds). From CodeWA 0.23.6 a Baileys session
 delivers, after it reconnects, the notes WhatsApp queued while it was disconnected, so an event can arrive
 long after the note was sent: check it before replying. Such a late note is still transcribed and
 delivered to the webhook and to `self`, but never quote-replied (see `chatDelivery`).
@@ -118,7 +118,7 @@ delivered to the webhook and to `self`, but never quote-replied (see `chatDelive
    which is what covers a plain-`http` local backend (config-derived hosts are https-only).
 3. **For a localhost STT/delivery target** — any self-hosted Speaches/faster-whisper deployment; a hosted
    Groq/OpenAI endpoint needs nothing here — also set the environment variable `SSRF_ALLOWED_HOSTS` on the
-   OpenWA host itself (not in this plugin's config; the SSRF guard blocks loopback by default), e.g.
+   CodeWA host itself (not in this plugin's config; the SSRF guard blocks loopback by default), e.g.
    `SSRF_ALLOWED_HOSTS=127.0.0.1,localhost`. Prefer a literal `http://127.0.0.1:PORT` target (nothing to
    DNS-rebind).
 4. **Stand up your delivery endpoint** (an n8n webhook, a Worker, your bot) and put its URL in
@@ -157,23 +157,23 @@ curl -X POST http://localhost:2785/api/plugins/voice-transcription/enable \
 | `deliveryWebhookUrl` | cond. | — | Endpoint receiving the `message.transcription` event. An https host is allowed automatically; a plain-http one is not, so it only works for `localhost`/`127.0.0.1` (already in `net.allow`) and also needs `SSRF_ALLOWED_HOSTS`. Optional if you only use `chatDelivery`. |
 | `deliverySecret` | no | — | Optional. HMAC-SHA256 signs the body in `X-OpenWA-Signature: sha256=<hex>` (same as core webhooks). Stored redacted. |
 | `deliveryTimeoutMs` | no | `5000` | Delivery POST timeout. |
-| `chatDelivery` | no | `off` | Also post the transcript into WhatsApp: `off` (webhook only) · `self` (note to your own number) · `reply` (quote-reply to the sender, visible to them). **In a group, `reply` posts to the whole group**, so every member reads the contents of the voice note. `reply` is skipped for a note whose turn comes more than 5 minutes after it was sent; with no webhook such a note is not transcribed at all. The same goes for a note when OpenWA has just refused every message of the session (quiet hours, daily allowance, a run of failed sends) and there is no webhook: the next one is tried 5 minutes later. |
+| `chatDelivery` | no | `off` | Also post the transcript into WhatsApp: `off` (webhook only) · `self` (note to your own number) · `reply` (quote-reply to the sender, visible to them). **In a group, `reply` posts to the whole group**, so every member reads the contents of the voice note. `reply` is skipped for a note whose turn comes more than 5 minutes after it was sent; with no webhook such a note is not transcribed at all. The same goes for a note when CodeWA has just refused every message of the session (quiet hours, daily allowance, a run of failed sends) and there is no webhook: the next one is tried 5 minutes later. |
 
 ## Compatibility
 
-Checked against the OpenWA v0.42.0 worker runtime with isolated services. This covers plugin lifecycle, hooks or ingress dispatch, capability calls and per-session configuration. From OpenWA 0.39.0 a plugin may have 8 `net.fetch` calls open at a time (within a global pool of 16): notes and events wait their turn, and a call the host still refuses is made again without counting against the STT circuit breaker. Live WhatsApp sessions, provider authentication and dashboard rendering require separate deployment checks.
+Checked against the CodeWA v0.42.0 worker runtime with isolated services. This covers plugin lifecycle, hooks or ingress dispatch, capability calls and per-session configuration. From CodeWA 0.39.0 a plugin may have 8 `net.fetch` calls open at a time (within a global pool of 16): notes and events wait their turn, and a call the host still refuses is made again without counting against the STT circuit breaker. Live WhatsApp sessions, provider authentication and dashboard rendering require separate deployment checks.
 
-- Requires OpenWA **≥ 0.8.0**, the release that introduced `net.allowConfigHosts`. Both `sttBaseUrl` and
+- Requires CodeWA **≥ 0.8.0**, the release that introduced `net.allowConfigHosts`. Both `sttBaseUrl` and
   `deliveryWebhookUrl` are resolved through it, so on a 0.7.x host every call to a configured host is
   refused and neither transcription nor delivery works at all.
-- OpenWA 0.32.0 itself cannot be used: it refuses the requests a plugin makes after its hook has answered,
-  which is when this plugin transcribes. OpenWA 0.32.1, released the same day, fixed that.
+- CodeWA 0.32.0 itself cannot be used: it refuses the requests a plugin makes after its hook has answered,
+  which is when this plugin transcribes. CodeWA 0.32.1, released the same day, fixed that.
 - Engine-neutral: both Baileys and whatsapp-web.js materialize the audio before the hook fires, so the
   plugin works on either.
-- A backlog delivered after a reconnect (OpenWA 0.23.6+, Baileys) counts against `maxPerHour` in the
+- A backlog delivered after a reconnect (CodeWA 0.23.6+, Baileys) counts against `maxPerHour` in the
   hour it is transcribed.
 - While another plugin (for example chatwoot-adapter) holds a chat in a `human` or `closed` handover, its
-  voice notes are not dispatched to this plugin and are not transcribed; from OpenWA 0.23.6 that also
+  voice notes are not dispatched to this plugin and are not transcribed; from CodeWA 0.23.6 that also
   covers the same contact's other `@lid` and phone ids.
 - **Best-effort by design (no core changes).** Because a sandboxed plugin has no host-managed background
   queue, transcription runs as an un-awaited task in the worker turn: it is **at-most-once while the worker
@@ -194,9 +194,9 @@ dashboard; an override that changes a coordinator-affecting field (e.g. `sttBase
 config-signature caching: the coordinator (and the STT provider's circuit breaker) is reused across
 messages with the same resolved config, and rebuilt only when the signature changes.
 
-**Per-session backend caching:** sessions pointing at different STT backends keep separate cached coordinator slots (up to 64 per-session override slots, LRU-evicted) so their circuit-breaker states do not clobber each other. OpenWA installs a plugin once per gateway (a second install of the same id is refused with `409`), and per-session overrides work across distinct backends within that cache budget.
+**Per-session backend caching:** sessions pointing at different STT backends keep separate cached coordinator slots (up to 64 per-session override slots, LRU-evicted) so their circuit-breaker states do not clobber each other. CodeWA installs a plugin once per gateway (a second install of the same id is refused with `409`), and per-session overrides work across distinct backends within that cache budget.
 
-**Host overrides and secrets.** From OpenWA 0.26.0 a per-session override that points
+**Host overrides and secrets.** From CodeWA 0.26.0 a per-session override that points
 `sttBaseUrl` or `deliveryWebhookUrl` at another origin than the base config inherits none of the
 stored secrets, `sttApiKey` and `deliverySecret` alike. Set both in that override: without
 `deliverySecret` the transcript delivery goes out unsigned.
@@ -236,7 +236,7 @@ recorded by version 1.3.12 or earlier carry no time; they count from the first t
 them. Versions before 1.1.0 wrote a `seen:<session id>:<message id>` key per note and a
 `rate:<session id>:<hour>` key per hour. Enabling the plugin deletes all of them, and each new note on a
 session deletes up to 25 of that session's old keys of each kind. A disabled plugin runs no code, so these
-checks next run when it is enabled again. From OpenWA 0.11.0, uninstalling the plugin deletes all of it.
+checks next run when it is enabled again. From CodeWA 0.11.0, uninstalling the plugin deletes all of it.
 
 ## Changelog
 

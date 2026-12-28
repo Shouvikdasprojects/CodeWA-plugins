@@ -4,8 +4,8 @@ Development preview of a text-only bridge between direct WhatsApp conversations 
 
 ![type: extension](https://img.shields.io/badge/type-extension-blue.svg)
 ![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)
-![built for OpenWA](https://img.shields.io/badge/OpenWA-%E2%89%A5%200.30.0-25D366.svg)
-[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Frocketchat-adapter.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=rocketchat-adapter)
+![built for CodeWA](https://img.shields.io/badge/CodeWA-%E2%89%A5%200.30.0-25D366.svg)
+[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FCodeWA-plugins%2Fbadges%2Fdownloads%2Frocketchat-adapter.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=rocketchat-adapter)
 
 ## Details
 
@@ -19,9 +19,9 @@ Development preview of a text-only bridge between direct WhatsApp conversations 
 | **Author** | yederlv |
 | **License** | MIT |
 | **Type** | `extension` |
-| **Requires OpenWA** | ≥ 0.30.0 (tested 0.42.0) |
+| **Requires CodeWA** | ≥ 0.30.0 (tested 0.42.0) |
 | **Keywords** | rocketchat, omnichannel, whatsapp, helpdesk |
-| **Repository** | [OpenWA-plugins/rocketchat-adapter](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/rocketchat-adapter) |
+| **Repository** | [CodeWA-plugins/rocketchat-adapter](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/rocketchat-adapter) |
 <!-- END DETAILS -->
 
 ## Features
@@ -34,8 +34,8 @@ Development preview of a text-only bridge between direct WhatsApp conversations 
 
 ## Setup
 
-1. Have OpenWA **≥ 0.30.0** (not 0.32.0, see [Compatibility](#compatibility)) and Rocket.Chat Omnichannel enabled, with an available agent and any required department configured.
-2. Link a WhatsApp test session. Copy its OpenWA session UUID.
+1. Have CodeWA **≥ 0.30.0** (not 0.32.0, see [Compatibility](#compatibility)) and Rocket.Chat Omnichannel enabled, with an available agent and any required department configured.
+2. Link a WhatsApp test session. Copy its CodeWA session UUID.
 3. Install this plugin, then set `baseUrl`, `sessionId` and optionally `department` in its configuration. Enable it only for that WhatsApp session.
 4. Mint a **session-bound** ingress instance. Choose a random secret locally, then configure the **same** secret in Rocket.Chat:
 
@@ -47,7 +47,7 @@ curl -X POST 'https://your-openwa-host/api/integration/plugins/rocketchat-adapte
 
 If you use `department`, set the same value on the plugin configuration and on the instance. The instance and hook must resolve to the same origin, department and session, or their mappings are deliberately isolated. Use a Rocket.Chat workspace for one WhatsApp session only: a workspace has a single webhook URL and secret, so all its agent replies arrive at one instance, and a reply for a chat of another session cannot be delivered.
 
-5. In Rocket.Chat **Omnichannel → Webhooks**, set the URL to `https://your-openwa-host/api/ingress/rocketchat-adapter/support/omnichannel`, paste the secret as **Secret Token**, and subscribe to **Agent Messages**. OpenWA checks `X-RocketChat-Livechat-Token` before dispatching to the worker and acknowledges accepted deliveries with HTTP 200.
+5. In Rocket.Chat **Omnichannel → Webhooks**, set the URL to `https://your-openwa-host/api/ingress/rocketchat-adapter/support/omnichannel`, paste the secret as **Secret Token**, and subscribe to **Agent Messages**. CodeWA checks `X-RocketChat-Livechat-Token` before dispatching to the worker and acknowledges accepted deliveries with HTTP 200.
 6. Send text from a consenting test number to the linked WhatsApp session. Accept the room in Rocket.Chat and reply with plain text.
 
 No Rocket.Chat administrator API token is required by the plugin: it uses the visitor REST API with a random per-chat visitor token. An administrator is still needed to configure Omnichannel, agents and the webhook.
@@ -59,21 +59,21 @@ npm ci
 node package.mjs rocketchat-adapter
 ```
 
-Upload `rocketchat-adapter.zip` in OpenWA → Plugins → Install. It installs disabled. Configure it before enabling.
+Upload `rocketchat-adapter.zip` in CodeWA → Plugins → Install. It installs disabled. Configure it before enabling.
 
 ## Configuration
 
 | Field | Required | Description |
 | --- | --- | --- |
 | `baseUrl` | yes | Rocket.Chat HTTPS origin only, without paths, credentials, queries or fragments. |
-| `sessionId` | yes | Exact OpenWA session UUID; must also match the ingress instance's session scope. One Rocket.Chat workspace serves one WhatsApp session only. |
+| `sessionId` | yes | Exact CodeWA session UUID; must also match the ingress instance's session scope. One Rocket.Chat workspace serves one WhatsApp session only. |
 | `department` | no | Department name or ID supplied to visitor registration. Changing it starts a separate mapping namespace. |
 | `deadLetterAction` | no | `none` (default), `replay` or `clear`. |
 | `deadLetterActionId` | for replay/clear | Fresh operation ID: 1–100 letters, digits, hyphens or underscores. |
 
 ### Configure and activate
 
-From the OpenWA Plugins page, open the adapter's configuration and save:
+From the CodeWA Plugins page, open the adapter's configuration and save:
 
 ```json
 {
@@ -83,7 +83,7 @@ From the OpenWA Plugins page, open the adapter's configuration and save:
 }
 ```
 
-`sessionId` is the OpenWA session UUID, not its display name or phone number. Omit `department` if you do not use departments. In the plugin's session selection, choose only that session, then enable the plugin. For an additional session, use another Rocket.Chat workspace, a per-session override with that workspace's origin and the session's UUID, and an ingress instance bound to that session.
+`sessionId` is the CodeWA session UUID, not its display name or phone number. Omit `department` if you do not use departments. In the plugin's session selection, choose only that session, then enable the plugin. For an additional session, use another Rocket.Chat workspace, a per-session override with that workspace's origin and the session's UUID, and an ingress instance bound to that session.
 
 The equivalent REST commands are:
 
@@ -100,15 +100,15 @@ curl -X POST 'https://your-openwa-host/api/plugins/rocketchat-adapter/enable' \
   -H 'X-API-Key: <ADMIN_API_KEY>'
 ```
 
-Use an unscoped ADMIN key for these management routes. The webhook secret is separate from the OpenWA API key. Generate it with `openssl rand -hex 32`, keep it private, and use exactly the same value in the ingress instance and Rocket.Chat. Secret values must be 16–512 characters.
+Use an unscoped ADMIN key for these management routes. The webhook secret is separate from the CodeWA API key. Generate it with `openssl rand -hex 32`, keep it private, and use exactly the same value in the ingress instance and Rocket.Chat. Secret values must be 16–512 characters.
 
 ### Docker laboratory
 
 Use the [official Docker deployment guide](https://docs.rocket.chat/docs/deploy-with-docker-docker-compose). Keep published ports on localhost and put the services on a shared private network.
 
-The distributed plugin accepts **HTTPS only**, including in a lab. Put a TLS reverse proxy in front of Rocket.Chat, use its HTTPS origin in both configs, and install the lab CA into OpenWA's Node trust store using `NODE_EXTRA_CA_CERTS`. For an internal hostname, add only that hostname to the host's `SSRF_ALLOWED_HOSTS`. Do not disable TLS verification or SSRF protection globally. No lab hostname is shipped in the manifest.
+The distributed plugin accepts **HTTPS only**, including in a lab. Put a TLS reverse proxy in front of Rocket.Chat, use its HTTPS origin in both configs, and install the lab CA into CodeWA's Node trust store using `NODE_EXTRA_CA_CERTS`. For an internal hostname, add only that hostname to the host's `SSRF_ALLOWED_HOSTS`. Do not disable TLS verification or SSRF protection globally. No lab hostname is shipped in the manifest.
 
-Rocket.Chat may call OpenWA's internal ingress URL `http://openwa:2785/api/ingress/rocketchat-adapter/support/omnichannel` inside an isolated Docker lab. Public ingress must use HTTPS.
+Rocket.Chat may call CodeWA's internal ingress URL `http://openwa:2785/api/ingress/rocketchat-adapter/support/omnichannel` inside an isolated Docker lab. Public ingress must use HTTPS.
 
 ### Dead-letter maintenance
 
@@ -121,9 +121,9 @@ The plugin settings expose `deadLetterAction` (`none`, `replay`, `clear`) and `d
 
 ## Compatibility
 
-Targets OpenWA **≥ 0.30.0**, except 0.32.0, which refuses every request a plugin makes to a host from its settings after its hook has answered: use 0.32.1 or later. The plugin is marked **development**, not stable. Unit/contract tests and local verification are summarized below; `testedOpenWAVersion` is a host verification baseline, not a live WhatsApp guarantee.
+Targets CodeWA **≥ 0.30.0**, except 0.32.0, which refuses every request a plugin makes to a host from its settings after its hook has answered: use 0.32.1 or later. The plugin is marked **development**, not stable. Unit/contract tests and local verification are summarized below; `testedOpenWAVersion` is a host verification baseline, not a live WhatsApp guarantee.
 
-Checked against the OpenWA v0.42.0 worker runtime with isolated services, and in a local OpenWA against Rocket.Chat 9.1.2, with a stand-in for WhatsApp. This covers plugin lifecycle, hooks and ingress dispatch, capability calls and per-session configuration. Live WhatsApp sessions and dashboard rendering require separate deployment checks.
+Checked against the CodeWA v0.42.0 worker runtime with isolated services, and in a local CodeWA against Rocket.Chat 9.1.2, with a stand-in for WhatsApp. This covers plugin lifecycle, hooks and ingress dispatch, capability calls and per-session configuration. Live WhatsApp sessions and dashboard rendering require separate deployment checks.
 
 Rocket.Chat reference environment: 9.1.2 with Omnichannel visitor, room, message and message-history REST endpoints. In the source of 8.0.1, which an earlier version was run against, these endpoints, the webhook and the settings named here are the same. By default a workspace refuses a new room while no agent is online (`Livechat_accept_chats_with_no_agents`); the message then stays queued and is relayed when an agent is available, for up to seven days. Confirm your edition's Omnichannel availability before deployment.
 
@@ -137,37 +137,37 @@ Supported by re-reading `ctx.config` for each hook/webhook. This first version e
 - A contact's text above 4,096 characters reaches the agent as several messages, cut between two words. If your workspace limits what a visitor may write (`Livechat_message_character_limit`), its limit counts. An agent's reply may have 65,536 characters, the most WhatsApp takes; a longer one is not sent, and a warning in the log names the room.
 - In an agent's text the names of emoji (`:blush:`) become the emoji, and a link with a title becomes the title followed by the address in brackets. Up to 8.6 Rocket.Chat's picker writes such names; later versions insert the emoji itself, and a name comes from what an agent types, a canned response or a bot. A name the plugin does not know, for example of an emoji your workspace has added or of a couple in two skin tones, stays as it is.
 - Disable overlapping bot responders for the test session. This plugin is an observer at priority 20; it does not silence bots when an agent takes a room.
-- At most 500 active/recent chat mappings per destination/session. Least recently used mappings without pending/in-flight work are evicted when a new contact arrives; this is not a lifetime contact ceiling. Old room replies after eviction are ignored. Dead letters keep a token snapshot for replay. If every mapping is pinned, enqueue fails explicitly until work completes. Live pending capacity is 500, separate from dead-letter retention. A rejected enqueue/storage failure is not guaranteed recoverable. Before OpenWA 0.41.4 a failed read of the storage looks to a plugin like an empty store. The plugin then checks the list of stored keys before it starts a new state; the chat mappings are replaced only when that fails as well, right after a start or a save of the settings.
+- At most 500 active/recent chat mappings per destination/session. Least recently used mappings without pending/in-flight work are evicted when a new contact arrives; this is not a lifetime contact ceiling. Old room replies after eviction are ignored. Dead letters keep a token snapshot for replay. If every mapping is pinned, enqueue fails explicitly until work completes. Live pending capacity is 500, separate from dead-letter retention. A rejected enqueue/storage failure is not guaranteed recoverable. Before CodeWA 0.41.4 a failed read of the storage looks to a plugin like an empty store. The plugin then checks the list of stored keys before it starts a new state; the chat mappings are replaced only when that fails as well, right after a start or a save of the settings.
 - A message whose id the engine could not read (whatsapp-web.js after WhatsApp Web renames the field) is relayed under a stable id derived from its chat, send time and text, so a re-delivery of the same message is still de-duplicated.
-- An agent reply is stored before its webhook is answered, and sent from there: those of one chat in the order they came, other chats beside them. What OpenWA does not send at the moment (quiet hours, a send limit, a stopped session) is tried again about once a minute and becomes a dead letter after a day. A reply that another plugin forbids becomes one at once, and on Baileys also a reply to a number that is not on WhatsApp; on whatsapp-web.js OpenWA cannot say whether such a reply went out (see below). Rocket.Chat shows the reply as sent all the while. The plugin's health counts the waiting and the given-up replies, and a log line names the reason. At most 500 replies wait per namespace, fewer when they are very long (2 million characters in all).
+- An agent reply is stored before its webhook is answered, and sent from there: those of one chat in the order they came, other chats beside them. What CodeWA does not send at the moment (quiet hours, a send limit, a stopped session) is tried again about once a minute and becomes a dead letter after a day. A reply that another plugin forbids becomes one at once, and on Baileys also a reply to a number that is not on WhatsApp; on whatsapp-web.js CodeWA cannot say whether such a reply went out (see below). Rocket.Chat shows the reply as sent all the while. The plugin's health counts the waiting and the given-up replies, and a log line names the reason. At most 500 replies wait per namespace, fewer when they are very long (2 million characters in all).
 - A bot agent can answer in a new room before Rocket.Chat has told the plugin the room. Such a reply is delivered: while a message of the contact is queued, the visitor token alone identifies the chat. Otherwise the room must match as well, because the same visitor may be using the website widget.
 - Inbound work runs off the hook path; a crash before durable enqueue can lose that event. Four workers drain up to 500 due items per pump, preserving FIFO within each chat. A retrying chat does not block other customers. Provider I/O runs outside the short storage lock, so slow Rocket.Chat calls do not hold up agent replies.
 - A message waits, without using up an attempt, while Rocket.Chat cannot be reached, answers with a server error, limits the calls or has no agent online. It is tried again about once a minute and becomes a dead letter after seven days. Any other refusal counts: the fifth, after about 100 seconds, makes the message a dead letter.
 - Rocket.Chat's API rate limiter (`API_Enable_Rate_Limiter`, on by default) lets the gateway's address relay 10 texts and open 5 conversations a minute. Texts beyond that arrive later, in order. `API_Enable_Rate_Limiter_Limit_Calls_Default` raises the limit for texts; the limit for new conversations is fixed and goes only with the limiter itself.
 - Rocket.Chat is told about a visitor when they first write, when a new conversation starts and when their WhatsApp name or number changes. A name an agent corrected stays until the contact changes theirs. When the workspace knows the phone number already (from its website widget, another department or an earlier installation), Rocket.Chat keeps that visitor and the chat goes on in their conversation.
-- Pending queues survive restarts. The base configuration's queue drains again once the plugin is enabled; a per-session override's queue when that session is ready again after a restart of OpenWA, otherwise with its next message or webhook, for example after the plugin's settings were saved. Agent replies that wait go out without that. In-memory destination caches are cleared on disable or config changes.
+- Pending queues survive restarts. The base configuration's queue drains again once the plugin is enabled; a per-session override's queue when that session is ready again after a restart of CodeWA, otherwise with its next message or webhook, for example after the plugin's settings were saved. Agent replies that wait go out without that. In-memory destination caches are cleared on disable or config changes.
 - A text whose answer from Rocket.Chat got lost is looked for, by its deterministic message ID, among the last 100 messages of the room it went to, and is sent again only when it is not there. A text to a conversation that an agent has closed opens the next one.
-- Outbound delivery is **at least once**. A reply is marked as sent right after the send, so a crash in between sends it again. Disabling the plugin or stopping the gateway waits up to 8 seconds for a reply that is being sent. When OpenWA cannot say whether a reply went out (a timeout, a page reload, a lost connection), it counts as sent and is not repeated, and a warning in the log names the room. At most 500 recent reply IDs and 500 successful inbound IDs are remembered per namespace. Host ingress also deduplicates byte-identical webhook bodies.
+- Outbound delivery is **at least once**. A reply is marked as sent right after the send, so a crash in between sends it again. Disabling the plugin or stopping the gateway waits up to 8 seconds for a reply that is being sent. When CodeWA cannot say whether a reply went out (a timeout, a page reload, a lost connection), it counts as sent and is not repeated, and a warning in the log names the room. At most 500 recent reply IDs and 500 successful inbound IDs are remembered per namespace. Host ingress also deduplicates byte-identical webhook bodies.
 - Relay exceptions deliberately omit provider response bodies, URLs containing visitor tokens, message text and contact identities. Health retains a failure indication until re-enable or a valid config/maintenance save; inspect and resolve retained work first. Health also names what queued messages wait for: an agent or the rate limit, which is no failure, or a Rocket.Chat that cannot be reached, which is bad health for as long as it lasts. “Healthy” means no failures observed since enable, not verified provider connectivity.
 
 ## Verification and troubleshooting
 
-1. Confirm the configured WhatsApp session is connected in OpenWA.
+1. Confirm the configured WhatsApp session is connected in CodeWA.
 2. In Rocket.Chat, add the operator as an Omnichannel agent and set the agent to **Available**. Confirm membership/availability in the configured department, if any.
 3. Send a new plain-text message from another consenting WhatsApp number. Confirm one Omnichannel room/message appears, then reply from the agent UI and confirm one reply arrives on WhatsApp.
-4. Repeat after restarting OpenWA and with another contact to check persistence and recipient isolation. Enable/disable decisions persist across restarts; disable the plugin when finished testing.
+4. Repeat after restarting CodeWA and with another contact to check persistence and recipient isolation. Enable/disable decisions persist across restarts; disable the plugin when finished testing.
 
 | Symptom | Check |
 | --- | --- |
-| OpenWA login says Invalid API key | Use the key for the running OpenWA installation. A separate Docker data volume has a different bootstrap key from a previous npm installation. |
-| Webhook returns 401 | The Rocket.Chat Secret Token must match the ingress instance secret; do not use the OpenWA admin key here. |
-| Authenticated webhook returns 503 | The plugin is still being restored after a restart. Rocket.Chat tries again four times, 20 seconds apart. A reply written while OpenWA is away for longer has to be sent again. |
+| CodeWA login says Invalid API key | Use the key for the running CodeWA installation. A separate Docker data volume has a different bootstrap key from a previous npm installation. |
+| Webhook returns 401 | The Rocket.Chat Secret Token must match the ingress instance secret; do not use the CodeWA admin key here. |
+| Authenticated webhook returns 503 | The plugin is still being restored after a restart. Rocket.Chat tries again four times, 20 seconds apart. A reply written while CodeWA is away for longer has to be sent again. |
 | No Omnichannel room appears | Check the origin, exact session UUID, plugin activation, agent availability and department. The health message and one log line name what a queued message waits for. |
 | Network request refused | For public deployments use a reachable HTTPS origin. For a Docker lab check the HTTPS proxy, CA trust and exact internal-host SSRF exception. |
 | Agent reply is not delivered | Match plugin and instance origin/department/session settings, select Agent Messages, confirm plain text and inspect plugin health/host logs. Unknown rooms or mismatched visitor tokens are acknowledged and ignored, without sending to WhatsApp or degrading health. A reply that waits or was given up is counted in the plugin's health, and the log names the reason. |
 | Health remains degraded after recovery | Inspect retained pending/dead-letter work and fix the cause before re-enabling. Do not delete plugin state to clear the warning: it contains visitor credentials, room mappings and dedup markers. |
 
-Initial verification used OpenWA 0.27.1 and Rocket.Chat 8.0.1. The revised adapter requires and was installed in OpenWA 0.30.0; a real inbound LID message updated an existing Rocket.Chat visitor with the resolved telephone number, verified in Contact → Details after refreshing the page. Automated tests cover protocol filtering, retries, persistence, destination/session isolation and lifecycle behavior; real visitor/room/message/history APIs were exercised in Docker. The tester also reported successful bidirectional WhatsApp messaging, a restart, a second contact and no duplicate messages in those checks. This is limited manual evidence, not a guarantee for every deployment or exactly-once delivery.
+Initial verification used CodeWA 0.27.1 and Rocket.Chat 8.0.1. The revised adapter requires and was installed in CodeWA 0.30.0; a real inbound LID message updated an existing Rocket.Chat visitor with the resolved telephone number, verified in Contact → Details after refreshing the page. Automated tests cover protocol filtering, retries, persistence, destination/session isolation and lifecycle behavior; real visitor/room/message/history APIs were exercised in Docker. The tester also reported successful bidirectional WhatsApp messaging, a restart, a second contact and no duplicate messages in those checks. This is limited manual evidence, not a guarantee for every deployment or exactly-once delivery.
 
 The adapter sends a phone number when the chat JID is a real telephone identity (`@c.us` or `@s.whatsapp.net`, device suffix stripped). For privacy IDs (`@lid`), the `engine:read` capability first checks the host canonical mapping, then the contact's authoritative phone JID. The lookup is limited to 1.5 seconds and is retried on subsequent messages, including for existing visitors. If WhatsApp cannot resolve the phone, delivery continues without it. Privacy IDs and unverified `Contact.number` values are never presented as telephone numbers.
 
@@ -187,9 +187,9 @@ Keep the copied `chat-lock.ts`, `host-calls.ts` and `send-outcome.ts` identical 
 
 ## Security
 
-Only a verified, session-bound webhook can send. Recipients come exclusively from the persisted mappings, never from a phone number supplied by the webhook: the visitor token must match, and the room too unless a message of that contact is just being relayed. Visitor tokens and queued messages and replies are sensitive plugin state; protect the OpenWA data volume and backups. No real credentials belong in commits or fixtures.
+Only a verified, session-bound webhook can send. Recipients come exclusively from the persisted mappings, never from a phone number supplied by the webhook: the visitor token must match, and the room too unless a message of that contact is just being relayed. Visitor tokens and queued messages and replies are sensitive plugin state; protect the CodeWA data volume and backups. No real credentials belong in commits or fixtures.
 
-Report vulnerabilities privately using the [OpenWA security policy](https://github.com/Shouvikdasprojects/CodeWA/security), never a public issue. Plugins execute trusted host code; the worker is not a boundary against a malicious plugin.
+Report vulnerabilities privately using the [CodeWA security policy](https://github.com/Shouvikdasprojects/CodeWA/security), never a public issue. Plugins execute trusted host code; the worker is not a boundary against a malicious plugin.
 
 ### Stored data
 
@@ -197,14 +197,14 @@ The plugin keeps one key for each combination of Rocket.Chat origin, department 
 
 - Chat mappings, for at most 500 direct chats: the WhatsApp chat id (a phone number, or an `@lid` privacy id), the visitor token that is the contact's Rocket.Chat credential (a random one, or the one Rocket.Chat had for the phone number already), the Rocket.Chat room id, short hashes of the name and phone number Rocket.Chat was told last, and when the mapping was last used. When a new contact arrives while 500 are stored, the least recently used mapping with no queued or in-flight message is deleted. Otherwise a mapping is kept until the plugin is uninstalled, because an agent can answer an old room at any time and a reply whose mapping is gone is ignored.
 - Pending messages, at most 500: each inbound message Rocket.Chat has not yet accepted, with its chat id, its WhatsApp message id, its full text (one above 4,096 characters is stored as several messages), the contact's WhatsApp display name or contact name (up to 100 characters), the room id once known and its retry state; a message replayed from the dead letters also keeps its visitor token. A message leaves when Rocket.Chat accepts it or, after five refusals or seven days of waiting, when it becomes a dead letter.
-- Agent replies, at most 500: each reply WhatsApp has not taken yet, with its Rocket.Chat room and message ids, the chat id, the OpenWA session id, its full text and the time it came. A reply leaves when it is sent, normally within seconds, or when it becomes a dead letter after a day.
+- Agent replies, at most 500: each reply WhatsApp has not taken yet, with its Rocket.Chat room and message ids, the chat id, the CodeWA session id, its full text and the time it came. A reply leaves when it is sent, normally within seconds, or when it becomes a dead letter after a day.
 - Dead letters, at most 100 in each direction: messages that were refused five times or waited for seven days, with the same fields plus the time of the failure and the visitor token, and agent replies that waited for a day or were refused for good, with the time of the failure. Dead letters that failed more than seven days ago are deleted at the next change to the key's state or by the hourly check described below, and only the newest 100 are kept, fewer when they are very long. `deadLetterAction` `clear` deletes all of them; `replay` moves those it can back to their queue and deletes those already relayed.
 - Delivery history: the chat and message ids of the last 500 messages relayed to Rocket.Chat, and the Rocket.Chat room and message ids of the last 500 agent replies sent to WhatsApp, so that neither is relayed twice. Older ids are dropped as new ones are added.
 - The last 100 `deadLetterActionId` values, so that a repeated maintenance request does nothing.
 
 The phone number looked up for an `@lid` contact is passed on and never stored.
 
-Each key also records when the plugin last wrote it, which happens whenever it queues or delivers a message or a reply or runs maintenance. A key nothing has written for 30 days loses its pending messages and replies, dead letters and delivery history and keeps only its chat mappings, since the plugin cannot tell a session that has gone quiet from a configuration no longer in use. This and the dead-letter limit are checked when the plugin is enabled and hourly after that, for every key in storage, including those of an origin, department or session no longer configured. A disabled plugin runs no code, so the check next runs when it is enabled again. From OpenWA 0.11.0, uninstalling the plugin deletes all of it.
+Each key also records when the plugin last wrote it, which happens whenever it queues or delivers a message or a reply or runs maintenance. A key nothing has written for 30 days loses its pending messages and replies, dead letters and delivery history and keeps only its chat mappings, since the plugin cannot tell a session that has gone quiet from a configuration no longer in use. This and the dead-letter limit are checked when the plugin is enabled and hourly after that, for every key in storage, including those of an origin, department or session no longer configured. A disabled plugin runs no code, so the check next runs when it is enabled again. From CodeWA 0.11.0, uninstalling the plugin deletes all of it.
 
 ## Changelog
 

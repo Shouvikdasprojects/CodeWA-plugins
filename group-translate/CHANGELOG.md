@@ -12,13 +12,13 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.42.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.42.0` and bump `testedOpenWAVersion`.
 
 ## [1.3.29] - 2026-12-24
 
 ### Fixed
 
-- Recognize a group admin who writes under a WhatsApp privacy id while the group lists their phone number; on Baileys from OpenWA 0.26.0 such an admin was ignored unless saved as a contact.
+- Recognize a group admin who writes under a WhatsApp privacy id while the group lists their phone number; on Baileys from CodeWA 0.26.0 such an admin was ignored unless saved as a contact.
 - Keep two members with the same display name apart.
 - Apply `/tr setlang`, `auto`, `ignore` and `unignore` to the entry a member's messages use, and refuse a phone number nobody in the group has.
 - Stop treating a group's creator as an admin after they left and were added back as a plain member.
@@ -32,7 +32,7 @@ The version here always matches `manifest.json`'s `version`.
 - Translate a mention with the member's display name instead of the number.
 - Accept `zh-Hans`, `zh-Hant` and `pt-BR` in `/tr setlang`.
 - Accept a phone number typed with spaces, a `commandPrefix` saved with a space around it, and commands typed on a Turkish keyboard.
-- Send no text of an ignored member to LibreTranslate when WhatsApp names them by their other id and OpenWA cannot look that up at the moment.
+- Send no text of an ignored member to LibreTranslate when WhatsApp names them by their other id and CodeWA cannot look that up at the moment.
 - Stop translating the file name of a document sent without a caption.
 - Handle a message WhatsApp delivers twice only once.
 
@@ -41,8 +41,8 @@ The version here always matches `manifest.json`'s `version`.
 - Name members by display name and last four digits in `/tr status` and confirmations.
 - Say in `/tr help` whether translation is on, and ask LibreTranslate for its state in `/tr status`.
 - Cut phone numbers in log lines to their last four digits.
-- Document commands from the linked number, two numbers in one group, and that OpenWA 0.32.0 cannot be used.
-- Verify compatibility with OpenWA `0.41.5` and bump `testedOpenWAVersion`.
+- Document commands from the linked number, two numbers in one group, and that CodeWA 0.32.0 cannot be used.
+- Verify compatibility with CodeWA `0.41.5` and bump `testedOpenWAVersion`.
 
 ## [1.3.28] - 2026-12-21
 
@@ -56,37 +56,37 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.41.2`, bump `testedOpenWAVersion`, and update `timeoutMs` manifest descriptions and README per-session notes.
+- Verify compatibility with CodeWA `0.41.2`, bump `testedOpenWAVersion`, and update `timeoutMs` manifest descriptions and README per-session notes.
 
 ## [1.3.27] - 2026-12-17
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.40.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.40.0` and bump `testedOpenWAVersion`.
 
 ## [1.3.26] - 2026-12-16
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.39.2`, bump `testedOpenWAVersion`, and cover per-plugin 8-slot `net.fetch` backpressure in `LibreTranslateClient` tests.
+- Verify compatibility with CodeWA `0.39.2`, bump `testedOpenWAVersion`, and cover per-plugin 8-slot `net.fetch` backpressure in `LibreTranslateClient` tests.
 
 ## [1.3.25] - 2026-12-14
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.38.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.38.0` and bump `testedOpenWAVersion`.
 
 ## [1.3.24] - 2026-12-08
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.36.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.36.0` and bump `testedOpenWAVersion`.
 
 ## [1.3.23] - 2026-12-03
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.35.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.35.0` and bump `testedOpenWAVersion`.
 - Delete a member's learned language and display name after 90 days in which they wrote nothing the plugin translates, checked hourly; languages set with `/tr setlang` and members excluded with `/tr ignore` are kept.
 - Translate config field descriptions in all 14 dashboard locales.
 - Document in the README what the plugin stores and for how long.
@@ -103,19 +103,19 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.34.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.34.0` and bump `testedOpenWAVersion`.
 
 ## [1.3.21] - 2026-11-29
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.33.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.33.0` and bump `testedOpenWAVersion`.
 
 ## [1.3.20] - 2026-11-24
 
 ### Changed
 
-- Extract shared `storage-key.ts` helper and verify compatibility with OpenWA `0.32.1`.
+- Extract shared `storage-key.ts` helper and verify compatibility with CodeWA `0.32.1`.
 
 ### Fixed
 
@@ -128,7 +128,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.31.0.
+- Align plugin metadata with CodeWA v0.31.0.
 
 ### Fixed
 
@@ -150,13 +150,13 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.30.0.
+- Align plugin metadata with CodeWA v0.30.0.
 
 ## [1.3.16] - 2026-11-08
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.1.
+- Align plugin metadata with CodeWA v0.29.1.
 
 ### Fixed
 
@@ -166,7 +166,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.0.
+- Align plugin metadata with CodeWA v0.29.0.
 
 ### Fixed
 
@@ -182,21 +182,21 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.27.0.
+- Align plugin metadata with CodeWA v0.27.0.
 
 ## [1.3.12] - 2026-10-28
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.26.0.
-- Document that a per-session override that points `libretranslateUrl` at another origin must also set `libretranslateApiKey`, which OpenWA 0.26.0 no longer inherits.
-- Correct the multi-backend advice: OpenWA installs a plugin once per gateway, so there is no instance per session.
+- Align plugin metadata with CodeWA v0.26.0.
+- Document that a per-session override that points `libretranslateUrl` at another origin must also set `libretranslateApiKey`, which CodeWA 0.26.0 no longer inherits.
+- Correct the multi-backend advice: CodeWA installs a plugin once per gateway, so there is no instance per session.
 
 ## [1.3.11] - 2026-10-15
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.25.0 and complete dashboard translations for all supported locales.
+- Align plugin metadata with CodeWA v0.25.0 and complete dashboard translations for all supported locales.
 
 ## [1.3.10] - 2026-09-24
 
@@ -209,7 +209,7 @@ The version here always matches `manifest.json`'s `version`.
 ### Fixed
 
 - A message that reaches the plugin more than 5 minutes after it was sent is no longer translated.
-  From OpenWA 0.23.6 a Baileys session delivers what WhatsApp queued during a disconnect once it
+  From CodeWA 0.23.6 a Baileys session delivers what WhatsApp queued during a disconnect once it
   reconnects.
 - A `/tr` command that late is still claimed but no longer run, since a replay can arrive out of order.
 - A `/tr` command is claimed as soon as it is recognized, so another auto-reply plugin no longer
@@ -223,13 +223,13 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Fixed
 
-- Catalog orders and shared product cards are no longer translated. From OpenWA 0.23.5 they arrive as
+- Catalog orders and shared product cards are no longer translated. From CodeWA 0.23.5 they arrive as
   `order` and `product`, on Baileys with the order note or product title as the body, which was posted
   back into the group as a quote-reply and fed to language detection.
 
 ### Changed
 
-- **Verified against OpenWA v0.23.6** (testedOpenWAVersion 0.23.4 -> 0.23.6).
+- **Verified against CodeWA v0.23.6** (testedOpenWAVersion 0.23.4 -> 0.23.6).
 
 ## [1.3.7] - 2026-09-05
 
@@ -248,14 +248,14 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- **Verified against OpenWA v0.23.4** (testedOpenWAVersion 0.23.3 -> 0.23.4).
+- **Verified against CodeWA v0.23.4** (testedOpenWAVersion 0.23.3 -> 0.23.4).
 
 ## [1.3.6] - 2026-08-25
 
 ### Changed
 
 - **`minOpenWAVersion` raised to 0.8.0.** The plugin resolves the operator's backend host through
-  `net.allowConfigHosts`, which first shipped in OpenWA 0.8.0. On a 0.7.x host it installed and enabled
+  `net.allowConfigHosts`, which first shipped in CodeWA 0.8.0. On a 0.7.x host it installed and enabled
   cleanly and then translated nothing, because only the shipped loopback entries were reachable.
 - **`/tr status` is now admin-only.** It prints the participant roster (who is ignored, who holds
   delegated control, the language recorded for each member), which is the plugin's own access-control
@@ -273,7 +273,7 @@ The version here always matches `manifest.json`'s `version`.
   address all returned without writing anything, so a group that had stopped being translated left no
   trace of the cause.
 
-- A shared contact card is no longer translated. OpenWA 0.23.2 fills the message body with the card's
+- A shared contact card is no longer translated. CodeWA 0.23.2 fills the message body with the card's
   vCard, which sent a third party's name and number to the translation backend, posted a
   machine-translated card back into the group, and let language detection pin the sender's language
   from vCard field names on their first shared card. Poll questions are still translated: a poll
@@ -281,25 +281,25 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- **Verified against OpenWA v0.23.3** (testedOpenWAVersion 0.23.0 → 0.23.3).
+- **Verified against CodeWA v0.23.3** (testedOpenWAVersion 0.23.0 → 0.23.3).
 
 ## [1.3.5] - 2026-08-20
 
 ### Changed
 
-- **Verified against OpenWA v0.23.0** (testedOpenWAVersion 0.22.0 → 0.23.0).
+- **Verified against CodeWA v0.23.0** (testedOpenWAVersion 0.22.0 → 0.23.0).
 
 ## [1.3.4] - 2026-08-19
 
 ### Changed
 
-- **Verified against OpenWA v0.22.0** (testedOpenWAVersion 0.20.0 → 0.22.0).
+- **Verified against CodeWA v0.22.0** (testedOpenWAVersion 0.20.0 → 0.22.0).
 
 ## [1.3.3] - 2026-08-16
 
 ### Changed
 
-- **Verified against OpenWA v0.20.0** (testedOpenWAVersion 0.19.0 → 0.20.0); the catalog download URL now pins #sha256= for production installs.
+- **Verified against CodeWA v0.20.0** (testedOpenWAVersion 0.19.0 → 0.20.0); the catalog download URL now pins #sha256= for production installs.
 
 ## [1.3.2] — 2026-08-15
 
@@ -318,7 +318,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- **Compatibility re-verified against OpenWA v0.19.0** (testedOpenWAVersion 0.14.0 → 0.19.0). The
+- **Compatibility re-verified against CodeWA v0.19.0** (testedOpenWAVersion 0.14.0 → 0.19.0). The
   manifest passes the v0.19.0 host's load-time validation (manifest, ingress and main-entry
   checks) and the built bundle loads under the loader contract. No capability surface this plugin
   uses changed between 0.14 and 0.19; the v0.19 breaking changes are host-side (API key length,
@@ -330,7 +330,7 @@ The version here always matches `manifest.json`'s `version`.
 
 - **Declared the `storage:use` permission.** Each group's settings — whether translation is on, the
   language learned for every participant, and any delegated controllers — are kept in plugin storage.
-  OpenWA is moving `ctx.storage` behind a permission the manifest has to declare, and a plugin that
+  CodeWA is moving `ctx.storage` behind a permission the manifest has to declare, and a plugin that
   does not name it will have those reads and writes refused once the host enforces that. The failure
   would surface mid-conversation rather than at install: the plugin would keep running and quietly
   forget every group's configuration. Declaring it now costs nothing on the hosts you are running
@@ -361,7 +361,7 @@ The version here always matches `manifest.json`'s `version`.
   meant editing the manifest and rebuilding the `.zip` — and every other value silently failed. Any
   loopback address on any port is now accepted as shipped, and any other host is accepted over https
   through the manifest's `allowConfigHosts`. A loopback or private address still needs
-  `SSRF_ALLOWED_HOSTS` on the OpenWA host; a plain-http backend on a non-loopback host still needs the
+  `SSRF_ALLOWED_HOSTS` on the CodeWA host; a plain-http backend on a non-loopback host still needs the
   manifest edit, because the host admits a config-supplied host only over https.
 
 ## [1.2.0] — 2026-08-01
@@ -386,7 +386,7 @@ is updated to match.
 
 ### Verified
 
-- **Confirmed against a live OpenWA 0.12.1 host**, with a connected WhatsApp session, driven by real
+- **Confirmed against a live CodeWA 0.12.1 host**, with a connected WhatsApp session, driven by real
   WhatsApp messages from a second connected number in a real WhatsApp group, against a real self-hosted
   LibreTranslate instance (English + Indonesian models) reachable at `http://localhost:7001` from inside
   the host container. `/tr status` reported `Translator: ok` — a live health probe of LibreTranslate
@@ -417,7 +417,7 @@ is updated to match.
 ### Fixed
 
 - **An empty translation is dropped instead of thrown away.** Whatever the backend returned was forwarded
-  straight into the send, and a backend that answers 200 with a blank translation is a real case. OpenWA
+  straight into the send, and a backend that answers 200 with a blank translation is a real case. CodeWA
   0.12 rejects an empty positional capability argument outright, so that stopped being a blank WhatsApp
   bubble and became a thrown capability error the coordinator swallowed — a translation that silently
   never arrives either way. It is now dropped deliberately, at the one place that can tell why.
@@ -499,7 +499,7 @@ is updated to match.
 
 ## [1.0.0] — 2026-06-23
 
-First release. Built against the OpenWA v0.7 plugin contract.
+First release. Built against the CodeWA v0.7 plugin contract.
 
 ### Added
 

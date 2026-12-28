@@ -4,8 +4,8 @@
 
 ![type: extension](https://img.shields.io/badge/type-extension-blue.svg)
 ![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)
-![built for OpenWA](https://img.shields.io/badge/OpenWA-%E2%89%A5%200.7.0-25D366.svg)
-[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Fafter-hours.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=after-hours)
+![built for CodeWA](https://img.shields.io/badge/CodeWA-%E2%89%A5%200.7.0-25D366.svg)
+[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FCodeWA-plugins%2Fbadges%2Fdownloads%2Fafter-hours.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=after-hours)
 
 ## Details
 
@@ -19,9 +19,9 @@
 | **Author** | Yudhi AShouvikdasprojects |
 | **License** | MIT |
 | **Type** | `extension` |
-| **Requires OpenWA** | ≥ 0.7.0 (tested 0.42.0) |
+| **Requires CodeWA** | ≥ 0.7.0 (tested 0.42.0) |
 | **Keywords** | after-hours, business-hours, away, auto-reply, whatsapp, openwa |
-| **Repository** | [OpenWA-plugins/after-hours](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/after-hours) |
+| **Repository** | [CodeWA-plugins/after-hours](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/after-hours) |
 <!-- END DETAILS -->
 
 ## Features
@@ -56,7 +56,7 @@ close is rejected.
 
 ## Setup
 
-1. Have OpenWA **≥ 0.7.0** running with a logged-in WhatsApp session.
+1. Have CodeWA **≥ 0.7.0** running with a logged-in WhatsApp session.
 2. Install and enable the plugin (see [Install](#install)).
 3. Set your weekly schedule, timezone, and away message (see [Configuration](#configuration)) — the
    schedule is interpreted in your `timezone` via `Intl`, independent of the host clock.
@@ -92,28 +92,28 @@ and upload it in the dashboard **Plugins → Install** (or the **Catalog** tab).
 
 ## Compatibility
 
-Checked against the OpenWA v0.42.0 worker runtime with isolated services. The hook claims an attempted reply before delivery completes, so a slow send cannot let another plugin answer the same message. The gateway's own automation rules do not look at that claim: a message that matches one of them draws both answers. At most 16 replies are open at a time and the others wait their turn, because from OpenWA 0.8.0 the gateway refuses more than 32 open calls of one plugin, and a reconnect can hand over many chats at once. A second copy of a photo or video (`hdCopyOf`: the HD upload on Baileys from OpenWA 0.34.0, and on both engines also another encoding or the original quality from 0.41.3) is skipped, so one picture does not draw two away replies. Pending sends are best-effort and may be interrupted when the worker stops.
+Checked against the CodeWA v0.42.0 worker runtime with isolated services. The hook claims an attempted reply before delivery completes, so a slow send cannot let another plugin answer the same message. The gateway's own automation rules do not look at that claim: a message that matches one of them draws both answers. At most 16 replies are open at a time and the others wait their turn, because from CodeWA 0.8.0 the gateway refuses more than 32 open calls of one plugin, and a reconnect can hand over many chats at once. A second copy of a photo or video (`hdCopyOf`: the HD upload on Baileys from CodeWA 0.34.0, and on both engines also another encoding or the original quality from 0.41.3) is skipped, so one picture does not draw two away replies. Pending sends are best-effort and may be interrupted when the worker stops.
 
-A failed send is logged, keeps its claim, and is not tried again in that chat for 60 seconds. The cooldown is given back only when the gateway's error says that nothing was sent, for example because the session is not connected. After any other error the message may have arrived, so the chat gets no second away message before the cooldown is over. From OpenWA 0.37.0 a Baileys session reports a send that a reconnect or stop cut short before anything was written, and one whose recipient lookup WhatsApp never answers, as not sent.
+A failed send is logged, keeps its claim, and is not tried again in that chat for 60 seconds. The cooldown is given back only when the gateway's error says that nothing was sent, for example because the session is not connected. After any other error the message may have arrived, so the chat gets no second away message before the cooldown is over. From CodeWA 0.37.0 a Baileys session reports a send that a reconnect or stop cut short before anything was written, and one whose recipient lookup WhatsApp never answers, as not sent.
 
-With quiet hours (`SEND_QUIET_HOURS` or the session's `quietHours`, from OpenWA 0.41.3) the gateway refuses every send inside them, the away message included. Contacts who write in that window get no away message, and none afterwards either unless they write again. Leave the quiet hours unset, or keep them out of the closed hours in which the away message should go out.
+With quiet hours (`SEND_QUIET_HOURS` or the session's `quietHours`, from CodeWA 0.41.3) the gateway refuses every send inside them, the away message included. Contacts who write in that window get no away message, and none afterwards either unless they write again. Leave the quiet hours unset, or keep them out of the closed hours in which the away message should go out.
 
-Targets OpenWA **≥ 0.7.0**, which is what the manifest declares and what the catalog publishes. The
+Targets CodeWA **≥ 0.7.0**, which is what the manifest declares and what the catalog publishes. The
 runtime features it relies on — sandboxed `Intl` timezone data and `onConfigChange` forwarding, so
 schedule edits apply live without a re-enable — arrived in 0.6.2, but the supported floor is the
 declared one.
 
 The away reply goes out only when the schedule is closed both at the message's own send time and at the
-moment it is processed. This matters from OpenWA 0.23.6, where a Baileys session delivers the messages
+moment it is processed. This matters from CodeWA 0.23.6, where a Baileys session delivers the messages
 WhatsApp queued during a disconnect once it reconnects: one written during opening hours is not
 answered just because the session came back after closing, and one written overnight but delivered
 after opening is not told the shop is closed.
 
-A message the host delivers already deleted (an empty `revoked` placeholder, from OpenWA 0.26.0) is not
+A message the host delivers already deleted (an empty `revoked` placeholder, from CodeWA 0.26.0) is not
 answered. A photo or sticker sent without a caption is empty too, and still draws the away message.
 An `unknown` message without text or media is not answered either. On Baileys that is how an event nobody
-wrote arrives (a call log entry, and up to OpenWA 0.41.2 also a changed chat setting), but so do messages
-OpenWA cannot read, such as a group invite, a sticker pack or a payment request.
+wrote arrives (a call log entry, and up to CodeWA 0.41.2 also a changed chat setting), but so do messages
+CodeWA cannot read, such as a group invite, a sticker pack or a payment request.
 
 ### Per-session config
 
@@ -126,7 +126,7 @@ business hours and away messages.
 
 - **WhatsApp `@lid` migration:** the per-chat cooldown is keyed by the chat id as received. If a contact
   migrates between a `@lid` privacy id and a phone-based `@c.us` id, the old entry is orphaned and the
-  new id is treated as a fresh chat, so the cooldown starts anew. OpenWA can match the two ids from 0.8.7
+  new id is treated as a fresh chat, so the cooldown starts anew. CodeWA can match the two ids from 0.8.7
   (`ctx.engine.canonicalChatId`), but only for a plugin that may read from the engine, and this one asks
   for no more than sending.
 
@@ -142,4 +142,4 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 ## License
 
-[MIT](../LICENSE) © Yudhi AShouvikdasprojects & OpenWA Contributors.
+[MIT](../LICENSE) © Yudhi AShouvikdasprojects & CodeWA Contributors.

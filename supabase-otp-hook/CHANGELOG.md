@@ -11,7 +11,7 @@ to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.42.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.42.0` and bump `testedOpenWAVersion`.
 
 ## [0.3.27] - 2026-12-24
 
@@ -20,8 +20,8 @@ to [Semantic Versioning](https://semver.org/).
 - Send a phone-change or MFA code to the number Supabase names for it. It went to the number on file. Needs Supabase Auth 2.180.0 or later.
 - Send the code when a user adds a first phone number. It was dropped while the health check stayed green.
 - Show a delivery that names no phone number or no code in the health check.
-- Retry a code that WhatsApp did not take. The plugin waited 1.5 s for a failure, which ended inside the typing pause OpenWA makes before every text; it now waits 4 s.
-- Stop reporting a slow code as failed when OpenWA ended the call before the send was done. Such codes usually arrive.
+- Retry a code that WhatsApp did not take. The plugin waited 1.5 s for a failure, which ended inside the typing pause CodeWA makes before every text; it now waits 4 s.
+- Stop reporting a slow code as failed when CodeWA ended the call before the send was done. Such codes usually arrive.
 - Cut the phone number to its last four digits in the error that is logged, shown by the health check and stored with the delivery.
 - README: a generated or regenerated secret needs `v1,whsec_` in front before Supabase accepts it.
 - README: only a stopped or failed session answers 503. One that waits for a QR scan or reconnects answers 204, and its codes end in the dead letters.
@@ -31,47 +31,47 @@ to [Semantic Versioning](https://semver.org/).
 ### Added
 
 - README: how long a code has to live to survive a retry, and how to exempt the session from quiet hours and sending caps.
-- README: which of two hook secrets OpenWA accepts while one is being replaced.
+- README: which of two hook secrets CodeWA accepts while one is being replaced.
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.41.5` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.41.5` and bump `testedOpenWAVersion`.
 
 ## [0.3.26] - 2026-12-21
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.41.2` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.41.2` and bump `testedOpenWAVersion`.
 
 ## [0.3.25] - 2026-12-17
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.40.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.40.0` and bump `testedOpenWAVersion`.
 
 ## [0.3.24] - 2026-12-16
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.39.2` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.39.2` and bump `testedOpenWAVersion`.
 
 ## [0.3.23] - 2026-12-14
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.38.0`, bump `testedOpenWAVersion`, and document wildcard instance base-config isolation.
+- Verify compatibility with CodeWA `0.38.0`, bump `testedOpenWAVersion`, and document wildcard instance base-config isolation.
 
 ## [0.3.22] - 2026-12-08
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.36.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.36.0` and bump `testedOpenWAVersion`.
 
 ## [0.3.21] - 2026-12-03
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.35.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.35.0` and bump `testedOpenWAVersion`.
 - Translate config field descriptions in all 14 dashboard locales.
 
 ### Security
@@ -82,25 +82,25 @@ to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.34.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.34.0` and bump `testedOpenWAVersion`.
 
 ## [0.3.19] - 2026-11-29
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.33.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.33.0` and bump `testedOpenWAVersion`.
 
 ## [0.3.18] - 2026-11-24
 
 ### Changed
 
-- Document OpenWA `0.32.0+` ingress capability deadline clamping and retry send dedup, and verify compatibility with OpenWA `0.32.1`.
+- Document CodeWA `0.32.0+` ingress capability deadline clamping and retry send dedup, and verify compatibility with CodeWA `0.32.1`.
 
 ## [0.3.17] - 2026-11-21
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.31.0.
+- Align plugin metadata with CodeWA v0.31.0.
 - Document the retry behavior with the host queue off and during a whatsapp-web.js page reload.
 
 ## [0.3.16] - 2026-11-10
@@ -111,38 +111,38 @@ to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.30.0.
+- Align plugin metadata with CodeWA v0.30.0.
 
 ## [0.3.15] - 2026-11-08
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.1.
+- Align plugin metadata with CodeWA v0.29.1.
 
 ## [0.3.14] - 2026-11-06
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.0.
+- Align plugin metadata with CodeWA v0.29.0.
 
 ## [0.3.13] - 2026-10-31
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.27.0.
+- Align plugin metadata with CodeWA v0.27.0.
 
 ## [0.3.12] - 2026-10-28
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.26.0.
-- Document the `503` with `Retry-After: 5` that OpenWA 0.26.0 answers `send-sms` with while it restores plugins after startup.
+- Align plugin metadata with CodeWA v0.26.0.
+- Document the `503` with `Retry-After: 5` that CodeWA 0.26.0 answers `send-sms` with while it restores plugins after startup.
 
 ## [0.3.11] - 2026-10-15
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.25.0 and complete dashboard translations for all supported locales.
+- Align plugin metadata with CodeWA v0.25.0 and complete dashboard translations for all supported locales.
 
 ## [0.3.10] - 2026-09-24
 
@@ -154,11 +154,11 @@ to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- **Verified against OpenWA v0.23.6** (testedOpenWAVersion 0.23.4 -> 0.23.6).
-- Docs: the ack note now covers OpenWA 0.23.6, which honors a declared `application/json`; 0.20.0
+- **Verified against CodeWA v0.23.6** (testedOpenWAVersion 0.23.4 -> 0.23.6).
+- Docs: the ack note now covers CodeWA 0.23.6, which honors a declared `application/json`; 0.20.0
   through 0.23.5 force `text/plain`, so the ack stays a bodiless `204`.
-- Docs: body-keyed dedup takes effect from OpenWA 0.23.6.
-- Docs: from OpenWA 0.23.6 the dead-session `503` carries `Retry-After: 5`, so Supabase Auth retries it.
+- Docs: body-keyed dedup takes effect from CodeWA 0.23.6.
+- Docs: from CodeWA 0.23.6 the dead-session `503` carries `Retry-After: 5`, so Supabase Auth retries it.
 
 ## [0.3.8] - 2026-09-20
 
@@ -170,7 +170,7 @@ to [Semantic Versioning](https://semver.org/).
   error sent the contact a second code. The `send-sms` route now declares `dedupOn: "body"`, which keys
   the delivery on a hash of the signed body instead, so the attempts of one invocation collapse into a
   single send. A new sign-in is a separate invocation carrying a freshly generated OTP in that body, so
-  it is not collapsed into an earlier one. This takes effect on the first OpenWA release after 0.23.5.
+  it is not collapsed into an earlier one. This takes effect on the first CodeWA release after 0.23.5.
   An older host ignores the key and keeps the 0.3.7 behaviour, dedup on `webhook-id`, which catches a
   replay of one delivery but not a retry.
 
@@ -180,7 +180,7 @@ to [Semantic Versioning](https://semver.org/).
 
 - **Supabase rejected every OTP delivery, and the sign-in failed after the code had already been sent.**
   The ack was `200` with the body `{"ok":true}` and a declared `application/json` content type, but
-  OpenWA 0.20.0 and later force `text/plain` on every ingress response, and Supabase Auth refuses a 200
+  CodeWA 0.20.0 and later force `text/plain` on every ingress response, and Supabase Auth refuses a 200
   or 202 whose content type does not parse to `application/json` ("Invalid JSON response"). The route is
   async and the WhatsApp send is enqueued before the ack, so the contact received a code that Supabase
   had already thrown away, and the `signInWithOtp` call returned an error. The ack is now a bodiless
@@ -209,7 +209,7 @@ to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- **Verified against OpenWA v0.23.4** (testedOpenWAVersion 0.23.3 -> 0.23.4).
+- **Verified against CodeWA v0.23.4** (testedOpenWAVersion 0.23.3 -> 0.23.4).
 
 ## [0.3.5] - 2026-08-25
 
@@ -235,13 +235,13 @@ to [Semantic Versioning](https://semver.org/).
   `application/json` and hosts below 0.20.0 return it, but 0.20.0 and later force `text/plain` on every
   ingress response as an XSS guard on the reflected body, so nothing should match on the content type.
 
-- **Verified against OpenWA v0.23.3** (testedOpenWAVersion 0.23.0 → 0.23.3).
+- **Verified against CodeWA v0.23.3** (testedOpenWAVersion 0.23.0 → 0.23.3).
 
 ## [0.3.4] - 2026-08-20
 
 ### Changed
 
-- **Verified against OpenWA v0.23.0** (testedOpenWAVersion 0.22.0 → 0.23.0).
+- **Verified against CodeWA v0.23.0** (testedOpenWAVersion 0.22.0 → 0.23.0).
 
 ## [0.3.3] - 2026-08-19
 
@@ -251,13 +251,13 @@ to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- **Verified against OpenWA v0.22.0** (testedOpenWAVersion 0.20.0 → 0.22.0).
+- **Verified against CodeWA v0.22.0** (testedOpenWAVersion 0.20.0 → 0.22.0).
 
 ## [0.3.2] - 2026-08-16
 
 ### Changed
 
-- **Verified against OpenWA v0.20.0** (testedOpenWAVersion 0.19.0 → 0.20.0); the catalog download URL now pins #sha256= for production installs.
+- **Verified against CodeWA v0.20.0** (testedOpenWAVersion 0.19.0 → 0.20.0); the catalog download URL now pins #sha256= for production installs.
 
 ## [0.3.1] — 2026-08-15
 
@@ -284,7 +284,7 @@ to [Semantic Versioning](https://semver.org/).
 
 ### Changed
 
-- **Compatibility re-verified against OpenWA v0.19.0** (testedOpenWAVersion 0.14.0 → 0.19.0). The
+- **Compatibility re-verified against CodeWA v0.19.0** (testedOpenWAVersion 0.14.0 → 0.19.0). The
   manifest passes the v0.19.0 host's load-time validation (manifest, ingress and main-entry
   checks) and the built bundle loads under the loader contract. No capability surface this plugin
   uses changed between 0.14 and 0.19; the v0.19 breaking changes are host-side (API key length,
@@ -323,7 +323,7 @@ to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- Resolve the phone-derived `<digits>@c.us` chat id through `ctx.engine.canonicalChatId` (OpenWA
+- Resolve the phone-derived `<digits>@c.us` chat id through `ctx.engine.canonicalChatId` (CodeWA
   0.8.7+, new `engine:read` permission) before sending, so OTPs still land in the right chat for
   contacts keyed by a `@lid` privacy id. Best-effort: on older hosts or a resolution failure the
   phone JID is used unchanged.
@@ -338,7 +338,7 @@ to [Semantic Versioning](https://semver.org/).
   "standard-webhooks"`, and the host verifies `webhook-id` / `webhook-timestamp` / `webhook-signature`
   (base64 HMAC-SHA256 over `${webhook-id}.${webhook-timestamp}.${rawBody}`, constant-time, 5-min replay
   window) against the instance secret before the plugin runs. This logic originated in the plugin's
-  `verify.ts` and was ported into the OpenWA server (`ingress-signature.ts`, `verifyStandardWebhooks`),
+  `verify.ts` and was ported into the CodeWA server (`ingress-signature.ts`, `verifyStandardWebhooks`),
   so the plugin no longer ships its own copy.
 - Synchronous feedback via the host `response` contract: a `session-alive` preflight returns **503**
   on a dead WhatsApp session and a declared **200 `application/json`** ack on success; a bad signature

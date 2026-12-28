@@ -5,8 +5,8 @@
 
 ![type: extension](https://img.shields.io/badge/type-extension-blue.svg)
 ![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)
-![built for OpenWA](https://img.shields.io/badge/OpenWA-%E2%89%A5%200.8.0-25D366.svg)
-[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Fai-responder.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=ai-responder)
+![built for CodeWA](https://img.shields.io/badge/CodeWA-%E2%89%A5%200.8.0-25D366.svg)
+[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FCodeWA-plugins%2Fbadges%2Fdownloads%2Fai-responder.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=ai-responder)
 
 ## Details
 
@@ -20,9 +20,9 @@
 | **Author** | Abhinav Raj |
 | **License** | MIT |
 | **Type** | `extension` |
-| **Requires OpenWA** | ≥ 0.8.0 (tested 0.42.0) |
+| **Requires CodeWA** | ≥ 0.8.0 (tested 0.42.0) |
 | **Keywords** | ai, openai, llm, auto-reply, chatbot, whatsapp, openwa |
-| **Repository** | [OpenWA-plugins/ai-responder](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/ai-responder) |
+| **Repository** | [CodeWA-plugins/ai-responder](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/ai-responder) |
 <!-- END DETAILS -->
 
 ## Features
@@ -137,10 +137,10 @@ still in progress, from the call to the provider to the sent reply.
 
 ## Compatibility
 
-Checked against the OpenWA v0.42.0 worker runtime with isolated services. This covers plugin lifecycle, hooks or ingress dispatch, capability calls and per-session configuration. A second copy of a photo or video (`hdCopyOf`: the HD upload on Baileys from OpenWA 0.34.0, and on both engines also another encoding or the original quality from 0.41.3) is skipped, so its caption draws one model call. The plugin works on at most 8 answers at once (`MAX_IN_FLIGHT = 8`), which matches the 8 `net.fetch` slots the gateway gives one plugin from OpenWA 0.39.0, within 16 for all plugins. When other plugins hold the slots, the call waits up to two minutes for one. Live WhatsApp sessions, provider authentication and dashboard rendering require separate deployment checks.
+Checked against the CodeWA v0.42.0 worker runtime with isolated services. This covers plugin lifecycle, hooks or ingress dispatch, capability calls and per-session configuration. A second copy of a photo or video (`hdCopyOf`: the HD upload on Baileys from CodeWA 0.34.0, and on both engines also another encoding or the original quality from 0.41.3) is skipped, so its caption draws one model call. The plugin works on at most 8 answers at once (`MAX_IN_FLIGHT = 8`), which matches the 8 `net.fetch` slots the gateway gives one plugin from CodeWA 0.39.0, within 16 for all plugins. When other plugins hold the slots, the call waits up to two minutes for one. Live WhatsApp sessions, provider authentication and dashboard rendering require separate deployment checks.
 
-Targets OpenWA **≥ 0.8.0**, which admits the configured `apiBaseUrl` host through
-`net.allowConfigHosts`. OpenWA 0.32.0 is the exception: it refuses a provider call that had to wait for a
+Targets CodeWA **≥ 0.8.0**, which admits the configured `apiBaseUrl` host through
+`net.allowConfigHosts`. CodeWA 0.32.0 is the exception: it refuses a provider call that had to wait for a
 slot, and the message stays unanswered. Use 0.32.1 or later. Status is beta: it has not yet been smoke-tested
 on a live gateway.
 
@@ -148,20 +148,20 @@ on a live gateway.
   bot, and on whatsapp-web.js a shared location's body is its base64 map thumbnail.
 - The request always carries `max_tokens`. Models that accept only `max_completion_tokens`, such as
   OpenAI's reasoning models, reject it; use a chat model such as the default `gpt-4o-mini`.
-- A message is answered only within five minutes of when it was sent. From OpenWA 0.23.6 a Baileys
+- A message is answered only within five minutes of when it was sent. From CodeWA 0.23.6 a Baileys
   session delivers the messages WhatsApp queued during a disconnect once it reconnects; those are left
   unanswered instead of drawing a burst of replies to old messages. The age is measured against the
   gateway's clock, so keep it in sync.
 - **Quiet hours and daily allowances.** Inside quiet hours (`SEND_QUIET_HOURS` or the session's
-  `quietHours`, from OpenWA 0.41.3) the gateway refuses every send, the model's answers included, and it
+  `quietHours`, from CodeWA 0.41.3) the gateway refuses every send, the model's answers included, and it
   does the same once a daily send allowance is spent. The plugin learns that only from a refused answer.
   It then leaves the messages of that session alone for 60 seconds, so that not every one is sent to the
   provider and paid for without an answer. A spent allowance of new conversations does this for the one
   chat.
-- Shared contact cards, polls, catalog orders and product cards are never answered. From OpenWA 0.23.2
+- Shared contact cards, polls, catalog orders and product cards are never answered. From CodeWA 0.23.2
   contact cards and polls carry text in the message body, and from 0.23.5 so do Baileys orders and
   product cards.
-- A tapped button or list reply arrives as type `text` from OpenWA 0.23.7 and as `unknown` on older
+- A tapped button or list reply arrives as type `text` from CodeWA 0.23.7 and as `unknown` on older
   gateways, so `unknown` with a text is answered. On newer gateways that is a shared catalog or calendar
   event (Baileys) or a prompt with buttons (whatsapp-web.js).
 
@@ -199,7 +199,7 @@ use different providers, models and system prompts. A per-session https `apiBase
 through `net.allowConfigHosts` like the base one. Rate-limit counters are kept per session and per
 chat, and each session's limits come from its own resolved config.
 
-**Host overrides and the API key.** From OpenWA 0.26.0 a per-session override that points
+**Host overrides and the API key.** From CodeWA 0.26.0 a per-session override that points
 `apiBaseUrl` at another origin than the base config does not inherit the stored `apiKey`; set `apiKey`
 in that override too. Without it the plugin skips the message and logs that the key is required.
 

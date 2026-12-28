@@ -12,7 +12,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.42.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.42.0` and bump `testedOpenWAVersion`.
 
 ## [0.1.17] - 2026-12-24
 
@@ -36,43 +36,43 @@ The version here always matches `manifest.json`'s `version`.
 - Phone numbers in a logged send error are cut to their last four digits.
 - The warning at eight open provider calls says what it counts: eight answers still in progress, sending included.
 - The README says that `chat-flow` with an empty `trigger` leaves this plugin almost nothing, that gateway automation rules answer as well, and that an answer in progress still goes out after a person takes the chat over.
-- Verify compatibility with OpenWA `0.41.5` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.41.5` and bump `testedOpenWAVersion`.
 
 ## [0.1.16] - 2026-12-21
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.41.2` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.41.2` and bump `testedOpenWAVersion`.
 
 ## [0.1.15] - 2026-12-17
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.40.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.40.0` and bump `testedOpenWAVersion`.
 
 ## [0.1.14] - 2026-12-16
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.39.2`, bump `testedOpenWAVersion`, and note the host per-plugin 8-slot `net.fetch` concurrency cap alongside `MAX_IN_FLIGHT = 8`.
+- Verify compatibility with CodeWA `0.39.2`, bump `testedOpenWAVersion`, and note the host per-plugin 8-slot `net.fetch` concurrency cap alongside `MAX_IN_FLIGHT = 8`.
 
 ## [0.1.13] - 2026-12-14
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.38.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.38.0` and bump `testedOpenWAVersion`.
 
 ## [0.1.12] - 2026-12-08
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.36.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.36.0` and bump `testedOpenWAVersion`.
 
 ## [0.1.11] - 2026-12-03
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.35.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.35.0` and bump `testedOpenWAVersion`.
 - Translate config field descriptions in all 14 dashboard locales.
 
 ### Fixed
@@ -87,19 +87,19 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.34.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.34.0` and bump `testedOpenWAVersion`.
 
 ## [0.1.9] - 2026-11-29
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.33.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.33.0` and bump `testedOpenWAVersion`.
 
 ## [0.1.8] - 2026-11-24
 
 ### Changed
 
-- Remove redundant `en` block from `manifest.json` and align metadata with OpenWA `0.32.1`.
+- Remove redundant `en` block from `manifest.json` and align metadata with CodeWA `0.32.1`.
 
 ### Fixed
 
@@ -109,7 +109,7 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.31.0.
+- Align plugin metadata with CodeWA v0.31.0.
 - Document that forwarded messages and shared locations are not answered.
 
 ## [0.1.6] - 2026-11-10
@@ -120,38 +120,38 @@ The version here always matches `manifest.json`'s `version`.
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.30.0.
+- Align plugin metadata with CodeWA v0.30.0.
 
 ## [0.1.5] - 2026-11-08
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.1.
+- Align plugin metadata with CodeWA v0.29.1.
 
 ## [0.1.4] - 2026-11-06
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.0.
+- Align plugin metadata with CodeWA v0.29.0.
 
 ## [0.1.3] - 2026-10-31
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.27.0.
+- Align plugin metadata with CodeWA v0.27.0.
 
 ## [0.1.2] - 2026-10-28
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.26.0.
-- Document that a per-session override that points `apiBaseUrl` at another origin must also set `apiKey`, which OpenWA 0.26.0 no longer inherits.
+- Align plugin metadata with CodeWA v0.26.0.
+- Document that a per-session override that points `apiBaseUrl` at another origin must also set `apiKey`, which CodeWA 0.26.0 no longer inherits.
 
 ## [0.1.1] - 2026-10-15
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.25.0 and complete dashboard translations for all supported locales.
+- Align plugin metadata with CodeWA v0.25.0 and complete dashboard translations for all supported locales.
 
 ## [0.1.0] - 2026-09-24
 

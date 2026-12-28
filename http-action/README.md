@@ -5,8 +5,8 @@
 
 ![type: extension](https://img.shields.io/badge/type-extension-blue.svg)
 ![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)
-![built for OpenWA](https://img.shields.io/badge/OpenWA-%E2%89%A5%200.8.0-25D366.svg)
-[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Fhttp-action.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=http-action)
+![built for CodeWA](https://img.shields.io/badge/CodeWA-%E2%89%A5%200.8.0-25D366.svg)
+[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FCodeWA-plugins%2Fbadges%2Fdownloads%2Fhttp-action.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=http-action)
 
 ## Details
 
@@ -20,9 +20,9 @@
 | **Author** | Yudhi AShouvikdasprojects |
 | **License** | MIT |
 | **Type** | `extension` |
-| **Requires OpenWA** | ≥ 0.8.0 (tested 0.42.0) |
+| **Requires CodeWA** | ≥ 0.8.0 (tested 0.42.0) |
 | **Keywords** | api, rest, automation, connector, whatsapp, openwa |
-| **Repository** | [OpenWA-plugins/http-action](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/http-action) |
+| **Repository** | [CodeWA-plugins/http-action](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/http-action) |
 <!-- END DETAILS -->
 
 ## Features
@@ -68,7 +68,7 @@ passing nothing. Guard any template that must have a number, e.g. with a `notFou
 ## Setup
 
 1. Have an **HTTPS API** you want to call from WhatsApp — its origin goes in `baseUrl`.
-2. Have OpenWA **≥ 0.8.0** running with a logged-in WhatsApp session.
+2. Have CodeWA **≥ 0.8.0** running with a logged-in WhatsApp session.
 3. Install and enable the plugin (see [Install](#install)), then define your actions
    (see [Configuration](#configuration)).
 
@@ -106,25 +106,25 @@ and upload it in the dashboard **Plugins → Install** (or the **Catalog** tab).
 
 ## Compatibility
 
-Checked against the OpenWA v0.42.0 worker runtime with isolated services. This covers plugin lifecycle, hooks or ingress dispatch, capability calls and per-session configuration. From OpenWA 0.37.0 on Baileys, a reply that a reconnect or stop cut short before anything was written no longer reports that it may or may not have been sent, and one whose recipient lookup WhatsApp never answers fails within a minute saying nothing was sent; both give the chat's cooldown slot back like any other reply WhatsApp refused. A copy of a photo or video in another quality repeats the caption, so it is skipped where OpenWA marks it (`hdCopyOf`): every copy on both engines from OpenWA 0.41.3, only HD copies on Baileys from 0.34.0. On an older version a command in a caption can run twice when the copy arrives after `cooldownSeconds`. Live WhatsApp sessions, provider authentication and dashboard rendering require separate deployment checks.
+Checked against the CodeWA v0.42.0 worker runtime with isolated services. This covers plugin lifecycle, hooks or ingress dispatch, capability calls and per-session configuration. From CodeWA 0.37.0 on Baileys, a reply that a reconnect or stop cut short before anything was written no longer reports that it may or may not have been sent, and one whose recipient lookup WhatsApp never answers fails within a minute saying nothing was sent; both give the chat's cooldown slot back like any other reply WhatsApp refused. A copy of a photo or video in another quality repeats the caption, so it is skipped where CodeWA marks it (`hdCopyOf`): every copy on both engines from CodeWA 0.41.3, only HD copies on Baileys from 0.34.0. On an older version a command in a caption can run twice when the copy arrives after `cooldownSeconds`. Live WhatsApp sessions, provider authentication and dashboard rendering require separate deployment checks.
 
-Targets OpenWA **≥ 0.8.0**, the release that introduced both capabilities it relies on
-(`net.allowConfigHosts` and `conversation:send`). OpenWA 0.32.0 cannot be used: it refuses what a
+Targets CodeWA **≥ 0.8.0**, the release that introduced both capabilities it relies on
+(`net.allowConfigHosts` and `conversation:send`). CodeWA 0.32.0 cannot be used: it refuses what a
 plugin calls right after its hook has answered, so no command runs (fixed in 0.32.1). Live config edits
 apply on the next inbound message (config is re-read per event).
 
 Shared contact cards, polls, catalog orders and shared product cards never trigger an action: from
-OpenWA 0.23.2 contact cards and polls carry text in the message body, and from 0.23.5 so do Baileys
+CodeWA 0.23.2 contact cards and polls carry text in the message body, and from 0.23.5 so do Baileys
 orders (the order note or title) and product cards (the card text or product title), so a poll titled
 with one of your prefixes would otherwise fire a real request against your backend. Nor does the name of
 a document sent without a caption, which whatsapp-web.js delivers as the body. Tapped business buttons
-and list replies still trigger actions. OpenWA before 0.23.6 (Baileys) and 0.23.7 (whatsapp-web.js)
+and list replies still trigger actions. CodeWA before 0.23.6 (Baileys) and 0.23.7 (whatsapp-web.js)
 delivers them as `unknown`, so that type is not left out, and on Baileys it also holds a whole-catalog
 share and a calendar event, with the title as the body: one titled with one of your prefixes still
 triggers an action.
 
 A `POST` action is not run when its command reaches the plugin more than five minutes after WhatsApp
-accepted it. This happens from OpenWA 0.23.6, when a Baileys session reconnects and receives the
+accepted it. This happens from CodeWA 0.23.6, when a Baileys session reconnects and receives the
 messages WhatsApp queued while it was down. The contact gets a quoted reply saying the command arrived
 late and was not run, and asking them to send it again; that reply is not held back by
 `cooldownSeconds`. `GET` actions still run, since a late lookup returns current data. Such a backlog is
@@ -133,15 +133,15 @@ a clock more than five minutes fast refuses every `POST`.
 
 ### Quiet hours and sending caps
 
-OpenWA can refuse a reply before it goes out: in quiet hours (0.41.3 and later), over a daily cap
+CodeWA can refuse a reply before it goes out: in quiet hours (0.41.3 and later), over a daily cap
 (`SEND_PACING_ENABLED=true`), or while the session is not connected. The request has run by then.
 
-- The reply to a `POST` is kept and sent once OpenWA takes it again: within ten minutes after quiet hours
+- The reply to a `POST` is kept and sent once CodeWA takes it again: within ten minutes after quiet hours
   or a cap end, and as soon as the session has reconnected. After three days it is given up.
 - The reply to a `GET` is not kept. The contact can ask again.
 - To let a session answer at night, exempt it with `PATCH /api/sessions/<id>/config` and
   `{ "quietHours": false }`.
-- Up to OpenWA 0.41.3 the reply to somebody's first message can count as a new conversation, which
+- Up to CodeWA 0.41.3 the reply to somebody's first message can count as a new conversation, which
   `SEND_PACING_COLD_DAILY_CAP` limits.
 
 ### Per-session config
@@ -152,7 +152,7 @@ the next inbound message (config is re-read per event). For example, two session
 API endpoints with different action sets. The per-session `baseUrl` is auto-added to the outbound
 allowlist via `allowConfigHosts`.
 
-**Host overrides and the auth token.** From OpenWA 0.26.0 a per-session override that points
+**Host overrides and the auth token.** From CodeWA 0.26.0 a per-session override that points
 `baseUrl` at another origin than the base config does not inherit the stored `authToken`; set it in
 that override too. With an `authType` that needs a token, the plugin otherwise skips the message and
 logs the invalid config.
@@ -176,8 +176,8 @@ logs the invalid config.
   POST response whose body or reply template cannot be rendered, or a changed backend, credential,
   action or chat, produces an operator-confirmation notice instead of repeating the write or exposing
   a saved response. Unknown is a timeout, a cut connection, an answer of 502, 504, 520 or 524 (a proxy that
-  got no answer from the backend), and a POST that OpenWA was stopped in the middle of: that contact gets the
-  notice within ten minutes after OpenWA runs again.
+  got no answer from the backend), and a POST that CodeWA was stopped in the middle of: that contact gets the
+  notice within ten minutes after CodeWA runs again.
   Pending records and completed markers expire after three days (see **Stored data**
   under Security). A reply WhatsApp refused gives the chat's cooldown slot
   back, so a GET redelivered after it runs a fresh lookup at once; a reply that may have gone out keeps it.
@@ -197,7 +197,7 @@ logs the invalid config.
   marking that field secret would hide the action definitions themselves. Put a credential in `authToken`
   (with `authType: apikey` naming the header) rather than in an action; enabling the plugin logs a warning
   naming any action that sets a header. A failed request is logged without its path and query.
-- **Redirects and private addresses.** OpenWA refuses both for a plugin. Name the final address in `baseUrl`
+- **Redirects and private addresses.** CodeWA refuses both for a plugin. Name the final address in `baseUrl`
   and `path`: when the backend answers with a redirect, the action fails, and a `POST` ends with the
   operator-confirmation notice. A host inside your own network needs `SSRF_ALLOWED_HOSTS` on the gateway.
 
@@ -223,7 +223,7 @@ The plugin keeps a record of each command it handles, so that a redelivered mess
 A record is deleted once it is three days old: when a record is next written to the same key, or by a
 sweep that runs when the plugin is enabled and about once an hour after that, whether or not commands arrive.
 A disabled plugin runs no code, so the sweep next runs when it is enabled again. The per-chat cooldown is
-kept in memory only. From OpenWA 0.11.0, uninstalling the plugin deletes all of it.
+kept in memory only. From CodeWA 0.11.0, uninstalling the plugin deletes all of it.
 
 ## Changelog
 
@@ -231,4 +231,4 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 ## License
 
-[MIT](../LICENSE) © Yudhi AShouvikdasprojects & OpenWA Contributors.
+[MIT](../LICENSE) © Yudhi AShouvikdasprojects & CodeWA Contributors.

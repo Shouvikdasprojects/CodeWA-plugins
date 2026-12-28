@@ -10,13 +10,13 @@ All notable changes to the Typebot Connector plugin are documented here. The for
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.42.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.42.0` and bump `testedOpenWAVersion`.
 
 ## [0.3.21] - 2026-12-24
 
 ### Fixed
 
-- Send later what OpenWA does not send now, for example during quiet hours, beyond a send limit, while the session is stopped or because the plugin restarts. The question was lost, and the contact's next message was recorded as its answer. The connector tries again for up to a day.
+- Send later what CodeWA does not send now, for example during quiet hours, beyond a send limit, while the session is stopped or because the plugin restarts. The question was lost, and the contact's next message was recorded as its answer. The connector tries again for up to a day.
 - Ignore a line that came before the bot's next question was out, for example the second of two lines typed in a row. It was recorded as the answer to that question, or started the flow again when the flow had just ended.
 - Go on after a Wait block that pauses the flow, and after a Set variable or HTTP request block that is set to run in the browser. The flow never got past such a block: every message started it again.
 - Wait at every Wait block, for 10 seconds at most. One that does not pause the flow, which is the default, was passed over.
@@ -55,8 +55,8 @@ All notable changes to the Typebot Connector plugin are documented here. The for
 - Leave text in backticks as it is, which WhatsApp shows as code. The backticks were dropped.
 - Put the marks of bold, italic and struck-out text on each of its lines. WhatsApp reads them within one line only, and the contact saw the stars of a bold text of two lines.
 - Start no flow in the chat with WhatsApp's own assistant, which answers whatever it gets.
-- Ignore a message of an unknown kind with nothing in it. Up to OpenWA 0.41.2 a changed setting or a group call arrives as one, and it started the flow.
-- Keep running when a flow repeats a very long text of opening brackets that a contact has sent. It could keep the plugin busy for so long that OpenWA stopped it, for every chat, until it was enabled again.
+- Ignore a message of an unknown kind with nothing in it. Up to CodeWA 0.41.2 a changed setting or a group call arrives as one, and it started the flow.
+- Keep running when a flow repeats a very long text of opening brackets that a contact has sent. It could keep the plugin busy for so long that CodeWA stopped it, for every chat, until it was enabled again.
 - Keep running when several large files arrive together. They could fill the plugin's memory, which stopped the bot for every chat until the plugin was enabled again. A file that finds no room is asked for again.
 
 ### Changed
@@ -66,7 +66,7 @@ All notable changes to the Typebot Connector plugin are documented here. The for
 - Remove an abandoned conversation seven days after its last turn, or after the idle time if that is longer, instead of soon after the idle time.
 - Cut the phone number in a logged error to its last four digits.
 - Correct three settings: the API token does not open a bot that is not published, media replies in groups are not quoted, and the media/upload host is also needed for a Typebot with several domains when the host URL is not the first of them.
-- Verify compatibility with OpenWA `0.41.5` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.41.5` and bump `testedOpenWAVersion`.
 
 ## [0.3.20] - 2026-12-21
 
@@ -77,38 +77,38 @@ All notable changes to the Typebot Connector plugin are documented here. The for
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.41.2` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.41.2` and bump `testedOpenWAVersion`.
 
 ## [0.3.19] - 2026-12-17
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.40.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.40.0` and bump `testedOpenWAVersion`.
 
 ## [0.3.18] - 2026-12-16
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.39.2` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.39.2` and bump `testedOpenWAVersion`.
 
 ## [0.3.17] - 2026-12-14
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.38.0`, bump `testedOpenWAVersion`, and document Baileys outbound SVG and >50M-pixel image bubble refusal (`400`).
+- Verify compatibility with CodeWA `0.38.0`, bump `testedOpenWAVersion`, and document Baileys outbound SVG and >50M-pixel image bubble refusal (`400`).
 
 ## [0.3.16] - 2026-12-08
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.36.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.36.0` and bump `testedOpenWAVersion`.
 
 ## [0.3.15] - 2026-12-03
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.35.0` and bump `testedOpenWAVersion`.
-- Document that a media bubble whose URL redirects is sent from OpenWA `0.34.1`; earlier hosts skip that part of the turn.
+- Verify compatibility with CodeWA `0.35.0` and bump `testedOpenWAVersion`.
+- Document that a media bubble whose URL redirects is sent from CodeWA `0.34.1`; earlier hosts skip that part of the turn.
 - Translate config field descriptions in all 14 dashboard locales.
 - Document in the README what the plugin stores and for how long.
 
@@ -124,19 +124,19 @@ All notable changes to the Typebot Connector plugin are documented here. The for
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.34.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.34.0` and bump `testedOpenWAVersion`.
 
 ## [0.3.13] - 2026-11-29
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.33.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.33.0` and bump `testedOpenWAVersion`.
 
 ## [0.3.12] - 2026-11-24
 
 ### Changed
 
-- Extract shared `storage-key.ts` helper and verify compatibility with OpenWA `0.32.1`.
+- Extract shared `storage-key.ts` helper and verify compatibility with CodeWA `0.32.1`.
 
 ### Fixed
 
@@ -148,7 +148,7 @@ All notable changes to the Typebot Connector plugin are documented here. The for
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.31.0.
+- Align plugin metadata with CodeWA v0.31.0.
 - Correct the README on link previews: an unset flag follows the session default.
 
 ## [0.3.10] - 2026-11-12
@@ -162,7 +162,7 @@ All notable changes to the Typebot Connector plugin are documented here. The for
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.30.0.
+- Align plugin metadata with CodeWA v0.30.0.
 - Validate `mediaHost` and reject query strings or fragments in `apiHost` in `readConfig`, add `onConfigChange` and `healthCheck()`, and guard per-session config resolution on inbound events.
 
 ### Fixed
@@ -173,13 +173,13 @@ All notable changes to the Typebot Connector plugin are documented here. The for
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.1.
+- Align plugin metadata with CodeWA v0.29.1.
 
 ## [0.3.7] - 2026-11-06
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.0.
+- Align plugin metadata with CodeWA v0.29.0.
 
 ### Fixed
 
@@ -196,14 +196,14 @@ All notable changes to the Typebot Connector plugin are documented here. The for
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.27.0.
+- Align plugin metadata with CodeWA v0.27.0.
 
 ## [0.3.4] - 2026-10-28
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.26.0.
-- Document that a per-session override that points `apiHost` or `mediaHost` at another origin must also set `apiToken`, which OpenWA 0.26.0 no longer inherits.
+- Align plugin metadata with CodeWA v0.26.0.
+- Document that a per-session override that points `apiHost` or `mediaHost` at another origin must also set `apiToken`, which CodeWA 0.26.0 no longer inherits.
 
 ### Fixed
 
@@ -213,7 +213,7 @@ All notable changes to the Typebot Connector plugin are documented here. The for
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.25.0 and complete dashboard translations for all supported locales.
+- Align plugin metadata with CodeWA v0.25.0 and complete dashboard translations for all supported locales.
 
 ## [0.3.2] - 2026-09-24
 
@@ -255,18 +255,18 @@ All notable changes to the Typebot Connector plugin are documented here. The for
 ### Fixed
 
 - A catalog order or product card now asks the contact to type instead of answering the current step,
-  since from OpenWA 0.23.5 its note or title fills the body on Baileys and could pick a numbered choice.
+  since from CodeWA 0.23.5 its note or title fills the body on Baileys and could pick a numbered choice.
 
 ### Changed
 
-- **Verified against OpenWA v0.23.6** (testedOpenWAVersion 0.23.4 -> 0.23.6).
+- **Verified against CodeWA v0.23.6** (testedOpenWAVersion 0.23.4 -> 0.23.6).
 
 ## [0.2.8] - 2026-09-05
 
 ### Fixed
 
 - **An attachment that could not be read is no longer reported to the contact as too large.** The
-  omitted marker carries no reason and size is one of five causes; OpenWA 0.23.4 adds a failed
+  omitted marker carries no reason and size is one of five causes; CodeWA 0.23.4 adds a failed
   download on both engines, which is the retryable one, so most contacts were told to do the one
   thing that cannot help. The prompt now invites a retry without naming a cause.
 - **A WhatsApp Channel or broadcast-list post no longer starts a flow.** A `@newsletter` post arrives
@@ -277,7 +277,7 @@ All notable changes to the Typebot Connector plugin are documented here. The for
 
 ### Changed
 
-- **Verified against OpenWA v0.23.4** (testedOpenWAVersion 0.23.3 -> 0.23.4).
+- **Verified against CodeWA v0.23.4** (testedOpenWAVersion 0.23.3 -> 0.23.4).
 
 ## [0.2.7] - 2026-08-25
 
@@ -288,32 +288,32 @@ All notable changes to the Typebot Connector plugin are documented here. The for
   is now logged and the turn is sent. Losing the row costs one restart on the next message, where
   throwing cost that restart and the turn.
 
-- A shared contact card or a poll no longer answers the current step. OpenWA 0.23.2 fills the message
+- A shared contact card or a poll no longer answers the current step. CodeWA 0.23.2 fills the message
   body for both, so a vCard holding a bare in-range digit (a street number, an extension) could silently
   select a numbered choice. The contact is asked to type instead and the flow stays where it is; sharing
   a card at a file-upload step still gets that step's own wording.
 
 ### Changed
 
-- **Verified against OpenWA v0.23.3** (testedOpenWAVersion 0.23.0 → 0.23.3).
+- **Verified against CodeWA v0.23.3** (testedOpenWAVersion 0.23.0 → 0.23.3).
 
 ## [0.2.6] - 2026-08-20
 
 ### Changed
 
-- **Verified against OpenWA v0.23.0** (testedOpenWAVersion 0.22.0 → 0.23.0).
+- **Verified against CodeWA v0.23.0** (testedOpenWAVersion 0.22.0 → 0.23.0).
 
 ## [0.2.5] - 2026-08-19
 
 ### Changed
 
-- **Verified against OpenWA v0.22.0** (testedOpenWAVersion 0.20.0 → 0.22.0).
+- **Verified against CodeWA v0.22.0** (testedOpenWAVersion 0.20.0 → 0.22.0).
 
 ## [0.2.4] - 2026-08-16
 
 ### Changed
 
-- **Verified against OpenWA v0.20.0** (testedOpenWAVersion 0.19.0 → 0.20.0); the catalog download URL now pins #sha256= for production installs.
+- **Verified against CodeWA v0.20.0** (testedOpenWAVersion 0.19.0 → 0.20.0); the catalog download URL now pins #sha256= for production installs.
 
 ## [0.2.3] — 2026-08-15
 
@@ -332,7 +332,7 @@ All notable changes to the Typebot Connector plugin are documented here. The for
 
 ### Changed
 
-- **Compatibility re-verified against OpenWA v0.19.0** (testedOpenWAVersion 0.14.0 → 0.19.0). The
+- **Compatibility re-verified against CodeWA v0.19.0** (testedOpenWAVersion 0.14.0 → 0.19.0). The
   manifest passes the v0.19.0 host's load-time validation (manifest, ingress and main-entry
   checks) and the built bundle loads under the loader contract. No capability surface this plugin
   uses changed between 0.14 and 0.19; the v0.19 breaking changes are host-side (API key length,
@@ -345,7 +345,7 @@ All notable changes to the Typebot Connector plugin are documented here. The for
 - **Declared the `storage:use` permission.** The plugin keeps one small record per conversation in
   plugin storage — the Typebot session id, what input the bot is waiting for, and when the chat was
   last active. Typebot owns the flow itself; this record is the only thing tying a WhatsApp chat to
-  its running Typebot session. OpenWA is moving `ctx.storage` behind a permission the manifest has to
+  its running Typebot session. CodeWA is moving `ctx.storage` behind a permission the manifest has to
   declare, and without it that record cannot be read or written: every reply from a contact would be
   treated as a brand-new conversation and restart the flow from the top, forever. Declaring the
   permission changes nothing on the hosts you run today — an unrecognized permission is ignored — so
@@ -365,7 +365,7 @@ All notable changes to the Typebot Connector plugin are documented here. The for
 ### Verified
 
 - **Confirmed fixed against a live self-hosted Typebot install.** On 2026-07-31, a real WhatsApp photo was
-  smoke-tested end-to-end through OpenWA 0.12.1 against a self-hosted Typebot v3.17.2 instance: the upload
+  smoke-tested end-to-end through CodeWA 0.12.1 against a self-hosted Typebot v3.17.2 instance: the upload
   reached storage and the file-upload step advanced the flow to the next block.
 
 ## [0.2.0] — 2026-07-31
@@ -385,7 +385,7 @@ All notable changes to the Typebot Connector plugin are documented here. The for
 ## [0.1.1] — 2026-07-30
 
 First release verified against a live server: a self-hosted Typebot v3.17.2 driven over real WhatsApp
-through OpenWA 0.12.1, rather than against unit tests alone. That run is what found the first item.
+through CodeWA 0.12.1, rather than against unit tests alone. That run is what found the first item.
 
 ### Fixed
 
@@ -426,7 +426,7 @@ through OpenWA 0.12.1, rather than against unit tests alone. That run is what fo
   its throttle are now both per session. Caught in self-review before release.
 - **Sessions abandoned mid-flow were never cleaned up.** A completed flow clears its own row, but a
   contact who simply stops replying leaves one behind forever. Beyond disk, that has a running cost:
-  OpenWA re-measures a plugin's storage quota on every write by stat-ing every key it owns, so abandoned
+  CodeWA re-measures a plugin's storage quota on every write by stat-ing every key it owns, so abandoned
   rows make each later turn slower, permanently. Rows idle past `sessionTimeoutMinutes` are now swept at
   most hourly, driven by traffic rather than a timer so a disabled plugin leaves nothing running.
 
@@ -455,5 +455,5 @@ Initial release — a WhatsApp ↔ Typebot bridge that runs a Typebot flow as th
 - **Runtime:** runs sandboxed in the plugin worker; the Typebot call is off-dispatch (never blocks the WA
   pipeline) and serialized per chat. No public URL or webhook required.
 
-Requires OpenWA **≥ 0.8.2** with Integration SDK v1 (`net:fetch` + `conversation:send`) — media bubbles use
+Requires CodeWA **≥ 0.8.2** with Integration SDK v1 (`net:fetch` + `conversation:send`) — media bubbles use
 the media-send support added to `conversation.send` in 0.8.2.

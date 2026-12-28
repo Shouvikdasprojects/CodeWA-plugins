@@ -10,16 +10,16 @@ All notable changes to the Voice Note Transcription plugin are documented here. 
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.42.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.42.0` and bump `testedOpenWAVersion`.
 
 ## [1.3.20] - 2026-12-24
 
 ### Fixed
 
 - Transcribe every voice note of a burst; the ones above the gateway's limit of open calls were lost, without an event.
-- Report a voice note whose audio could not be downloaded on OpenWA before 0.23.4, as `media_unavailable`.
+- Report a voice note whose audio could not be downloaded on CodeWA before 0.23.4, as `media_unavailable`.
 - Log a transcript the chat refuses as not posted, not as a failed transcription.
-- Spend no speech call on a transcript nobody would get: while OpenWA refuses every message of the session and there is no webhook, or when no output is configured.
+- Spend no speech call on a transcript nobody would get: while CodeWA refuses every message of the session and there is no webhook, or when no output is configured.
 - Count only the notes that left for the backend against `maxPerHour`.
 - Accept a `language` with a region, such as `pt-BR`; it made every note fail.
 - Upload an mp3, m4a or WAV file, when `audio` is enabled, under a name that fits its format; it went out as `voice.ogg`.
@@ -31,20 +31,20 @@ All notable changes to the Voice Note Transcription plugin are documented here. 
 - Use `Systran/faster-whisper-small` as the default model, the name Speaches knows it by; an installed plugin keeps its stored model.
 - Transcribe four notes at a time and hold up to 100; report one over that as `skipped` with `queue_full`.
 - Say "unknown model or wrong base URL" when the backend answers HTTP 404.
-- Correct the README: the model download for Speaches, the sample event, the reasons for `skipped`, and that OpenWA 0.32.0 cannot be used.
-- Verify compatibility with OpenWA `0.41.5` and bump `testedOpenWAVersion`.
+- Correct the README: the model download for Speaches, the sample event, the reasons for `skipped`, and that CodeWA 0.32.0 cannot be used.
+- Verify compatibility with CodeWA `0.41.5` and bump `testedOpenWAVersion`.
 
 ## [1.3.19] - 2026-12-21
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.41.2` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.41.2` and bump `testedOpenWAVersion`.
 
 ## [1.3.18] - 2026-12-17
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.40.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.40.0` and bump `testedOpenWAVersion`.
 
 ## [1.3.17] - 2026-12-17
 
@@ -57,25 +57,25 @@ All notable changes to the Voice Note Transcription plugin are documented here. 
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.39.2`, bump `testedOpenWAVersion`, and cover per-plugin 8-slot `net.fetch` backpressure in `OpenAiSttClient` tests.
+- Verify compatibility with CodeWA `0.39.2`, bump `testedOpenWAVersion`, and cover per-plugin 8-slot `net.fetch` backpressure in `OpenAiSttClient` tests.
 
 ## [1.3.15] - 2026-12-14
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.38.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.38.0` and bump `testedOpenWAVersion`.
 
 ## [1.3.14] - 2026-12-08
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.36.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.36.0` and bump `testedOpenWAVersion`.
 
 ## [1.3.13] - 2026-12-03
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.35.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.35.0` and bump `testedOpenWAVersion`.
 - Translate config field descriptions in all 14 dashboard locales.
 - Document in the README what the plugin stores and for how long.
 - Correct the README on the order of the guards, on engine re-fires, which no longer call STT twice, and on in-chat delivery.
@@ -90,19 +90,19 @@ All notable changes to the Voice Note Transcription plugin are documented here. 
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.34.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.34.0` and bump `testedOpenWAVersion`.
 
 ## [1.3.11] - 2026-11-29
 
 ### Changed
 
-- Verify compatibility with OpenWA `0.33.0` and bump `testedOpenWAVersion`.
+- Verify compatibility with CodeWA `0.33.0` and bump `testedOpenWAVersion`.
 
 ## [1.3.10] - 2026-11-24
 
 ### Changed
 
-- Extract shared `storage-key.ts` helper and verify compatibility with OpenWA `0.32.1`.
+- Extract shared `storage-key.ts` helper and verify compatibility with CodeWA `0.32.1`.
 
 ### Fixed
 
@@ -113,7 +113,7 @@ All notable changes to the Voice Note Transcription plugin are documented here. 
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.31.0.
+- Align plugin metadata with CodeWA v0.31.0.
 
 ## [1.3.8] - 2026-11-12
 
@@ -130,39 +130,39 @@ All notable changes to the Voice Note Transcription plugin are documented here. 
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.30.0.
+- Align plugin metadata with CodeWA v0.30.0.
 
 ## [1.3.6] - 2026-11-08
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.1.
+- Align plugin metadata with CodeWA v0.29.1.
 
 ## [1.3.5] - 2026-11-06
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.29.0.
+- Align plugin metadata with CodeWA v0.29.0.
 
 ## [1.3.4] - 2026-10-31
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.27.0.
+- Align plugin metadata with CodeWA v0.27.0.
 
 ## [1.3.3] - 2026-10-28
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.26.0.
-- Document that a per-session override that points `sttBaseUrl` or `deliveryWebhookUrl` at another origin must also set `sttApiKey` and `deliverySecret`, which OpenWA 0.26.0 no longer inherits.
-- Correct the multi-backend advice: OpenWA installs a plugin once per gateway, so there is no instance per session.
+- Align plugin metadata with CodeWA v0.26.0.
+- Document that a per-session override that points `sttBaseUrl` or `deliveryWebhookUrl` at another origin must also set `sttApiKey` and `deliverySecret`, which CodeWA 0.26.0 no longer inherits.
+- Correct the multi-backend advice: CodeWA installs a plugin once per gateway, so there is no instance per session.
 
 ## [1.3.2] - 2026-10-15
 
 ### Changed
 
-- Align plugin metadata with OpenWA v0.25.0 and complete dashboard translations for all supported locales.
+- Align plugin metadata with CodeWA v0.25.0 and complete dashboard translations for all supported locales.
 
 ## [1.3.1] - 2026-09-24
 
@@ -184,7 +184,7 @@ All notable changes to the Voice Note Transcription plugin are documented here. 
 
 ### Changed
 
-- **Verified against OpenWA v0.23.6** (testedOpenWAVersion 0.23.4 -> 0.23.6).
+- **Verified against CodeWA v0.23.6** (testedOpenWAVersion 0.23.4 -> 0.23.6).
 
 ## [1.2.9] - 2026-09-05
 
@@ -197,7 +197,7 @@ All notable changes to the Voice Note Transcription plugin are documented here. 
 
 ### Changed
 
-- **Verified against OpenWA v0.23.4** (testedOpenWAVersion 0.23.3 -> 0.23.4). A failed inbound media
+- **Verified against CodeWA v0.23.4** (testedOpenWAVersion 0.23.3 -> 0.23.4). A failed inbound media
   download now arrives as the omitted marker instead of no media at all; this plugin already treated
   an omitted blob as unavailable and reports it cause-neutrally, so its behaviour is unchanged.
 
@@ -225,28 +225,28 @@ All notable changes to the Voice Note Transcription plugin are documented here. 
 ### Changed
 
 - **`minOpenWAVersion` raised to 0.8.0.** Both `sttBaseUrl` and `deliveryWebhookUrl` are resolved
-  through `net.allowConfigHosts`, which first shipped in OpenWA 0.8.0. On a 0.7.x host the plugin
+  through `net.allowConfigHosts`, which first shipped in CodeWA 0.8.0. On a 0.7.x host the plugin
   installed and enabled cleanly and then neither transcribed nor delivered anything.
 
-- **Verified against OpenWA v0.23.3** (testedOpenWAVersion 0.23.0 → 0.23.3).
+- **Verified against CodeWA v0.23.3** (testedOpenWAVersion 0.23.0 → 0.23.3).
 
 ## [1.2.7] - 2026-08-20
 
 ### Changed
 
-- **Verified against OpenWA v0.23.0** (testedOpenWAVersion 0.22.0 → 0.23.0).
+- **Verified against CodeWA v0.23.0** (testedOpenWAVersion 0.22.0 → 0.23.0).
 
 ## [1.2.6] - 2026-08-19
 
 ### Changed
 
-- **Verified against OpenWA v0.22.0** (testedOpenWAVersion 0.20.0 → 0.22.0).
+- **Verified against CodeWA v0.22.0** (testedOpenWAVersion 0.20.0 → 0.22.0).
 
 ## [1.2.5] - 2026-08-16
 
 ### Changed
 
-- **Verified against OpenWA v0.20.0** (testedOpenWAVersion 0.19.0 → 0.20.0); the catalog download URL now pins #sha256= for production installs.
+- **Verified against CodeWA v0.20.0** (testedOpenWAVersion 0.19.0 → 0.20.0); the catalog download URL now pins #sha256= for production installs.
 
 ## [1.2.4] — 2026-08-15
 
@@ -267,7 +267,7 @@ All notable changes to the Voice Note Transcription plugin are documented here. 
 
 ### Changed
 
-- **Compatibility re-verified against OpenWA v0.19.0** (testedOpenWAVersion 0.14.0 → 0.19.0). The
+- **Compatibility re-verified against CodeWA v0.19.0** (testedOpenWAVersion 0.14.0 → 0.19.0). The
   manifest passes the v0.19.0 host's load-time validation (manifest, ingress and main-entry
   checks) and the built bundle loads under the loader contract. No capability surface this plugin
   uses changed between 0.14 and 0.19; the v0.19 breaking changes are host-side (API key length,
@@ -279,7 +279,7 @@ All notable changes to the Voice Note Transcription plugin are documented here. 
 
 - **Declared the `storage:use` permission.** Two things live in plugin storage, one key each per
   WhatsApp session: the list of voice notes already transcribed, and the hourly counter behind the
-  rate cap. OpenWA is moving `ctx.storage` behind a permission the manifest has to declare, and
+  rate cap. CodeWA is moving `ctx.storage` behind a permission the manifest has to declare, and
   without it both are refused — which costs money rather than just state. The de-duplication list is
   what stops the same voice note being sent to the speech-to-text backend twice, and the counter is
   what enforces `maxPerHour`; lose them and every redelivery becomes another paid transcription with
@@ -302,7 +302,7 @@ is updated to match.
 
 ### Verified
 
-- **Confirmed against a live OpenWA 0.12.1 host**, with a connected WhatsApp session, against a real
+- **Confirmed against a live CodeWA 0.12.1 host**, with a connected WhatsApp session, against a real
   self-hosted faster-whisper server (`Systran/faster-whisper-small.en`) speaking the OpenAI-compatible
   `/v1/audio/transcriptions` API at `http://localhost:9010`, with `chatDelivery: reply`. A genuine
   Ogg/Opus WhatsApp voice note was sent from a second connected number; the plugin downloaded the media
@@ -339,7 +339,7 @@ is updated to match.
 
 ### Fixed
 
-- **Storage keys no longer grow without bound.** OpenWA 0.12.0 re-measures a plugin's storage quota on
+- **Storage keys no longer grow without bound.** CodeWA 0.12.0 re-measures a plugin's storage quota on
   every write by stat-ing every one of its keys, so keys that are written once and never deleted make
   each subsequent write more expensive — permanently. This plugin wrote one dedup key per transcribed
   voice note and one counter key per session per hour, and deleted neither. Dedup now uses a single
@@ -431,7 +431,7 @@ is updated to match.
 - Optional **in-chat delivery** (`chatDelivery`: `off` | `self` | `reply`, default `off`) for operators who
   want the transcript inside WhatsApp; `self` notes it to your own number without leaking to the sender.
   Webhook delivery is optional too — the plugin can run chat-only.
-- Webhook payloads are **HMAC-SHA256 signed** in `X-OpenWA-Signature` (same scheme as OpenWA core webhooks)
+- Webhook payloads are **HMAC-SHA256 signed** in `X-OpenWA-Signature` (same scheme as CodeWA core webhooks)
   when a delivery secret is set, so existing verification reuses the same check.
 - STT **circuit breaker**: after repeated failures the backend is skipped for a cooldown, so a degraded
   provider isn't hammered.

@@ -5,8 +5,8 @@
 
 ![type: extension](https://img.shields.io/badge/type-extension-blue.svg)
 ![license: MIT](https://img.shields.io/badge/license-MIT-green.svg)
-![built for OpenWA](https://img.shields.io/badge/OpenWA-%E2%89%A5%200.7.0-25D366.svg)
-[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FOpenWA-plugins%2Fbadges%2Fdownloads%2Fchat-flow.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=chat-flow)
+![built for CodeWA](https://img.shields.io/badge/CodeWA-%E2%89%A5%200.7.0-25D366.svg)
+[![downloads](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FShouvikdasprojects%2FCodeWA-plugins%2Fbadges%2Fdownloads%2Fchat-flow.json)](https://github.com/Shouvikdasprojects/CodeWA-plugins/releases?q=chat-flow)
 
 ## Details
 
@@ -20,9 +20,9 @@
 | **Author** | Yudhi AShouvikdasprojects |
 | **License** | MIT |
 | **Type** | `extension` |
-| **Requires OpenWA** | ≥ 0.7.0 (tested 0.42.0) |
+| **Requires CodeWA** | ≥ 0.7.0 (tested 0.42.0) |
 | **Keywords** | menu, flow, interactive, auto-reply, chatbot, whatsapp, openwa |
-| **Repository** | [OpenWA-plugins/chat-flow](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/chat-flow) |
+| **Repository** | [CodeWA-plugins/chat-flow](https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/chat-flow) |
 <!-- END DETAILS -->
 
 ## Features
@@ -74,7 +74,7 @@ sandboxed frame. A reply that doesn't match any option re-sends the current menu
 
 ## Setup
 
-1. Have OpenWA **≥ 0.7.0** running with a logged-in WhatsApp session.
+1. Have CodeWA **≥ 0.7.0** running with a logged-in WhatsApp session.
 2. Install and enable the plugin (see [Install](#install)).
 3. Design your menu tree — via the built-in visual editor or the JSON config
    (see [Configuration](#configuration)).
@@ -112,17 +112,17 @@ plugin's **Flow editor**.
 
 ## Compatibility
 
-Checked against the OpenWA v0.42.0 worker runtime with isolated services. State changes are persisted before replies are queued. Delivery remains ordered per chat while the hook returns its claim without waiting for the send. The claim keeps other plugins from answering the same message. The gateway's own automation rules do not look at it: a message that matches one of them draws both answers. At most 16 replies are open at a time and the others wait their turn, because from OpenWA 0.8.0 the gateway refuses more than 32 open calls of one plugin, and a reconnect can hand over many chats at once. A second copy of a photo or video (`hdCopyOf`: the HD upload on Baileys from OpenWA 0.34.0, and on both engines also another encoding or the original quality from 0.41.3) is skipped, so its caption does not start or advance a flow twice. Pending replies are best-effort and may be interrupted when the worker stops.
+Checked against the CodeWA v0.42.0 worker runtime with isolated services. State changes are persisted before replies are queued. Delivery remains ordered per chat while the hook returns its claim without waiting for the send. The claim keeps other plugins from answering the same message. The gateway's own automation rules do not look at it: a message that matches one of them draws both answers. At most 16 replies are open at a time and the others wait their turn, because from CodeWA 0.8.0 the gateway refuses more than 32 open calls of one plugin, and a reconnect can hand over many chats at once. A second copy of a photo or video (`hdCopyOf`: the HD upload on Baileys from CodeWA 0.34.0, and on both engines also another encoding or the original quality from 0.41.3) is skipped, so its caption does not start or advance a flow twice. Pending replies are best-effort and may be interrupted when the worker stops.
 
-A failed reply is logged, is not sent again, and does not block later queued replies. When the gateway's error says that nothing was sent, for example because the session is not connected or because of quiet hours (OpenWA 0.41.3 and later, which refuse every send inside them), the menu goes back to the last one the contact saw, so the same choice can be typed again. After any other error the reply may have arrived, and the menu stays where it moved to.
+A failed reply is logged, is not sent again, and does not block later queued replies. When the gateway's error says that nothing was sent, for example because the session is not connected or because of quiet hours (CodeWA 0.41.3 and later, which refuse every send inside them), the menu goes back to the last one the contact saw, so the same choice can be typed again. After any other error the reply may have arrived, and the menu stays where it moved to.
 
-Targets OpenWA **≥ 0.7.0** — relies on per-session config resolution (`sessionScoped`), live
+Targets CodeWA **≥ 0.7.0** — relies on per-session config resolution (`sessionScoped`), live
 `onConfigChange`, and the `configUi` sandboxed config editor. Uses only `ctx.messages.reply`,
 `ctx.storage`, `ctx.logger`, and `ctx.config`.
 
-Shared contact cards and polls are ignored: from OpenWA 0.23.2 both carry text in the message body
+Shared contact cards and polls are ignored: from CodeWA 0.23.2 both carry text in the message body
 (a card its vCard, a poll its question), which would otherwise start the flow or draw an "Invalid
-option". Catalog orders and product cards are ignored the same way: from OpenWA 0.23.5 they arrive as
+option". Catalog orders and product cards are ignored the same way: from CodeWA 0.23.5 they arrive as
 `order` and `product`, on Baileys carrying the order note or product title as the body. Forwarded messages and
 shared locations are ignored too: a forwarded text must not start the flow or draw an "Invalid option". A
 captioned image or document still reaches the menu. On whatsapp-web.js a document sent without a caption has
@@ -141,13 +141,13 @@ different menus never interfere.
 - **WhatsApp `@lid` migration:** flow state is keyed by the chat id as received. If a contact migrates
   between a `@lid` privacy id and a phone-based `@c.us` id mid-flow, the open menu is lost: their next
   choice draws the greeting, or no reply at all when a `trigger` is set, until they send the trigger word.
-  OpenWA can match the two ids from 0.8.7 (`ctx.engine.canonicalChatId`), but only for a plugin that may
+  CodeWA can match the two ids from 0.8.7 (`ctx.engine.canonicalChatId`), but only for a plugin that may
   read from the engine, and this one asks for no more than sending and its own storage.
-- **Messages of type `unknown`:** a tapped button or list reply arrives as `text` from OpenWA 0.23.7 and as
+- **Messages of type `unknown`:** a tapped button or list reply arrives as `text` from CodeWA 0.23.7 and as
   `unknown` on older gateways, so `unknown` with a text reaches the menu. On newer gateways that is a
   shared catalog or calendar event (Baileys) or a prompt with buttons (whatsapp-web.js): with an empty
   `trigger` it starts the flow, and in an open menu it draws an "Invalid option".
-- **Messages delivered late after a reconnect:** from OpenWA 0.23.6 a Baileys session delivers, once it
+- **Messages delivered late after a reconnect:** from CodeWA 0.23.6 a Baileys session delivers, once it
   reconnects, what WhatsApp held while it was disconnected, each message with its original send time.
   A message written more than 5 minutes before the menu it
   would answer, and delivered more than 5 minutes late, is ignored: no reply and no miss. A reply to a
@@ -186,7 +186,7 @@ conversation, the oldest dropped first. A record with no message id left is dele
 conversation's record is kept for about three days after the last message the plugin acted on there.
 Expired data is removed when the plugin is enabled, every 30 minutes while it stays enabled, and when
 the next message from that conversation is handled.
-From OpenWA 0.11.0, uninstalling the plugin deletes all of it.
+From CodeWA 0.11.0, uninstalling the plugin deletes all of it.
 
 ## Changelog
 
@@ -194,4 +194,4 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 ## License
 
-[MIT](../LICENSE) © Yudhi AShouvikdasprojects & OpenWA Contributors.
+[MIT](../LICENSE) © Yudhi AShouvikdasprojects & CodeWA Contributors.
