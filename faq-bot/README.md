@@ -17,7 +17,7 @@
 | **Version** | 0.2.34 |
 | **Released** | 2026-12-25 |
 | **Status** | stable |
-| **Author** | Yudhi AShouvikdasprojects |
+| **Author** | Yudhi Armyndharis |
 | **License** | MIT |
 | **Type** | `extension` |
 | **Requires CodeWA** | ≥ 0.7.0 (tested 0.42.0) |
@@ -176,4 +176,4 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 ## License
 
-[MIT](../LICENSE) © Yudhi AShouvikdasprojects & CodeWA Contributors.
+[MIT](../LICENSE) © Yudhi Armyndharis & CodeWA Contributors.

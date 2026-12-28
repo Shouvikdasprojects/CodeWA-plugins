@@ -18,7 +18,7 @@
 | **Version** | 0.9.33 |
 | **Released** | 2026-12-25 |
 | **Status** | stable |
-| **Author** | Yudhi AShouvikdasprojects |
+| **Author** | Yudhi Armyndharis |
 | **License** | MIT |
 | **Type** | `extension` |
 | **Requires CodeWA** | ≥ 0.8.7 (tested 0.42.0) |

@@ -5,7 +5,7 @@
   "type": "extension",
   "main": "dist/index.js",
   "description": "Auto-replies to inbound WhatsApp messages from configurable FAQ keyword/regex rules.",
-  "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
+  "author": "Yudhi Armyndharis",
   "license": "MIT",
   "homepage": "https://github.com/Shouvikdasprojects/CodeWA-plugins/tree/main/faq-bot",
   "repository": "https://github.com/Shouvikdasprojects/CodeWA-plugins",

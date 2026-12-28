@@ -17,7 +17,7 @@
 | **Version** | 1.3.21 |
 | **Released** | 2026-12-25 |
 | **Status** | beta |
-| **Author** | Yudhi AShouvikdasprojects |
+| **Author** | Yudhi Armyndharis |
 | **License** | MIT |
 | **Type** | `extension` |
 | **Requires CodeWA** | ≥ 0.8.0 (tested 0.42.0) |

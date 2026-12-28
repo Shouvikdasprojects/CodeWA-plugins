@@ -6,7 +6,7 @@
     "type": "extension",
     "status": "stable",
     "description": "Auto-replies with a configurable away/closing message to messages received outside business hours.",
-    "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
+    "author": "Yudhi Armyndharis",
     "license": "MIT",
     "keywords": [
       "after-hours",
@@ -1077,7 +1077,7 @@
     "type": "extension",
     "status": "stable",
     "description": "Interactive, stateful auto-reply: a trigger word starts a greeting + numbered menu, replies traverse a configurable menu tree, and the menu position resets after 15 minutes of inactivity.",
-    "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
+    "author": "Yudhi Armyndharis",
     "license": "MIT",
     "keywords": [
       "menu",
@@ -1406,7 +1406,7 @@
     "type": "extension",
     "status": "stable",
     "description": "Two-way sync between a WhatsApp session and a Chatwoot inbox: relays WhatsApp messages (1:1 and groups, with media) into Chatwoot as an API-channel inbox, sends agent replies back to WhatsApp, and hands a chat over to a human agent — silencing other OpenWA bots — when an agent takes it in Chatwoot. First consumer of the OpenWA Integration SDK v1; runs sandboxed in the plugin worker.",
-    "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
+    "author": "Yudhi Armyndharis",
     "license": "MIT",
     "keywords": [
       "chatwoot",
@@ -2043,7 +2043,7 @@
     "type": "extension",
     "status": "stable",
     "description": "Auto-replies to inbound WhatsApp messages from configurable FAQ keyword/regex rules.",
-    "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
+    "author": "Yudhi Armyndharis",
     "license": "MIT",
     "keywords": [
       "faq",
@@ -2370,7 +2370,7 @@
     "type": "extension",
     "status": "stable",
     "description": "Auto-translates group messages between participants' languages via a LibreTranslate backend. Configure in-chat with /tr commands. Admin-gated; disabled until enabled.",
-    "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
+    "author": "Yudhi Armyndharis",
     "license": "MIT",
     "keywords": [
       "translation",
@@ -2904,7 +2904,7 @@
     "type": "extension",
     "status": "stable",
     "description": "Logs WhatsApp message events to a Google Sheet via a service account.",
-    "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
+    "author": "Yudhi Armyndharis",
     "license": "MIT",
     "keywords": [
       "google-sheets",
@@ -3265,7 +3265,7 @@
     "type": "extension",
     "status": "stable",
     "description": "Triggers safe REST API requests from WhatsApp commands and renders JSON responses back to chat.",
-    "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
+    "author": "Yudhi Armyndharis",
     "license": "MIT",
     "keywords": [
       "api",
@@ -4539,7 +4539,7 @@
     "type": "extension",
     "status": "stable",
     "description": "Runs a Typebot flow as the brain of a WhatsApp bot: inbound messages drive a Typebot chat session via the live Chat API, and the bot's replies — text, media, and numbered-choice inputs — are sent back to WhatsApp. Auto-starts every chat, handles file-upload steps, and resets when the flow ends or after an idle timeout. Runs sandboxed in the plugin worker; no public URL or webhook required.",
-    "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
+    "author": "Yudhi Armyndharis",
     "license": "MIT",
     "keywords": [
       "typebot",
@@ -5059,7 +5059,7 @@
     "type": "extension",
     "status": "beta",
     "description": "Transcribes inbound WhatsApp voice notes to text via an OpenAI-compatible speech-to-text backend (self-hosted Speaches/faster-whisper or hosted Groq/OpenAI) and delivers a `message.transcription` event to your webhook — so bots and AI can read and reply to audio. Off the message-delivery path; disabled until enabled.",
-    "author": "Yudhi AShouvikdasprojects <yudhi@Shouvikdasprojects.com>",
+    "author": "Yudhi Armyndharis",
     "license": "MIT",
     "keywords": [
       "transcription",
